@@ -12,9 +12,18 @@ const base = process.argv[2] || 'file://' + process.cwd() + '/web/index.html'
     const click = (id) => p.click('#' + id)
     const answer = async (re) => assert.match(await p.locator('.answer:visible').innerText(), re)
     async function open(id) {
-      await p.goto(base + '#' + id)
+      if (p.url() === 'about:blank') await p.goto(base + '#' + id)
+      else await p.click('.toolnav a[data-page="' + id + '"]')
       await p.waitForSelector('.tool:not([hidden]) .answer')
-      assert.equal(await p.locator('.toolnav a[aria-current]').getAttribute('href'), '#' + id)
+      const current = p.locator('.toolnav a[aria-current]')
+      assert.equal(await current.getAttribute('data-page'), id)
+      const href = await current.getAttribute('href')
+      const url = new URL(p.url())
+      if (href === '#' + id) assert.equal(url.hash, href)
+      else {
+        assert.equal(href, '/tools/' + id)
+        assert.equal(url.pathname, href)
+      }
       for (const width of [1280, 861, 650, 390, 320]) {
         await p.setViewportSize({ width, height: 900 })
         await p.evaluate(() => document.fonts.ready)
