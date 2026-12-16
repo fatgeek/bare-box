@@ -92,6 +92,23 @@ const base = process.argv[2] || 'file://' + process.cwd() + '/web/index.html'
     await visible.first().waitFor()
 
     if (!process.argv[2]) {
+      // A slow calculator script must not swallow the first keystrokes on the directory.
+      const startup = 'https://startup.test/'
+      let resume
+      const paused = new Promise((resolve) => { resume = resolve })
+      await page.route(startup + '**', async (route) => {
+        const file = new URL(route.request().url()).pathname.slice(1)
+        if (file === 'cost.js') await paused
+        return route.fulfill({ path: 'web/' + (file || 'index.html') })
+      })
+      await page.goto(startup, { waitUntil: 'commit' })
+      await visible.first().waitFor()
+      await page.keyboard.press('/')
+      await page.keyboard.type('deadline')
+      resume()
+      await page.waitForLoadState()
+      assert.equal(await search.inputValue(), 'deadline')
+      assert.equal(await visible.count(), 1)
       // Model a removed tool, a new group with a long label, and a crowded rail.
       const host = 'https://example.test/'
       await page.route(host + '**', (route) => {

@@ -399,6 +399,11 @@ main h1 {
   }
 }
 @media (max-width: 1079px) {
+  /* Hide wide controls during the frame before the drawer moves them. */
+  .bar .toolSearch,
+  body > .sidebar {
+    display: none;
+  }
   header .bar {
     height: 66px;
     max-width: none;

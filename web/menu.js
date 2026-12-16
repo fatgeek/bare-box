@@ -243,6 +243,7 @@ const toolMenu = (() => {
     }
   })
   function select(id) {
+    if (selected === id) return
     selected = id
     if (directory)
       directory.querySelector('h1').textContent =
@@ -255,7 +256,12 @@ const toolMenu = (() => {
     reset()
     layout()
   }
-  if (!directory)
+  // Home navigation is usable while the calculator modules are still loading.
+  if (directory) {
+    if (!location.hash || location.hash === '#directory') select('directory')
+    else if (location.hash === '#favorites') select('favorites')
+    else directory.hidden = true
+  } else
     select(
       location.pathname
         .split('/')
