@@ -26,6 +26,8 @@ const base = process.argv[2] || 'file://' + process.cwd() + '/web/index.html'
       await p.setViewportSize({ width: 1280, height: 900 })
     }
     await open('spool-check')
+    await answer(/Select a spool/)
+    await fill('tare', 230)
     await answer(/10 g short/)
     await fill('tare', 500)
     await answer(/cannot weigh/)

@@ -6,9 +6,24 @@
     id: 'spool-check',
     title: 'Spool Check',
     subtitle: 'Weigh a partial spool to see whether you can finish your print.',
-    help: '<p>Weigh the spool with the filament on it. Subtract the weight of an empty spool of the same kind and set aside a reserve for uncertainty. Include supports, priming and purge in your slicer estimate.</p><p>Use the total weight once for a whole batch. For repeated identical jobs, the reserve applies once to the spool. Saved weights stay in this browser.</p>',
-    inputs: `<section><h2 class="heading">On the scale</h2><div class="fields">
-      ${field('gross', 'Loaded spool', 485, 'g')}${field('tare', 'Empty spool', 230, 'g')}
+    help: '<p>Search for the manufacturer and select the matching spool to fill in an estimate. Each estimate uses two published figures within 3 g of each other. Individual spools can vary by more, so weigh a matching empty if the result is close. Choose Unknown manufacturer to enter your own weight.</p><p>Weigh the spool with the filament on it. Subtract the weight of an empty spool of the same kind and set aside a reserve for uncertainty. Include supports, priming and purge in your slicer estimate.</p><p>Use the total weight once for a whole batch. For repeated identical jobs, the reserve applies once to the spool. Saved weights stay in this browser.</p>',
+    inputs: `<section><h2 class="heading">On the scale</h2>
+      <div class="spoolLookup">
+        <div class="row">
+          <label for="spoolSearch">Manufacturer</label>
+          <button class="quiet" type="button" id="manualSpool">Unknown manufacturer</button>
+        </div>
+        <div class="control">
+          <input type="search" id="spoolSearch" role="combobox" placeholder="Search by brand or spool type"
+            aria-autocomplete="list" aria-controls="spoolMatches" aria-expanded="false"
+            autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        </div>
+        <ul id="spoolMatches" role="listbox" aria-label="Spool options" hidden></ul>
+        <span id="matchCount" role="status"></span>
+        <p hidden id="spoolInfo" class="note" role="status"></p>
+      </div>
+      <div class="fields">
+      ${field('gross', 'Loaded spool', 485, 'g')}${field('tare', 'Empty spool', '', 'g')}
       ${field('reserve', 'Reserve', 15, 'g')}
       <div class="field"><label for="savedSpool">Saved spool</label><div class="control"><select id="savedSpool"><option value="">Custom</option></select></div></div></div>
       <details><summary>Save or remove empty spool weights</summary>
@@ -75,9 +90,15 @@
             'Removed from this device.',
           )
       }
+      const clearLookup = setupSpoolLookup(() => {
+        if (select.value !== '') $('spoolName').value = ''
+        clearPreset()
+        refresh()
+      })
       select.onchange = () => {
         const p = presets[select.value]
         if (p) {
+          clearLookup()
           $('tare').value = p.weight
           $('spoolName').value = p.name
         }
@@ -86,6 +107,10 @@
         refresh()
       }
       $('tare').oninput = () => {
+        clearLookup()
+        clearPreset()
+      }
+      function clearPreset() {
         select.value = ''
         $('removeTare').disabled = true
         status.textContent = ''
@@ -111,6 +136,8 @@
       }
     },
     calculate() {
+      if (!read('tare'))
+        return '<p class="note">Select a spool or enter its empty weight to check how much filament is left.</p>'
       const gross = Math.round(num('gross') * 100),
         tare = Math.round(num('tare') * 100),
         reserve = Math.round(num('reserve') * 100)
@@ -120,6 +147,7 @@
       const available = gross - tare - reserve,
         per = Math.round(num('weight', 0.01) * 100),
         required = per * count('runs')
+      // All intermediate weights are hundredths of a gram.
       const left = available - required,
         capacity = Math.floor(available / per)
       const g = (n) => fmt(n / 100) + ' g'
@@ -139,7 +167,10 @@
           ['Needed for this order', g(required)],
           ['Maximum complete ' + (unit === 'item' ? 'items' : 'batches'), fmt(capacity)],
         ]) +
-        `<p class="note">The ${g(reserve)} reserve stays on the spool.</p>`
+        `<p class="note">The ${g(reserve)} reserve stays on the spool.</p>` +
+        (!$('spoolInfo').hidden && Math.abs(left) <= 1500
+          ? '<p class="note">Close call. Weigh an identical empty spool before relying on this estimate.</p>'
+          : '')
       )
     },
   })

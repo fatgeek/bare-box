@@ -24,3 +24,6 @@
 !/tests/tools.cjs
 !/tests/slice-fixtures.py
 !/package-lock.json
+
+!/tests/spool.cjs
+!/docs/spool-weights.md

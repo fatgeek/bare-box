@@ -17,7 +17,7 @@ Copy the quote or print it to PDF. The customer gets the item, quantity, prices 
 
 | Tool | What you can do |
 | --- | --- |
-| Spool Check | Weigh a partial spool and see whether there’s enough filament for the job. |
+| Spool Check | Search by manufacturer to fill in the [estimated empty weight](docs/spool-weights.md), or enter your own. Check whether the spool will finish a job. |
 | Finish By | Schedule plate changes backward from a deadline and export a CSV. |
 | Purge Cost | Compare the cost per copy across two plate layouts, including waste. |
 | Kit Planner | Count complete kits and find the parts you still need to print. |

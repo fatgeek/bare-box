@@ -445,3 +445,81 @@
     font-size: 13px;
   }
 }
+
+/* Manufacturer lookup */
+.spoolLookup {
+  position: relative;
+  min-width: 0;
+  margin-bottom: 20px;
+}
+.spoolLookup .row {
+  flex-wrap: wrap;
+  gap: 0 10px;
+}
+.spoolLookup .quiet {
+  min-height: 38px;
+}
+#spoolSearch::placeholder {
+  color: var(--dim);
+}
+#spoolMatches {
+  position: absolute;
+  z-index: 5;
+  width: 100%;
+  max-height: min(22rem, 42dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  background: var(--panel);
+  border: 1px solid #52606c;
+  border-radius: 6px;
+  box-shadow: 0 10px 24px #0005;
+}
+#spoolMatches li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--dim);
+  cursor: pointer;
+}
+#spoolMatches li + li {
+  border-top: var(--border);
+}
+#spoolMatches strong {
+  display: block;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 590;
+}
+#spoolMatches b {
+  color: var(--accent);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#spoolMatches li:hover,
+#spoolMatches [aria-selected='true'] {
+  background: #243340;
+  box-shadow: inset 3px 0 var(--accent);
+}
+#matchCount {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#spoolInfo {
+  margin: 10px 0 0;
+}
+#spoolInfo a {
+  display: inline-block;
+}
+#inputs-spool-check .heading:first-child {
+  margin-bottom: 8px;
+}
