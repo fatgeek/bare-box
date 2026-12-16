@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#111417" />
+    <title>Fix stringing on 3D prints — Bare Box</title>
+    <meta
+      name="description"
+      content="Narrow down the cause of fine strands between parts. Run a small test before reprinting the whole job."
+    />
+    <meta property="og:title" content="Fix stringing on 3D prints — Bare Box" />
+    <meta
+      property="og:description"
+      content="Narrow down the cause of fine strands between parts. Run a small test before reprinting the whole job."
+    />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="../menu.css" />
+    <link rel="stylesheet" href="../hub.css" />
+    <script defer src="../menu.js"></script>
+    <script defer src="../hub.js"></script>
+    <script defer src="../stringing.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="logo" href="../index.html"
+          ><img width="32" height="34" src="../mark.svg" alt="" />Bare Box</a
+        >
+        <a class="home" href="../index.html">Calculators</a>
+        <details class="hub-menu">
+          <summary>More tools</summary>
+          <div>
+            <a href="../index.html">All calculators</a
+            ><a href="../tools/leftover-filament.html">Leftover filament finder</a
+            ><a href="../tools/3mf-to-stl.html">3MF to STL converter</a
+            ><a href="../materials/pla-vs-petg.html">PLA vs PETG</a
+            ><a href="../reference/heat-set-inserts.html">Heat-set insert hole sizes</a>
+          </div>
+        </details>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1>Fix stringing on 3D prints</h1>
+      <p class="intro">
+        Narrow down the cause of fine strands between parts. Run a small test before reprinting the
+        whole job.
+      </p>
+      <div class="split">
+        <section class="panel">
+          <h2>What changed?</h2>
+          <label
+            >Print symptom<select id="symptom">
+              <option>Fine hairs between separate parts</option>
+              <option>Strings plus popping or rough surfaces</option>
+              <option>Heavy strands or blobs on travel moves</option>
+              <option>Strings after changing slicer settings</option>
+            </select></label
+          >
+          <label
+            >Have you checked this spool against dry filament?<select id="dry">
+              <option>Not yet</option>
+              <option>Yes, a known dry spool also strings</option>
+            </select></label
+          >
+          <label
+            >Material<select id="polymer">
+              <option>PLA</option>
+              <option>PETG</option>
+              <option>Other</option>
+            </select></label
+          >
+        </section>
+        <section class="panel feature">
+          <div class="result" aria-live="polite">
+            <span>First check</span><strong id="first"></strong>
+            <p id="why"></p>
+          </div>
+          <a class="primary" href="../models/stringing.stl" download>Download two-tower test STL</a>
+          <p>50 × 14 mm base · about 2.83 g of PLA in our sample slice</p>
+        </section>
+      </div>
+      <section class="panel">
+        <h2>Isolate one change at a time</h2>
+        <ol>
+          <li>
+            Print the towers with your normal profile and keep the result as a baseline. Compare
+            strands across the gap at the same height.
+          </li>
+          <li>
+            Rule out moisture with a known dry spool of the same grade. Follow the manufacturer’s
+            drying guidance for that filament and reel.
+          </li>
+          <li>
+            If the profile is running hot, try one 5 °C step down within the filament maker’s range.
+            Revert if extrusion becomes uneven or layers bond poorly.
+          </li>
+          <li>
+            Check retraction against the printer’s stock profile. Vary only one setting per run. A
+            direct-drive setting may not suit a Bowden extruder.
+          </li>
+          <li>
+            Inspect the slicer’s travel preview. If needed, try avoiding crossings over external
+            walls. Compare with the original test before rerunning a full job.
+          </li>
+        </ol>
+        <p>
+          Further reading ·
+          <a href="https://help.prusa3d.com/article/stringing-and-oozing_1805"
+            >Stringing and oozing</a
+          >
+          · <a href="https://help.prusa3d.com/article/drying-filament_332086">Drying filament</a>
+        </p>
+      </section>
+    </main>
+    <footer class="wrap">
+      <nav aria-label="Related tools">
+        <a href="../tools/leftover-filament.html">Leftover filament finder</a
+        ><a href="../tools/3mf-to-stl.html">3MF to STL converter</a
+        ><a href="../materials/pla-vs-petg.html">PLA vs PETG</a
+        ><a href="../reference/heat-set-inserts.html">Heat-set insert hole sizes</a>
+      </nav>
+      <p>Files and calculations stay in this browser. No account required.</p>
+    </footer>
+  </body>
+</html>

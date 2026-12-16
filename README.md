@@ -25,6 +25,18 @@ Copy the quote or print it to PDF. The customer gets the item, quantity, prices 
 | Kit Planner | Count complete kits and find the parts you still need to print. |
 | Fit Gauge | Download a labeled STL to test hole sizes with a real peg. |
 
+## Standalone tools and guides
+
+The **More tools** menu links to five pages that also open directly. No account or model marketplace is required.
+
+- [Leftover filament finder](web/tools/leftover-filament.html) filters eleven original small prints by remaining grams and reserve. It also compares sliced files with weight metadata locally, per plate. For multicolor jobs, check each material separately. Spool Check passes weights in the URL fragment only.
+- [3MF to STL](web/tools/3mf-to-stl.html) exports one mesh instance or all placed meshes to a binary STL in millimeters. It handles nested transforms, reflections and linked model files inside the package. Slicer attributes, materials and colors are lost. No boolean merging, model repair or reconstruction from G-code. Limits include 24 MiB of uncompressed model XML, 500 mesh instances, and 500,000 triangles or vertices per build.
+- [PLA vs PETG](web/materials/pla-vs-petg.html) compares standard materials by project and equipment.
+- [Heat-set inserts](web/reference/heat-set-inserts.html) lists specific metric inserts and generates test strips from a chart or custom dimensions.
+- [Stringing](web/troubleshooting/stringing.html) suggests the first test and provides a two-tower STL.
+
+The [model source](docs/catalog.scad) and [catalog builder](docs/catalog.py) document the geometry and estimate settings. With OpenSCAD and PrusaSlicer 2.9.2 on PATH, run `python3 docs/catalog.py` to regenerate the STLs and weights. Keep the generated G-code temporary. Reference estimates assume 1.75 mm filament, a 0.4 mm nozzle, 0.2 mm layers, 2 perimeters, 4 solid layers above and below, 15% grid infill and no skirt. PLA and PETG use assumed densities of 1.24 and 1.27 g/cm³. Re-slice each STL for your printer before relying on the estimate. These models have been checked in a slicer only.
+
 ## Open a gauge in a slicer
 
 **Download STL** saves the model locally. **Open in EasyPrint** sends the same generated file to Printables and opens a new tab. You may need to sign in. On desktop, **Open in PrusaSlicer** uses the installed app and may prompt you to allow it to open.

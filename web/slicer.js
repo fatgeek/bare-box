@@ -165,7 +165,7 @@ const slicer = (() => {
     return parse(head.slice(0, head.lastIndexOf('\n')) + '\n' + tail.slice(tail.indexOf('\n') + 1))
   }
   // ZIP central directory lets us read only the slice summary, even for large projects.
-  async function archive(file) {
+  async function archive(file, modelsOnly = false) {
     const size = Math.min(65557, file.size),
       tail = await view(file, file.size - size, size)
     let p = size - 22
@@ -182,6 +182,7 @@ const slicer = (() => {
       invalid('This archive is too complex. Export a single plate as G-code.')
     const dir = await view(file, offset, bytes),
       entries = []
+    const models = new Map()
     let config
     for (let i = 0, j = 0; i < count; i++) {
       if (j + 46 > bytes || dir.getUint32(j, true) !== 0x02014b50) invalid('Invalid 3MF directory.')
@@ -193,18 +194,23 @@ const slicer = (() => {
         size: dir.getUint32(j + 24, true),
         pos: dir.getUint32(j + 42, true),
       }
+      if (modelsOnly && (name.endsWith('.model') || name === '_rels/.rels')) {
+        if (models.has(name)) invalid('Duplicate model entry.')
+        models.set(name, item)
+      }
       if (name === 'metadata/slice_info.config') config = item
       if (/^(?:metadata\/)?[^/]+\.gcode$/.test(name) && item.size) entries.push({ ...item, name })
       j += 46 + len + dir.getUint16(j + 30, true) + dir.getUint16(j + 32, true)
     }
     async function extract(item, partial) {
+      const limit = modelsOnly ? 24 * MiB : 2 * MiB
       const h = await view(file, item.pos, 30)
       if (h.getUint32(0, true) !== 0x04034b50 || h.getUint16(6, true) & 1)
         invalid('Unreadable 3MF entry.')
       const start = item.pos + 30 + h.getUint16(26, true) + h.getUint16(28, true)
       if (
         start + item.packed > file.size ||
-        (!partial && (item.size > 2 * MiB || item.packed > 3 * MiB))
+        (!partial && (item.size > limit || item.packed > limit + MiB))
       )
         invalid('Invalid or oversized slice summary.')
       const blob = file.slice(start, start + item.packed)
@@ -216,11 +222,16 @@ const slicer = (() => {
       const data = await unpack(
         blob,
         'deflate-raw',
-        Math.min(item.size, partial ? MiB : 2 * MiB),
+        Math.min(item.size, partial ? MiB : limit),
         partial,
       )
       const text = decode(data)
       return partial ? parse(item.size > MiB ? text.slice(0, text.lastIndexOf('\n')) : text) : text
+    }
+    if (modelsOnly) {
+      if ([...models.values()].reduce((sum,item)=>sum+item.size,0)>24*MiB || models.size>256)
+        invalid('This project exceeds the model limit. Export fewer parts at once.')
+      return { names: [...models.keys()], read: name => extract(models.get(name), false) }
     }
     if (config) {
       const xml = await extract(config, false)
@@ -283,6 +294,6 @@ const slicer = (() => {
       )
     return plates
   }
-  return { load, parse, seconds }
+  return { load, parse, seconds, models: file => archive(file, true) }
 })()
 if (typeof module !== 'undefined') module.exports = slicer

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#111417" />
+    <title>PLA vs PETG — Bare Box</title>
+    <meta
+      name="description"
+      content="Choose a filament for your project. Compare detail, flexibility, heat resistance and print behavior."
+    />
+    <meta property="og:title" content="PLA vs PETG — Bare Box" />
+    <meta
+      property="og:description"
+      content="Choose a filament for your project. Compare detail, flexibility, heat resistance and print behavior."
+    />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="../menu.css" />
+    <link rel="stylesheet" href="../hub.css" />
+    <script defer src="../menu.js"></script>
+    <script defer src="../hub.js"></script>
+    <script defer src="../materials.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="logo" href="../index.html"
+          ><img width="32" height="34" src="../mark.svg" alt="" />Bare Box</a
+        >
+        <a class="home" href="../index.html">Calculators</a>
+        <details class="hub-menu">
+          <summary>More tools</summary>
+          <div>
+            <a href="../index.html">All calculators</a
+            ><a href="../tools/leftover-filament.html">Leftover filament finder</a
+            ><a href="../tools/3mf-to-stl.html">3MF to STL converter</a
+            ><a href="../reference/heat-set-inserts.html">Heat-set insert hole sizes</a
+            ><a href="../troubleshooting/stringing.html">Fix stringing on 3D prints</a>
+          </div>
+        </details>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1>PLA vs PETG</h1>
+      <p class="intro">
+        Choose a filament for your project. Compare detail, flexibility, heat resistance and print
+        behavior.
+      </p>
+      <div class="split">
+        <section class="panel">
+          <h2>What are you making?</h2>
+          <label
+            >Project<select id="use">
+              <option>Miniature or display piece</option>
+              <option>Rigid indoor jig</option>
+              <option>Clip that needs some flex</option>
+              <option>Outdoor planter</option>
+              <option>Part exposed to high heat</option>
+            </select></label
+          >
+          <label
+            >Printer and surface<select id="bed">
+              <option>Compatible with both materials</option>
+              <option>PLA only</option>
+              <option>Unsure about PETG compatibility</option>
+            </select></label
+          >
+        </section>
+        <section class="panel feature" aria-live="polite">
+          <div class="result"><span>Starting point</span><strong id="pick"></strong></div>
+          <p id="reason"></p>
+        </section>
+      </div>
+      <section class="panel">
+        <h2>Standard PLA and PETG compared</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>PLA</th>
+              <th>PETG</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Fine detail</th>
+              <td>Crisp edges and small features</td>
+              <td>Often leaves more strings between features</td>
+            </tr>
+            <tr>
+              <th>Under load</th>
+              <td>Stiff, can snap when bent</td>
+              <td>More forgiving under flex and impact</td>
+            </tr>
+            <tr>
+              <th>Warm conditions</th>
+              <td>Can soften in a hot car</td>
+              <td>Usually tolerates more heat. Check the exact grade.</td>
+            </tr>
+            <tr>
+              <th>Supports</th>
+              <td>Usually easier to remove</td>
+              <td>Can bond firmly to the print</td>
+            </tr>
+            <tr>
+              <th>First layer</th>
+              <td>Often easy on smooth PEI</td>
+              <td>Can bond too strongly to smooth PEI. Follow your plate guide.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Formulation, moisture, print orientation and wall count all matter. Start with your
+          slicer’s profile for the actual material and check the spool maker’s limits.
+        </p>
+        <p>
+          Further reading from Prusa · <a href="https://help.prusa3d.com/article/pla_2062">PLA</a> ·
+          <a href="https://help.prusa3d.com/article/petg_2059">PETG</a>
+        </p>
+      </section>
+    </main>
+    <footer class="wrap">
+      <nav aria-label="Related tools">
+        <a href="../tools/leftover-filament.html">Leftover filament finder</a
+        ><a href="../tools/3mf-to-stl.html">3MF to STL converter</a
+        ><a href="../reference/heat-set-inserts.html">Heat-set insert hole sizes</a
+        ><a href="../troubleshooting/stringing.html">Fix stringing on 3D prints</a>
+      </nav>
+      <p>Files and calculations stay in this browser. No account required.</p>
+    </footer>
+  </body>
+</html>

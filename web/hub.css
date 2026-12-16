@@ -1,0 +1,416 @@
+@font-face {
+  font-family: Inter;
+  src: url('./inter.woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url('./manrope.woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --accent: #69b6ff;
+  --dim: #b8c4d0;
+  --panel: #1b2025;
+  --line: #353e47;
+  --pad: clamp(18px, 2.6vw, 32px);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #111417;
+  color: #f5f8fc;
+  font:
+    16px/1.58 Inter,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.wrap {
+  width: min(1080px, 92%);
+  margin: auto;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+.top,
+.logo,
+.line,
+footer nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.top {
+  min-height: 76px;
+}
+.logo {
+  color: white;
+  text-decoration: none;
+  gap: 11px;
+  font:
+    800 24px Manrope,
+    sans-serif;
+  letter-spacing: -0.035em;
+  margin-right: auto;
+}
+.home {
+  color: #ced7e3;
+  font-size: 14px;
+  text-decoration: none;
+}
+.top .hub-menu {
+  margin-left: 8px;
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 4px;
+}
+a:hover {
+  color: white;
+}
+h1,
+h2,
+h3,
+strong {
+  font-family: Manrope, sans-serif;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+h1 {
+  font-size: clamp(29px, 3.5vw, 42px);
+  margin: 38px 0 10px;
+}
+h2,
+h3,
+p,
+ol {
+  margin: 0;
+}
+h2 {
+  font-size: 22px;
+}
+h3 {
+  font-size: 18px;
+}
+p,
+ol {
+  color: var(--dim);
+  max-width: 84ch;
+}
+p,
+.panel label,
+.primary,
+li,
+table {
+  margin-top: 16px;
+}
+.intro {
+  font-size: 17px;
+  margin: 0 0 28px;
+}
+.split,
+.controls,
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.panel,
+.card {
+  padding: var(--pad);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  min-width: 0;
+}
+.panel p,
+.note,
+li {
+  font-size: 15px;
+}
+main > .panel {
+  margin-top: 20px;
+}
+.controls {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+}
+.controls.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 20px;
+}
+.panel .controls label {
+  margin: 0;
+}
+label,
+.result span {
+  color: #dee5ed;
+  font-size: 14px;
+  font-weight: 550;
+  display: block;
+}
+input,
+select,
+button,
+.primary {
+  font: inherit;
+  border-radius: 8px;
+  min-height: 46px;
+}
+input,
+select {
+  background: #11151a;
+  display: block;
+  font-size: 16px;
+  color: white;
+  border: 1px solid #465260;
+  margin-top: 8px;
+  padding: 10px 12px;
+  width: 100%;
+  min-width: 0;
+}
+input:read-only {
+  color: #bcd3ec;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+button,
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 1px solid #445d79;
+  background: #1b3045;
+  color: #aed8ff;
+  padding: 10px 16px;
+  font-size: 15px;
+  font-weight: 650;
+  text-decoration: none;
+  text-align: center;
+}
+button:hover {
+  background: #244668;
+}
+.primary {
+  background: var(--accent);
+  border: 0;
+  color: #071727;
+}
+.primary:hover {
+  background: #99cfff;
+  color: #071727;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.result strong {
+  display: block;
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 780;
+  margin-top: 7px;
+  letter-spacing: -0.035em;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+.feature {
+  background: linear-gradient(115deg, #1b242e, #192e43);
+  border-color: #334b66;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+}
+.line {
+  justify-content: space-between;
+  margin-top: 32px;
+}
+.catalog {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 22px 0;
+}
+.card {
+  padding: 0 20px 20px;
+  display: flex;
+  flex-direction: column;
+}
+.card img {
+  max-width: 100%;
+  width: 100%;
+  height: 158px;
+  object-fit: contain;
+  padding: 12px 0;
+  filter: drop-shadow(0 8px 9px #08132096);
+}
+.card p {
+  font-size: 14px;
+  margin: 6px 0 12px;
+}
+.card .line {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  gap: 4px;
+}
+.card strong {
+  font-size: 19px;
+}
+.card a {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 0;
+}
+.card small {
+  color: #a1d7bc;
+}
+.fileRow {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.drop {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: 20px;
+  min-height: 166px;
+  border: 1px dashed var(--accent);
+}
+.drop svg {
+  pointer-events: none;
+}
+#geometry {
+  margin: 20px 0 0;
+}
+#geometry strong {
+  font-size: 23px;
+}
+#status {
+  overflow-wrap: anywhere;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  text-align: left;
+}
+th,
+td {
+  font-weight: 450;
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+th {
+  font-weight: 650;
+}
+td {
+  color: #c4cfdb;
+}
+thead th {
+  color: var(--accent);
+}
+#chart td:nth-child(3) {
+  color: white;
+  font-weight: 700;
+}
+#chart .active {
+  background: #25384a;
+}
+ol {
+  padding-left: 22px;
+}
+li::marker {
+  color: var(--accent);
+  font-weight: 650;
+}
+footer.wrap {
+  margin: 38px auto;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+footer nav {
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 850px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .catalog,
+  .controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .top {
+    min-height: 62px;
+  }
+  .logo {
+    font-size: 20px;
+  }
+  .logo img {
+    width: 26px;
+  }
+  .home {
+    display: none;
+  }
+  h1 {
+    margin-top: 26px;
+  }
+  .intro {
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+  .controls {
+    gap: 14px;
+  }
+  .catalog {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .line {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .line h2 {
+    font-size: 19px;
+  }
+  th,
+  td {
+    font-size: 13px;
+    padding: 10px 4px;
+    overflow-wrap: anywhere;
+  }
+  #chart {
+    table-layout: fixed;
+  }
+  #chart th,
+  #chart td {
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+  #chart th:first-child {
+    width: 26%;
+  }
+  .primary {
+    width: 100%;
+  }
+  input,
+  select {
+    padding-inline: 7px;
+  }
+}

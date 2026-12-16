@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#111417" />
+    <title>3MF to STL converter — Bare Box</title>
+    <meta
+      name="description"
+      content="Extract one part or the entire build from a 3MF file. Your model stays in this browser."
+    />
+    <meta property="og:title" content="3MF to STL converter — Bare Box" />
+    <meta
+      property="og:description"
+      content="Extract one part or the entire build from a 3MF file. Your model stays in this browser."
+    />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="../menu.css" />
+    <link rel="stylesheet" href="../hub.css" />
+    <script defer src="../menu.js"></script>
+    <script defer src="../hub.js"></script>
+    <script defer src="../slicer.js"></script>
+    <script defer src="../converter.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="logo" href="../index.html"
+          ><img width="32" height="34" src="../mark.svg" alt="" />Bare Box</a
+        >
+        <a class="home" href="../index.html">Calculators</a>
+        <details class="hub-menu">
+          <summary>More tools</summary>
+          <div>
+            <a href="../index.html">All calculators</a
+            ><a href="../tools/leftover-filament.html">Leftover filament finder</a
+            ><a href="../materials/pla-vs-petg.html">PLA vs PETG</a
+            ><a href="../reference/heat-set-inserts.html">Heat-set insert hole sizes</a
+            ><a href="../troubleshooting/stringing.html">Fix stringing on 3D prints</a>
+          </div>
+        </details>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1>3MF to STL converter</h1>
+      <p class="intro">
+        Extract one part or the entire build from a 3MF file. Your model stays in this browser.
+      </p>
+      <div class="split">
+        <section class="panel">
+          <h2>Choose a 3MF project</h2>
+          <button class="drop" id="drop">
+            <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+              <path fill="#82c5ff" d="M32 3 59 17 32 31 5 17Z" />
+              <path fill="#3a79bf" d="M5 21 30 34V61L5 48Z" />
+              <path fill="#56a6e9" d="M59 21 34 34V61L59 48Z" /></svg
+            >Drop a 3MF here or browse
+          </button>
+          <input id="file" type="file" hidden accept=".3mf" />
+          <p id="status" role="status">
+            Choose a project containing triangle meshes. A job containing only toolpaths has no
+            model to extract.
+          </p>
+        </section>
+        <section class="panel">
+          <h2>STL output</h2>
+          <label
+            >Parts to include<select id="objects" disabled>
+              <option>Entire build</option>
+            </select></label
+          >
+          <div id="geometry" class="result" aria-live="polite">
+            <span>Dimensions in millimeters</span><strong>—</strong>
+          </div>
+          <button class="primary" disabled id="export">Download STL</button>
+        </section>
+      </div>
+      <section class="panel">
+        <h2>What changes when you convert?</h2>
+        <p>
+          STL keeps the triangles. Colors, filament assignments, modifiers and slicer settings can’t
+          be stored as settings in STL. The converter applies component positions and scales, and
+          writes binary STL coordinates in millimeters. Check the result in your slicer, especially
+          if your project contains overlapping parts or helper meshes.
+        </p>
+        <p>
+          Use Entire build for all placed meshes, or choose one instance to extract it. For a
+          multi-plate project this can include geometry from several plates. Meshes remain separate
+          shells. Keep the original 3MF to edit the project later.
+        </p>
+        <p>
+          The project limit is 24 MiB of uncompressed model XML and 500 mesh instances. For larger
+          or unsupported files, open the original in your desktop slicer and export the model as
+          STL. To estimate a job from a sliced file, use
+          <a href="../index.html#pricing">Pricing</a>.
+        </p>
+      </section>
+    </main>
+    <footer class="wrap">
+      <nav aria-label="Related tools">
+        <a href="../tools/leftover-filament.html">Leftover filament finder</a
+        ><a href="../materials/pla-vs-petg.html">PLA vs PETG</a
+        ><a href="../reference/heat-set-inserts.html">Heat-set insert hole sizes</a
+        ><a href="../troubleshooting/stringing.html">Fix stringing on 3D prints</a>
+      </nav>
+      <p>Files and calculations stay in this browser. No account required.</p>
+    </footer>
+  </body>
+</html>

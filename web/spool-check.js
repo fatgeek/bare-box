@@ -167,7 +167,7 @@
           ['Needed for this order', g(required)],
           ['Maximum complete ' + (unit === 'item' ? 'items' : 'batches'), fmt(capacity)],
         ]) +
-        `<p class="note">The ${g(reserve)} reserve stays on the spool.</p>` +
+        `<p class="note">The ${g(reserve)} reserve stays on the spool.</p><p class="note"><a href="./tools/leftover-filament.html#left=${(gross-tare)/100}&amp;keep=${reserve/100}">Find small prints for this spool →</a></p>` +
         (!$('spoolInfo').hidden && Math.abs(left) <= 1500
           ? '<p class="note">Close call. Weigh an identical empty spool before relying on this estimate.</p>'
           : '')

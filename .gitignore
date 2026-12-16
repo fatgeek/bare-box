@@ -37,3 +37,12 @@
 !/web/icon-*.png
 !/web/apple-touch-icon.png
 !/tests/install.cjs
+
+!/web/tools/
+!/web/reference/
+!/web/materials/
+!/web/troubleshooting/
+!/web/models/
+!/tests/hub.cjs
+!/docs/catalog.scad
+!/docs/catalog.py

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#111417" />
+    <title>Leftover filament finder — Bare Box</title>
+    <meta
+      name="description"
+      content="Find small prints that fit the grams left on your spool, or check your own sliced files."
+    />
+    <meta property="og:title" content="Leftover filament finder — Bare Box" />
+    <meta
+      property="og:description"
+      content="Find small prints that fit the grams left on your spool, or check your own sliced files."
+    />
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="../menu.css" />
+    <link rel="stylesheet" href="../hub.css" />
+    <script defer src="../menu.js"></script>
+    <script defer src="../hub.js"></script>
+    <script defer src="../slicer.js"></script>
+    <script defer src="../models/catalog.js"></script>
+    <script defer src="../finder.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="logo" href="../index.html"
+          ><img width="32" height="34" src="../mark.svg" alt="" />Bare Box</a
+        >
+        <a class="home" href="../index.html">Calculators</a>
+        <details class="hub-menu">
+          <summary>More tools</summary>
+          <div>
+            <a href="../index.html">All calculators</a
+            ><a href="../tools/3mf-to-stl.html">3MF to STL converter</a
+            ><a href="../materials/pla-vs-petg.html">PLA vs PETG</a
+            ><a href="../reference/heat-set-inserts.html">Heat-set insert hole sizes</a
+            ><a href="../troubleshooting/stringing.html">Fix stringing on 3D prints</a>
+          </div>
+        </details>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1>Leftover filament finder</h1>
+      <p class="intro">
+        Find small prints that fit the grams left on your spool, or check your own sliced files.
+      </p>
+      <section class="panel">
+        <div class="controls">
+          <label
+            >Filament left (g)<input
+              id="left"
+              type="number"
+              min="0"
+              max="100000"
+              step=".01"
+              value="20"
+          /></label>
+          <label
+            >Keep in reserve (g)<input
+              id="keep"
+              type="number"
+              min="0"
+              max="100000"
+              step=".01"
+              value="3"
+          /></label>
+          <label
+            >Sample material<select id="material">
+              <option value="pla">PLA</option>
+              <option value="petg">PETG</option>
+            </select></label
+          >
+          <div class="result" aria-live="polite">
+            <span>Available to print</span><strong id="available"></strong>
+          </div>
+        </div>
+        <p>
+          Use net filament weight. <a href="../index.html#spool-check">Weigh a loaded spool</a> if
+          you need to subtract the empty reel.
+        </p>
+      </section>
+      <div class="line">
+        <h2 id="matches">Small prints</h2>
+        <button id="choose">Check my files</button
+        ><input id="files" type="file" multiple hidden accept=".gcode,.gco,.g,.bgcode,.3mf" />
+      </div>
+      <p class="note">
+        Check up to 20 sliced G-code, BGCODE or 3MF files with weight estimates. Files from any
+        model site are welcome.
+      </p>
+      <div id="uploads" aria-live="polite"></div>
+      <div class="catalog" id="catalog"></div>
+      <section class="panel">
+        <h2>Where the weights come from</h2>
+        <p>
+          We sliced each original STL once per material in PrusaSlicer 2.9.2 with a 0.4 mm nozzle,
+          0.2 mm layers, two walls, four top and bottom layers and 15% grid infill. We used 1.75 mm
+          filament at 1.24 g/cm³ for PLA and 1.27 for PETG.
+        </p>
+        <p>
+          These are single-copy slicer estimates. Your printer, profile, priming, supports and purge
+          can change the total. Leave a reserve and re-slice before committing the last grams. For
+          multicolor jobs compare each spool separately.
+        </p>
+      </section>
+    </main>
+    <footer class="wrap">
+      <nav aria-label="Related tools">
+        <a href="../tools/3mf-to-stl.html">3MF to STL converter</a
+        ><a href="../materials/pla-vs-petg.html">PLA vs PETG</a
+        ><a href="../reference/heat-set-inserts.html">Heat-set insert hole sizes</a
+        ><a href="../troubleshooting/stringing.html">Fix stringing on 3D prints</a>
+      </nav>
+      <p>Files and calculations stay in this browser. No account required.</p>
+    </footer>
+  </body>
+</html>
