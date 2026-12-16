@@ -105,6 +105,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (place === footer) footer.prepend(trigger)
     else place.append(trigger)
   }
+  const contact = document.querySelector('[data-contact]')
+  if (contact) {
+    contact.hidden = false
+    contact.onclick = () => show()
+  }
   close.onclick = thanks.querySelector('button').onclick = () => dialog.close()
   dialog.oncancel = (event) => {
     if (pending) event.preventDefault()

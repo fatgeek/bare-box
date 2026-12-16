@@ -29,10 +29,7 @@
     <header><div class="wrap bar"></div></header>
     <main class="wrap" id="content" tabindex="-1">
       <h1>PLA vs PETG</h1>
-      <p class="intro">
-        Choose a filament for your project. Compare detail, flexibility, heat resistance and print
-        behavior.
-      </p>
+      <p class="intro">Choose PLA for crisp detail and easy printing. Pick PETG for a part that needs to flex or tolerate more warmth.</p>
       <div class="split">
         <section class="panel">
           <h2>What are you making?</h2>
@@ -54,8 +51,8 @@
           >
         </section>
         <section class="panel feature" aria-live="polite">
-          <div class="result"><span>Starting point</span><strong id="pick"></strong></div>
-          <p id="reason"></p>
+          <div class="result"><span>Starting point</span><strong id="pick">PLA</strong></div>
+          <p id="reason">Fine lettering, facial features and edges tend to come out cleaner. PLA also makes removing supports easier.</p>
         </section>
       </div>
       <section class="panel">
@@ -104,6 +101,44 @@
           Further reading from Prusa · <a href="https://help.prusa3d.com/article/pla_2062">PLA</a> ·
           <a href="https://help.prusa3d.com/article/petg_2059">PETG</a>
         </p>
+      </section>
+      <section class="panel">
+        <h2>Temperatures and weight</h2>
+        <p>These are examples for standard Prusament grades. The first two rows show the first
+          layer followed by the remaining layers. Use the profile for your printer and spool.</p>
+        <table>
+          <thead><tr><th>Property</th><th>PLA</th><th>PETG</th></tr></thead>
+          <tbody>
+            <tr><th>Nozzle</th><td>215 / 210 °C</td><td>230 / 240 °C</td></tr>
+            <tr><th>Bed</th><td>60 / 60 °C</td><td>85 / 90 °C</td></tr>
+            <tr><th>Heat deflection at 0.45 MPa</th><td>55 °C</td><td>68 °C</td></tr>
+            <tr><th>Density</th><td>1.24 g/cm³</td><td>1.27 g/cm³</td></tr>
+          </tbody>
+        </table>
+        <p>Prusa’s printing recommendations are linked above. Density and heat deflection come
+          from the manufacturer’s technical data sheets for
+          <a href="https://prusament.com/wp-content/uploads/2022/10/PLA_Prusament_TDS_2021_10_EN.pdf#page=2">PLA</a>
+          and <a href="https://prusament.com/wp-content/uploads/2022/10/PETG_Prusament_TDS_2021_10_EN.pdf#page=2">PETG</a>.</p>
+        <h3>What changes when the part gets warm?</h3>
+        <p>Heat deflection measures when a test piece bends by a specified amount under load.
+          Your part can creep at a lower temperature if a screw pulls on a thin wall for days.
+          A bracket pressed against a sunny window faces a different test from a pot sitting
+          on the sill. Check where the load lands, how hot the surface gets and how long the
+          part has to hold its shape. For a loaded part, test a sample in the actual conditions.</p>
+        <h3>How much filament will you need?</h3>
+        <p>For 10 cm³ of deposited plastic, multiply volume by density. That gives 12.4 g of PLA
+          or 12.7 g of PETG. A slicer can change wall widths, support gaps and flow when you
+          change profiles. Slice each version before you weigh the spool or price the part.
+          The outside dimensions alone include empty space between the walls.</p>
+        <h3>Try the difficult feature first</h3>
+        <p>For a snap clip, slice a short section containing the hook and the bend. Keep the
+          same wall count and orientation you plan to use on the final print. Flex it through
+          its normal travel several times. Look for whitening at the root, a split along a layer
+          or a permanent gap after release. Change one feature at a time so you can tell whether
+          the material, orientation or thickness made the difference.</p>
+        <p>If PETG leaves wisps across the opening, try the
+          <a href="../troubleshooting/stringing.html">two-tower stringing test</a> before
+          printing the rest of the assembly.</p>
       </section>
     </main>
     <footer class="wrap">

@@ -5,14 +5,26 @@ const tools = (() => {
   const directoryTitle = document.title,
     pricingHelp = $('help').onclick
   let current = ''
+  // The portable edition uses fragments. A static host can also supply real
+  // paths and page metadata, without losing unsaved work between calculators.
+  const pages = window.bareRoutes
   function route() {
     const hash = location.hash.slice(1).replace(/^(?:inputs|results)-/, '')
-    const key = ['calculator', 'result'].includes(hash) ? 'pricing' : hash
+    const path = pages && toolCatalog.find((item) => item.path === location.pathname)
+    const alias = ['calculator', 'result'].includes(hash) ? 'pricing' : hash
+    const isRoute = ['favorites', 'directory', 'pricing'].includes(alias) || entries.has(alias)
+    const key = isRoute ? alias : path?.id
     const known = toolCatalog.some((item) => item.href === '#' + key)
     const active = known ? entries.get(key) : undefined
     const id =
       active || (known && key === 'pricing') ? key : key === 'favorites' ? key : 'directory'
     const home = id === 'directory' || id === 'favorites'
+    const page = pages?.[home ? 'directory' : id]
+    const legacy = id !== 'favorites' && (hash === 'directory' || hash === id)
+    if (page && (location.pathname !== page.path || legacy)) {
+      const anchor = hash === 'favorites' || /^(?:#inputs-|#results-|#result$|#calculator$)/.test(location.hash)
+      history.replaceState(null, '', page.path + location.search + (anchor ? location.hash : ''))
+    }
     if (id === current) return
     const navigating = !!current
     current = id
@@ -24,6 +36,16 @@ const tools = (() => {
     $('workbench').hidden = !active
     document.body.classList.toggle('toolOpen', id !== 'pricing')
     for (const [code, entry] of entries) entry.el.hidden = code !== key
+    const heading = $(home ? 'favorites' : id)
+    for (const node of document.querySelectorAll('main h1, #favorites, #pricing, .toolHeading > h2')) {
+      const tag = node === heading ? 'h1' : 'h2'
+      if (node.localName === tag) continue
+      const replacement = document.createElement(tag)
+      replacement.id = node.id
+      replacement.textContent = node.textContent
+      node.replaceWith(replacement)
+    }
+    if (page && !home) $(id).textContent = page.heading
     toolMenu.select(id)
     const skip = document.querySelector('.skip')
     skip.onclick = home
@@ -43,6 +65,14 @@ const tools = (() => {
         ? 'Favorites — Bare Box'
         : directoryTitle
       : (active ? active.title : '3D Print Pricing Calculator') + ' — Bare Box'
+    if (page) {
+      document.querySelectorAll('head [data-route]').forEach((node) => node.remove())
+      document.head.insertAdjacentHTML('beforeend', page.head)
+      if (id !== 'favorites') document.title = page.title
+      $('routeNotes').innerHTML = page.notes
+      $('routeNotes').hidden = home
+      $('siteIntro').hidden = id !== 'directory'
+    }
     $('help').onclick = active ? () => modal(active.title, active.help) : pricingHelp
     if (active) {
       if (!active.ready) {
@@ -60,6 +90,19 @@ const tools = (() => {
   }
   document.addEventListener('DOMContentLoaded', route)
   window.addEventListener('hashchange', route)
+  if (pages) {
+    window.addEventListener('popstate', route)
+    const paths = new Set(Object.values(pages).map((page) => page.path))
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a')
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.altKey || e.ctrlKey || e.shiftKey ||
+          a.target || a.hasAttribute('download') || a.origin !== location.origin ||
+          !paths.has(a.pathname) || a.getAttribute('href').startsWith('#')) return
+      e.preventDefault()
+      history.pushState(null, '', a.pathname + (a.search || location.search) + a.hash)
+      route()
+    })
+  }
   // Refresh after Pricing's document input listener updates the shared formatter.
   document.addEventListener('input', (e) => {
     if (e.target === $('currency')) entries.get(current)?.refresh()
@@ -68,7 +111,7 @@ const tools = (() => {
     const el = document.createElement('div')
     el.hidden = true
     el.className = 'tool'
-    el.innerHTML = `<div class="toolHeading"><h1 id="${id}">${title}</h1><p>${subtitle}</p><a class="jump" href="#results-${id}">View results ↓</a></div>
+    el.innerHTML = `<div class="toolHeading"><h2 id="${id}">${title}</h2><p>${subtitle}</p><a class="jump" href="#results-${id}">View results ↓</a></div>
       <div class="workspace"><div class="panel toolInputs" id="inputs-${id}">${inputs}</div>
       <aside id="results-${id}" tabindex="-1" class="panel readout" aria-label="${title} results"><div class="answer" aria-live="polite"></div>
       <div class="extras"></div></aside></div>`

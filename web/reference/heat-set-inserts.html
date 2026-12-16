@@ -30,9 +30,7 @@
     <header><div class="wrap bar"></div></header>
     <main class="wrap" id="content" tabindex="-1">
       <h1>Heat-set insert hole sizes</h1>
-      <p class="intro">
-        Look up a specific insert, check the required depth and print a labeled test strip.
-      </p>
+      <p class="intro">Match the pilot hole to the exact insert series and length. For a CNC Kitchen M3 × 5.7 mm insert, start with a 4.0 mm finished bore and at least 6.7 mm depth.</p>
       <div class="split">
         <section class="panel">
           <h2>Insert specification</h2>
@@ -52,9 +50,9 @@
         </section>
         <section class="panel feature">
           <div class="result" aria-live="polite">
-            <span>Finished bore × minimum depth</span><strong id="bore"></strong>
+            <span>Finished bore × minimum depth</span><strong id="bore">4.0 × 6.7 mm</strong>
           </div>
-          <p id="samples"></p>
+          <p id="samples">Five labeled holes from 3.80 to 4.20 mm in 0.10 mm steps. Check the actual bores after printing.</p>
           <button class="primary" id="coupon">Download test strip STL</button>
         </section>
       </div>

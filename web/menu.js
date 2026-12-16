@@ -1,12 +1,17 @@
 'use strict'
 const toolMenu = (() => {
   const directory = document.querySelector('#directory')
-  const prefix = directory ? './' : '../'
-  const root = directory ? '' : '../index.html'
-  const href = (item) => (item.href.startsWith('#') ? root : prefix) + item.href
+  const hosted = document.body.hasAttribute('data-site')
+  const prefix = hosted ? '/' : directory ? './' : '../'
+  const root = hosted ? '/' : directory ? '' : '../index.html'
+  const href = (item) => item.path || (item.href.startsWith('#') ? root : prefix) + item.href
+  document.querySelector('[data-static-nav]')?.remove()
+  // Keep the inactive calculator out of the directory's readable content.
+  const quote = document.querySelector('#quoteTemplate')
+  if (quote) quote.replaceWith(quote.content)
   const icon = (name) =>
     `<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">${glyphs[name] || glyphs.box}</svg>`
-  const home = directory ? '#directory' : root
+  const home = directory && !hosted ? '#directory' : root
   const bar = document.querySelector('.bar')
   const panel = document.createElement('div')
   panel.className = 'sidebar'
@@ -86,14 +91,17 @@ const toolMenu = (() => {
       .join(' ')
       .toLowerCase()
     if (!cards) return { link, text }
-    const card = document.createElement('article')
-    card.className = 'toolCard'
-    // Only checked-in catalog records supply markup. Preferences store identifiers only.
-    card.innerHTML = `<a href="${href(item)}">
-      <img loading="lazy" src="./art/${item.art || item.id}.webp" width="112" height="88" alt="">
-      <div><h2>${item.name}</h2><p>${item.description}</p></div></a>
-      <button aria-label="Favorite ${item.name}">${icon('star')}</button>`
-    cards.append(card)
+    // Enhance static directory cards when the host supplies them.
+    const card = cards.querySelector('[data-tool="' + item.id + '"]') || document.createElement('article')
+    if (!card.parentNode) {
+      card.className = 'toolCard'
+      card.innerHTML = `<a href="${href(item)}">
+        <img loading="lazy" src="${prefix}art/${item.art || item.id}.webp" width="112" height="88" alt="">
+        <div><h2>${item.name}</h2><p>${item.description}</p></div></a>`
+      cards.append(card)
+    }
+    card.insertAdjacentHTML('beforeend',
+      `<button aria-label="Favorite ${item.name}">${icon('star')}</button>`)
     const star = card.querySelector('button')
     star.onclick = () => {
       if (favorites.has(item.id)) favorites.delete(item.id)
@@ -246,7 +254,7 @@ const toolMenu = (() => {
     if (selected === id) return
     selected = id
     if (directory)
-      directory.querySelector('h1').textContent =
+      directory.querySelector('#favorites').textContent =
         id === 'favorites' ? 'Favorites' : '3D printing tools'
     for (const link of nav.querySelectorAll('a')) {
       if (link.dataset.page === id) link.setAttribute('aria-current', 'page')
@@ -258,7 +266,8 @@ const toolMenu = (() => {
   }
   // Home navigation is usable while the calculator modules are still loading.
   if (directory) {
-    if (!location.hash || location.hash === '#directory') select('directory')
+    if (hosted && location.pathname !== '/' && !location.hash) directory.hidden = true
+    else if (!location.hash || location.hash === '#directory') select('directory')
     else if (location.hash === '#favorites') select('favorites')
     else directory.hidden = true
   } else

@@ -1034,3 +1034,17 @@ dialog textarea {
     width: 100%;
   }
 }
+
+.feeExamples select {
+  width: 100%;
+  min-height: 44px;
+  margin: 6px 0;
+  border: 1px solid #455464;
+  border-radius: 9px;
+  padding: 0 10px;
+  background: #111417;
+  color: inherit;
+  font: inherit;
+}
+.feeExamples p {font-size: 14px; line-height: 1.5; color: var(--dim)}
+.feeExamples button, #content a {color: var(--accent); text-decoration: underline}

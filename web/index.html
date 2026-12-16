@@ -95,13 +95,13 @@
       </section>
       <div id="quotePage" hidden>
         <div class="title row">
-          <h1 id="pricing">3D print pricing calculator</h1>
+          <h2 id="pricing">3D print pricing calculator</h2>
           <button id="reset" data-icon="reset">
             Reset
             <span>example</span>
           </button>
         </div>
-        <input type="file" hidden id="sliceFile" accept=".gcode,.gco,.g,.bgcode,.3mf" />
+        <input type="file" hidden id="sliceFile" aria-label="Import a sliced print file" accept=".gcode,.gco,.g,.bgcode,.3mf" />
         <div id="transfer" class="handoff" hidden>
           <span id="importNote" role="status"></span>
           <button id="undoImport">Undo import</button>
@@ -181,6 +181,16 @@
                 <div data-field="work"></div>
                 <div data-field="wage"></div>
                 <div data-field="extras" class="wide"></div>
+                <div class="wide feeExamples">
+                  <label for="feeExample">Apply a fee example</label>
+                  <select id="feeExample">
+                    <option value="">Choose rates…</option>
+                    <option value="direct">Direct sale · no fees</option>
+                    <option value="etsy">Etsy US · 9.5% + $0.25</option>
+                    <option value="stripe">Stripe US · 2.9% + $0.30</option>
+                  </select>
+                  <p>US examples use USD. Add listing fees in extras. <button type="button" id="feeInfo">See assumptions</button></p>
+                </div>
                 <div data-field="fee"></div>
                 <div data-field="fixed"></div>
               </div>

@@ -322,6 +322,7 @@ $('reset').onclick = () => {
     clearImport()
     $('sliceStatus').textContent = ''
     $('currency').value = 'USD'
+    updateExamples()
     $('remember').checked = batch = false
     remember()
     dialogs.close()
@@ -426,3 +427,25 @@ const observer = new IntersectionObserver((entries) => {
 })
 observer.observe($('result'))
 render()
+
+// One-shot examples leave both fee fields editable and never change currency.
+const feeExamples = { direct: ['0', '0.00'], etsy: ['9.5', '0.25'], stripe: ['2.9', '0.30'] }
+function updateExamples() {
+  for (const option of $('feeExample').options)
+    if (['etsy', 'stripe'].includes(option.value)) option.disabled = $('currency').value !== 'USD'
+}
+updateExamples()
+$('currency').addEventListener('change', updateExamples)
+$('feeExample').onchange = () => {
+  const values = feeExamples[$('feeExample').value]
+  if (!values) return
+  $('fee').value = values[0]
+  $('fixed').value = values[1]
+  $('feeExample').value = ''
+  $('fee').dispatchEvent(new Event('input', { bubbles: true }))
+}
+$('feeInfo').onclick = () => modal('Fee examples', `
+  <p>US rates checked December 16, 2026. Apply an example to replace both fee fields. Check your seller agreement and adjust them for your order.</p>
+  <p><a href="https://www.etsy.com/legal/fees/" target="_blank" rel="noopener">Etsy</a> charges 6.5% per sale. US <a href="https://help.etsy.com/hc/en-us/articles/115015628847" target="_blank" rel="noopener">Etsy Payments</a> adds 3% plus $0.25 per order. Add $0.20 per applicable listing or renewal in extras.</p>
+  <p><a href="https://stripe.com/pricing" target="_blank" rel="noopener">Stripe</a> uses 2.9% plus $0.30 for a standard US online domestic card payment.</p>
+  <p>These estimates use one sale total before tax. Actual fees can also apply to shipping and tax. Advertising, currency conversion and other surcharges are excluded.</p>`)

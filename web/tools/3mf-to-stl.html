@@ -43,7 +43,7 @@
               <path fill="#56a6e9" d="M59 21 34 34V61L59 48Z" /></svg
             >Drop a 3MF here or browse
           </button>
-          <input id="file" type="file" hidden accept=".3mf" />
+          <input aria-label="Select a 3MF project" id="file" type="file" hidden accept=".3mf" />
           <p id="status" role="status">
             Choose a project containing triangle meshes. A job containing only toolpaths has no
             model to extract.
@@ -81,6 +81,14 @@
           STL. To estimate a job from a sliced file, use
           <a href="../index.html#pricing">Pricing</a>.
         </p>
+      </section>
+      <section class="panel">
+        <h2>Converting in a desktop slicer</h2>
+        <p>Open the original project and check the object list. Select the part you want,
+          then use your slicer’s STL export for the selection. If it offers only a plate export,
+          work on a copy and remove the other objects first. Reopen the STL on an empty plate
+          and compare its dimensions to the original in millimeters. Keep the 3MF for future
+          edits to materials and print settings.</p>
       </section>
     </main>
     <footer class="wrap">

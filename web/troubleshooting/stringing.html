@@ -29,10 +29,7 @@
     <header><div class="wrap bar"></div></header>
     <main class="wrap" id="content" tabindex="-1">
       <h1>Fix stringing on 3D prints</h1>
-      <p class="intro">
-        Narrow down the cause of fine strands between parts. Run a small test before reprinting the
-        whole job.
-      </p>
+      <p class="intro">For fine strings between parts, compare a dry spool first. Then test temperature, retraction and travel one change at a time.</p>
       <div class="split">
         <section class="panel">
           <h2>What changed?</h2>
@@ -60,8 +57,8 @@
         </section>
         <section class="panel feature">
           <div class="result" aria-live="polite">
-            <span>First check</span><strong id="first"></strong>
-            <p id="why"></p>
+            <span>First check</span><strong id="first">Compare with a dry spool</strong>
+            <p id="why">Moisture can cause strings and uneven flow. Keep the same settings and try a dry spool of the same grade before tuning retraction. Start with the PLA preset for this printer.</p>
           </div>
           <a class="primary" href="../models/stringing.stl" download>Download two-tower test STL</a>
           <p>50 × 14 mm base · about 2.83 g of PLA in our sample slice</p>
@@ -98,6 +95,42 @@
           >
           · <a href="https://help.prusa3d.com/article/drying-filament_332086">Drying filament</a>
         </p>
+      </section>
+      <section class="panel">
+        <h2>Read the strands before changing the profile</h2>
+        <figure class="diagnostic">
+          <img src="../art/stringing-example.jpg" width="1200" height="900" loading="lazy"
+            alt="Fine plastic strands crossing gaps inside the infill of a 3D print">
+          <figcaption>Stringing inside the infill. Photo by
+            <a href="https://commons.wikimedia.org/wiki/File:Stampa_3d_riempimento_a_doppio_filo_e_stering_interno.jpg">A7N8X, CC0</a>.</figcaption>
+        </figure>
+        <p>Stringing happens when the nozzle pulls a thread of molten plastic across a gap during
+          a travel move. Turn the test towers sideways against a contrasting background. Fine hairs
+          spanning the same gap at several heights point to repeated travel. A thick ridge at the
+          start of each perimeter may be a seam instead. Compare the location with the preview in
+          your slicer before changing the entire profile.</p>
+        <h3>Check the spool and nozzle</h3>
+        <p>Popping sounds, rough patches and irregular strands can appear together when filament
+          has absorbed moisture. If a fresh, known dry spool fixes the test, follow the drying
+          instructions for the original material and check the temperature limit of the reel.
+          A dry storage box helps slow future moisture uptake.</p>
+        <p>Residue on the outside of the nozzle can catch strands and drag them onto a clean
+          wall. Inspect the tip and follow the hotend maker’s cleaning procedure. If plastic
+          appears above the nozzle, stop the test and check the hotend maker’s troubleshooting guide.</p>
+        <h3>Balance retraction and cooling</h3>
+        <p>Retraction briefly pulls filament back before travel. Too little can leave wisps,
+          while too much can leave gaps when extrusion resumes. Start with the printer’s standard
+          profile. Change distance first, leaving speed alone. Compare the next line after the
+          travel move as well as the empty space between the towers.</p>
+        <p>Short layers can leave the tips soft. Check that the part cooling fan follows the
+          profile and that the minimum layer time gives each tip a chance to set. If the tips
+          curl or smear but the space between them stays clear, investigate cooling before
+          increasing retraction again.</p>
+        <h3>Clean up and confirm the fix</h3>
+        <p>Let the piece cool and remove it from the plate. Pick off loose threads with tweezers
+          and trim stubborn strands close to the surface. Keep one test piece untouched for
+          comparison. Slice a small section of the original model with the best settings and
+          check both the surface and layer bonding before starting a full batch.</p>
       </section>
     </main>
     <footer class="wrap">

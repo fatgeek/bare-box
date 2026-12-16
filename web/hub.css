@@ -384,3 +384,9 @@ footer.wrap {
     padding-inline: 7px;
   }
 }
+
+.diagnostic {margin: 20px 0}
+.diagnostic img {display:block; width:min(100%, 560px); height:auto; border-radius:10px}
+.diagnostic figcaption {font-size:14px; color:var(--dim); margin-top:6px}
+.panel h3 {margin: 1.5em 0 .4em}
+button[hidden] {display:none}

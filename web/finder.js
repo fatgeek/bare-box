@@ -24,7 +24,7 @@ function modelCard(item, budget) {
     link.setAttribute('aria-label', 'View model on ' + item.page.hostname + ' — ' + item.name)
   } else {
     const image = new Image(480, 340)
-    image.alt = ''
+    image.alt = item.name + ' — ' + item.detail
     image.src = '../models/' + item.key + '.webp'
     card.prepend(image)
     link.href = '../models/' + item.key + '.stl'

@@ -31,7 +31,7 @@ const base = process.argv[2] || 'https://example.test/'
       assert(await button.isVisible())
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     }
-    await page.click('#toolCards a[href="#pricing"]')
+    await page.click('#toolCards a:has-text("Print pricing")')
     await page.fill('#quantity', '4')
     await button.click()
     assert.match(await dialog.innerText(), /Chrome/)
