@@ -3,6 +3,37 @@ const picked = byId('files')
 let own = [],
   request = 0
 const grams = (n) => (n / 100).toFixed(2) + ' g'
+function modelCard(item, budget) {
+  const card = document.createElement('article')
+  card.className = 'card'
+  card.innerHTML = `<h3></h3><p></p>
+    <div class="line"><strong>${grams(item.mass)}</strong><a></a></div>
+    <small>${grams(budget - item.mass)} left above reserve</small>`
+  card.querySelector('h3').textContent = item.name
+  card.querySelector('p').textContent = item.detail
+  const link = card.querySelector('a')
+  if (item.page) {
+    const source = document.createElement('div')
+    source.className = 'modelSource'
+    source.textContent = item.page.hostname
+    card.prepend(source)
+    link.href = item.page.href
+    link.target = '_blank'
+    link.rel = 'noopener noreferrer'
+    link.textContent = 'View model ↗'
+    link.setAttribute('aria-label', 'View model on ' + item.page.hostname + ' — ' + item.name)
+  } else {
+    const image = new Image(480, 340)
+    image.alt = ''
+    image.src = '../models/' + item.key + '.webp'
+    card.prepend(image)
+    link.href = '../models/' + item.key + '.stl'
+    link.download = ''
+    link.textContent = 'Download STL ↓'
+    link.setAttribute('aria-label', 'Download ' + item.name + ' STL')
+  }
+  return card
+}
 function refresh() {
   const left = byId('left'),
     reserve = byId('keep')
@@ -11,7 +42,12 @@ function refresh() {
     Number.isFinite(budget) && left.validity.valid && reserve.validity.valid && budget >= 0
   const kind = byId('material').value
   byId('available').textContent = valid ? grams(budget) : 'Check weights'
+  // Invalid external pages must never fall back to a local STL.
+  const pages = externalModels
+    .map((item) => ({ ...item, page: modelPageUrl(item.modelUrl) }))
+    .filter((item) => item.page && Number.isFinite(item[kind]) && item[kind] > 0)
   const match = catalog
+    .concat(pages)
     .map((item) => ({ ...item, mass: Math.round(item[kind] * 100) }))
     .filter((item) => valid && item.mass <= budget)
     .sort((a, b) => b.mass - a.mass)
@@ -20,16 +56,7 @@ function refresh() {
       ? match.length + (match.length === 1 ? ' idea' : ' ideas') + ' within budget'
       : 'No sample fits this budget'
     : 'Enter valid weights with reserve ≤ filament left'
-  // Only the checked-in catalog enters markup. Local filenames are text only.
-  byId('catalog').innerHTML = match
-    .map(
-      ({ key, name, detail, mass }) =>
-        `<article class="card"><img src="../models/${key}.webp" width="480" height="340" alt="">
-      <h3>${name}</h3><p>${detail}</p>
-      <div class="line"><strong>${grams(mass)}</strong><a href="../models/${key}.stl" download aria-label="Download ${name} STL">Download STL ↓</a></div>
-      <small>${grams(budget - mass)} left above reserve</small></article>`,
-    )
-    .join('')
+  byId('catalog').replaceChildren(...match.map((item) => modelCard(item, budget)))
   byId('uploads').replaceChildren(
     ...own.map(({ label, mass }) => {
       const row = document.createElement('div')

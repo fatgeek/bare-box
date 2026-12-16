@@ -26,6 +26,11 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </fieldset>
       <label>Tool<select name="tool"><option value="general">Bare Box in general</option></select></label>
+      <label hidden>Model URL <span class="optional">(optional)</span>
+        <input name="modelUrl" type="url" disabled maxlength="2048" autocomplete="off"
+          spellcheck="false" placeholder="https://example.com/model">
+        <span class="optional">Link to the model page on any site. Skip direct file downloads.</span>
+      </label>
       <label><span class="messageLabel">Your suggestion</span>
         <textarea name="message" required maxlength="3000" rows="4" placeholder="What would make your next print easier?"></textarea>
       </label>
@@ -42,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>`
   document.body.append(dialog)
   const form = dialog.querySelector('form')
-  const { tool, message, email, kind } = form.elements
+  const { tool, message, email, kind, modelUrl } = form.elements
   const close = dialog.querySelector('.navButton')
   const send = form.querySelector('[type=submit]')
   const error = form.querySelector('[role=alert]')
@@ -63,8 +68,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   function describe() {
     const [label, hint] = prompts[kind.value]
-    form.querySelector('.messageLabel').textContent = label
-    message.placeholder = hint
+    const model = kind.value === 'model'
+    modelUrl.labels[0].hidden = !model
+    modelUrl.disabled = !model
+    const linked = model && !!modelUrl.value.trim()
+    message.required = !linked
+    form.querySelector('.messageLabel').textContent = linked ? 'Notes (optional)' : label
+    message.placeholder = linked ? 'What makes this a useful leftover print?' : hint
   }
   function show(modelRequest = false) {
     if (drawer.open) drawer.close()
@@ -109,13 +119,22 @@ document.addEventListener('DOMContentLoaded', () => {
     requestId = null
     dirty = true
     message.setCustomValidity('')
+    modelUrl.setCustomValidity('')
     error.hidden = true
     describe()
   }
   form.onsubmit = async (event) => {
     event.preventDefault()
     if (pending) return
-    if (!message.value.trim()) {
+    const link = kind.value === 'model' && modelUrl.value.trim()
+    const page = link && modelPageUrl(link)
+    if (link && !page) {
+      modelUrl.setCustomValidity(
+        'Enter an HTTP or HTTPS model page link without login details or a direct file download.',
+      )
+      return modelUrl.reportValidity()
+    }
+    if (!page && !message.value.trim()) {
       message.setCustomValidity('Please enter a message.')
       return message.reportValidity()
     }
@@ -127,6 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
       tool: tool.value,
       message: message.value.trim(),
       email: email.value.trim(),
+      ...(page && { modelUrl: page.href }),
     })
     pending = true
     close.disabled = true
@@ -151,7 +171,7 @@ document.addEventListener('DOMContentLoaded', () => {
           response.status === 429
             ? 'Too many messages. Please try again in a few minutes.'
             : response.status === 422
-              ? 'Check the message and email address, then try again.'
+              ? 'Check your feedback details and try again.'
               : 'Your feedback could not be sent. Please try again.'
         error.hidden = false
         return
@@ -172,6 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
       pending = false
       close.disabled = false
       for (const field of form.elements) field.disabled = false
+      describe()
       send.textContent = 'Send feedback'
       if (!error.hidden) send.focus()
     }

@@ -70,19 +70,33 @@ const file = (buffer) => ({ name: 'test.3mf', mimeType: 'application/octet-strea
     assert.equal(await p.inputValue('#keep'), '15')
     await page('tools/leftover-filament')
     await p.fill('#left', '50')
-    assert.equal(await p.locator('.card').count(), 11)
+    assert.equal(await p.locator('.card a[download]').count(), 11)
     assert.ok(
       await p.evaluate(async () => {
         await Promise.all([...document.images].map((i) => i.decode()))
         return true
       }),
     )
-    const stl = await download('.card:first-child a')
+    const stl = await download('.card a[download] >> nth=0')
     assert.equal(stl.length, 84 + 50 * stl.readUInt32LE(80))
+    const example = 'https://designs.example.org/clip?version=2#details'
+    await p.evaluate((url) => {
+      const model = { name: 'External clip', detail: 'Example', pla: 4, petg: 5, modelUrl: url }
+      externalModels.push(model, { ...model, modelUrl: 'https://example.org/file.stl' })
+      refresh()
+    }, example)
+    const clip = p.locator('.card').filter({ hasText: 'External clip' })
+    assert.equal(await clip.count(), 1)
+    assert.equal(await clip.locator('a').getAttribute('href'), example)
+    assert.equal(await clip.locator('a').getAttribute('rel'), 'noopener noreferrer')
+    assert.match(await clip.innerText(), /View model/)
+    assert.doesNotMatch(await clip.innerText(), /Download STL/)
+    assert.equal(await clip.locator('[download], img').count(), 0)
+    await p.evaluate(() => externalModels.splice(-2))
     await p.fill('#left', '3.25')
-    assert.equal(await p.locator('.card').count(), 1)
+    assert.equal(await p.locator('.card a[download]').count(), 1)
     await p.selectOption('#material', 'petg')
-    assert.equal(await p.locator('.card').count(), 0)
+    assert.equal(await p.locator('.card a[download]').count(), 0)
     await p.setInputFiles('#files', {
       name: 'local.gcode',
       mimeType: 'text/plain',

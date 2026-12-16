@@ -226,6 +226,16 @@ button:disabled {
   padding: 12px 0;
   filter: drop-shadow(0 8px 9px #08132096);
 }
+.modelSource {
+  display: grid;
+  place-items: center;
+  min-height: 158px;
+  padding: 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  color: var(--accent);
+}
 .card p {
   font-size: 14px;
   margin: 6px 0 12px;

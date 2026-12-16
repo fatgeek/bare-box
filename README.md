@@ -39,6 +39,10 @@ The directory includes pages that also open directly. No account or model market
 
 The [model source](docs/catalog.scad) and [catalog builder](docs/catalog.py) document the geometry and estimate settings. With OpenSCAD and PrusaSlicer 2.9.2 on PATH, run `python3 docs/catalog.py` to regenerate the STLs and weights. Keep the generated G-code temporary. Reference estimates assume 1.75 mm filament, a 0.4 mm nozzle, 0.2 mm layers, 2 perimeters, 4 solid layers above and below, 15% grid infill and no skirt. PLA and PETG use assumed densities of 1.24 and 1.27 g/cm³. Re-slice each STL for your printer before relying on the estimate. These models have been checked in a slicer only.
 
+### External models
+
+To list a reviewed model, add its name, detail, modelUrl and estimated weights in grams (`pla` and/or `petg`) to [external.js](web/models/external.js). The finder shows the source hostname and **View model** for the selected material when a weight is available. Only original models offer **Download STL**. Private submissions never appear automatically.
+
 ## Maintaining the directory
 
 Edit [web/catalog.js](web/catalog.js) to add, reorder, regroup or remove a destination. Each entry points to a calculator hash or a relative HTML file. The hash or final filename without its extension is the unique key for navigation and favorites. Keep it stable when renaming a label. Use a matching 240 × 192 WebP in `web/art/` (editable SVG masters in `docs/art/`) or specify an existing illustration with `art`. The sidebar uses [Lucide](web/lucide-license.txt) symbols in `web/icons.js`.
@@ -53,9 +57,9 @@ Only a slicer button starts an upload. The [Printables import link](https://slic
 
 ## Feedback on a hosted copy
 
-The hosted contact form accepts suggestions, bug reports and model requests. **Suggest a model** in the leftover filament finder opens the form with the tool and request type selected. The visitor chooses a tool, writes a message and can include an email address for a reply. Files, quotes and calculator inputs stay out of the request.
+The hosted contact form accepts suggestions, bug reports and model requests. **Suggest a model** in the leftover filament finder opens the form with the tool and request type selected. The visitor chooses a tool, writes a message and can include an email address for a reply. Visitors can paste a model page URL from any site, describe an idea or do both. Files, quotes and calculator inputs stay out of the request.
 
-Local copies do not send feedback anywhere. To enable it on your own host, load `feedback.css` and defer `feedback.js` after the other scripts on each page. Set the script's `data-feedback` attribute to your same-origin POST endpoint. The JSON fields are `id` (a retry identifier), `kind` (`suggestion`, `bug` or `model`), `tool` (the catalog key or `general`), `message` (up to 3,000 characters) and `email` (empty when omitted). Only return `{"ok":true}` after a successful private save. Keep delivery settings server-side and document your handling of submitted data.
+Local copies do not send feedback anywhere. To enable it on your own host, load `feedback.css` and defer `feedback.js` after the other scripts on each page. Set the script's `data-feedback` attribute to your same-origin POST endpoint. The JSON fields are `id` (a retry identifier), `kind` (`suggestion`, `bug` or `model`), `tool` (the catalog key or `general`), `message` (up to 3,000 characters) and `email` (empty when omitted). Model requests may include a `modelUrl` (an HTTP or HTTPS page URL up to 2,048 characters). The message may be empty when a link is supplied. Only return `{"ok":true}` after a successful private save. Keep delivery settings server-side and document your handling of submitted data.
 
 ## Install on a phone
 

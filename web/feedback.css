@@ -151,7 +151,7 @@ dialog.feedback {
 .feedbackTypes label,
 .feedback select,
 .feedback textarea,
-.feedback input[type='email'] {
+.feedback input:is([type='email'], [type='url']) {
   display: block;
   padding: 10px 12px;
   width: 100%;
@@ -204,7 +204,7 @@ dialog.feedback {
   border-color: var(--accent);
   background: var(--selected);
 }
-.feedback :is(select, textarea, input[type='email'], button):focus-visible,
+.feedback :is(select, textarea, input[type='email'], input[type='url'], button):focus-visible,
 .feedbackTypes label:has(:focus-visible) {
   outline: 2px solid var(--accent);
   outline-offset: 2px;

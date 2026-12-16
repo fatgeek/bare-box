@@ -137,6 +137,38 @@ const host = 'https://example.test/'
     assert.equal(await p.inputValue('#left'), '1')
     await p.click('footer .feedbackLink')
     assert(await p.isChecked('.feedback input[value=suggestion]'))
+    const modelUrl = p.locator('.feedback input[name=modelUrl]')
+    assert(await modelUrl.isHidden())
+    await p.click('.feedback input[value=model]')
+    assert.equal(await modelUrl.inputValue(), '')
+    for (const invalid of [
+      'not a link',
+      'ftp://models.example/clip',
+      'https://models.example/clip.STL?x=1',
+    ]) {
+      await modelUrl.fill(invalid)
+      await p.click('.feedback [type=submit]')
+      assert.equal(posts.length, 4)
+      assert(await modelUrl.evaluate((el) => !el.validity.valid))
+    }
+    const url = 'https://studio.example.org/models/clip?variant=3&size=s#notes'
+    await modelUrl.fill(url)
+    await p.click('.feedback [type=submit]')
+    await p.waitForSelector('text=Feedback received')
+    assert.equal(posts.at(-1)[0].modelUrl, url)
+    assert.equal(posts.at(-1)[0].message, '')
+    await p.click('.feedbackThanks button')
+    await suggest.click()
+    assert.equal(await modelUrl.inputValue(), '')
+    await modelUrl.fill('http://other.example.com/holder')
+    await p.fill('.feedback textarea', 'Holder')
+    await p.click('.feedback input[value=bug]')
+    assert(await modelUrl.isHidden())
+    assert(await modelUrl.isDisabled())
+    await p.click('.feedback [type=submit]')
+    await p.waitForSelector('text=Feedback received')
+    assert.equal(posts.at(-1)[0].kind, 'bug')
+    assert(!('modelUrl' in posts.at(-1)[0]))
     assert.deepEqual(errors, [])
     console.log(
       '12 pages at 3 widths. Both triggers, keyboard, validation, retry, rate limit, privacy, success and calculator state passed.',
