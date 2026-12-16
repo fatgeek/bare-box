@@ -1,0 +1,11 @@
+{
+  "name": "bare-box",
+  "private": true,
+  "scripts": {
+    "test": "node tests/pricing.cjs && node tests/gauge.cjs",
+    "test:browser": "node tests/browser.cjs && node tests/tools.cjs && node tests/slicer.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}

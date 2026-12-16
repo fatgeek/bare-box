@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#111417" />
+    <title>3D Print Pricing Calculator — Bare Box</title>
+    <meta
+      name="description"
+      content="Price 3D prints for sale. Calculate filament, power, machine wear, failed prints, labor and selling fees. Check an offer or copy a customer quote for free."
+    />
+    <meta property="og:title" content="3D Print Pricing Calculator — Bare Box" />
+    <meta
+      property="og:description"
+      content="Find your break-even price, quote a batch or check a buyer’s offer."
+    />
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./tools.css" />
+    <script defer src="./cost.js"></script>
+    <script defer src="./app.js"></script>
+    <script defer src="./slicer.js"></script>
+    <script defer src="./import.js"></script>
+    <script defer src="./tools.js"></script>
+    <script defer src="./spool-check.js"></script>
+    <script defer src="./finish-by.js"></script>
+    <script defer src="./purge-cost.js"></script>
+    <script defer src="./kit-planner.js"></script>
+    <script defer src="./gauge-mesh.js"></script>
+    <script defer src="./fit-gauge.js"></script>
+  </head>
+  <body>
+    <a href="#calculator" class="skip">Skip to calculator</a>
+    <header>
+      <div class="wrap row">
+        <div class="brand">
+          <img src="./mark.svg" alt="" width="32" height="34" />
+          Bare Box
+        </div>
+        <div class="actions">
+          <button data-icon="help" id="help" aria-label="How it works" title="How it works">
+            How it works
+          </button>
+          <label class="currency">
+            <select id="currency" aria-label="Currency">
+              <option>USD</option>
+              <option>EUR</option>
+              <option>GBP</option>
+              <option>CAD</option>
+              <option>AUD</option>
+              <option>NZD</option>
+              <option>CZK</option>
+              <option>CHF</option>
+              <option>PLN</option>
+              <option>SEK</option>
+              <option>DKK</option>
+              <option>NOK</option>
+              <option>BRL</option>
+              <option>MXN</option>
+              <option>INR</option>
+              <option>ZAR</option>
+            </select>
+            <span data-icon="down"></span>
+          </label>
+        </div>
+      </div>
+    </header>
+    <nav class="wrap toolnav" aria-label="Printing tools">
+      <a href="#pricing" aria-current="page">Pricing</a>
+    </nav>
+    <main class="wrap">
+      <div id="quotePage">
+        <div class="title row">
+          <h1>3D print pricing calculator</h1>
+          <button id="reset" data-icon="reset">
+            Reset
+            <span>example</span>
+          </button>
+        </div>
+        <input type="file" hidden id="sliceFile" accept=".gcode,.gco,.g,.bgcode,.3mf" />
+        <div id="transfer" class="handoff" hidden>
+          <span id="importNote" role="status"></span>
+          <button id="undoImport">Undo import</button>
+        </div>
+        <div id="calculator">
+          <div class="inputs">
+            <section>
+              <div class="row heading">
+                <h2>Print details</h2>
+                <div class="switch" role="group" aria-label="Slicer estimates">
+                  <button id="single" aria-pressed="true">Per item</button>
+                  <button id="batch" aria-pressed="false">Whole batch</button>
+                </div>
+              </div>
+              <button id="sliceDrop" type="button" aria-describedby="sliceStatus">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M4 15v4q0 2 2 2h12q2 0 2-2v-4M12 3v12m-5-7 5-5 5 5" />
+                </svg>
+                <span>
+                  <strong>
+                    Drop a sliced file or
+                    <u>browse</u>
+                  </strong>
+                  <span>G-code, BGCODE or sliced 3MF. Files stay on this device.</span>
+                </span>
+              </button>
+              <p id="sliceStatus" role="status"></p>
+              <div class="fields">
+                <div class="field">
+                  <label for="name">Item name</label>
+                  <div class="control">
+                    <input maxlength="80" id="name" value="Spiral vase" autocomplete="off" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="quantity">Quantity</label>
+                  <div class="control qty">
+                    <button data-icon="minus" id="less" aria-label="Decrease quantity"></button>
+                    <input id="quantity" value="1" inputmode="numeric" />
+                    <button id="more" data-icon="plus" aria-label="Increase quantity"></button>
+                  </div>
+                  <small></small>
+                </div>
+                <div data-field="grams"></div>
+                <div data-field="kg"></div>
+                <div class="field">
+                  <label for="hours">
+                    Print time
+                    <span class="basis"></span>
+                  </label>
+                  <div class="control time">
+                    <input id="hours" value="5" inputmode="numeric" aria-label="Print hours" />
+                    <span>hr</span>
+                    <input id="minutes" value="30" inputmode="numeric" aria-label="Print minutes" />
+                    <label for="minutes">min</label>
+                  </div>
+                  <small></small>
+                </div>
+                <div data-field="margin"></div>
+              </div>
+            </section>
+            <section>
+              <div class="heading"><h2>Machine costs</h2></div>
+              <div class="fields">
+                <div data-field="watts"></div>
+                <div data-field="kwh"></div>
+                <div data-field="wear"></div>
+                <div data-field="failure"></div>
+              </div>
+            </section>
+            <section>
+              <div class="heading row">
+                <h2>Labor &amp; selling costs</h2>
+                <span class="muted">Per order</span>
+              </div>
+              <div class="fields">
+                <div data-field="work"></div>
+                <div data-field="wage"></div>
+                <div data-field="extras" class="wide"></div>
+                <div data-field="fee"></div>
+                <div data-field="fixed"></div>
+              </div>
+            </section>
+            <div class="save">
+              <label>
+                <input id="remember" type="checkbox" />
+                Remember my rates on this device
+              </label>
+              <p id="saved"></p>
+            </div>
+          </div>
+          <aside id="result" aria-label="Price summary" tabindex="-1">
+            <div class="panel summary">
+              <div class="hero">
+                <div class="art" aria-hidden="true"></div>
+                <div class="price">
+                  <h2 id="priceLabel">Suggested quote</h2>
+                  <output id="total"></output>
+                  <div id="unit"></div>
+                </div>
+              </div>
+              <div id="error" role="alert" hidden></div>
+              <div class="stats">
+                <div>
+                  Break-even
+                  <strong id="floor"></strong>
+                </div>
+                <div>
+                  Profit
+                  <strong id="profit"></strong>
+                </div>
+                <div>
+                  Margin
+                  <strong id="actual"></strong>
+                </div>
+              </div>
+              <div class="detail">
+                <div class="row">
+                  <h2>Cost breakdown</h2>
+                  <button id="math">Show math</button>
+                </div>
+                <dl id="lines"></dl>
+                <div class="row costs">
+                  <strong>Total cost</strong>
+                  <strong id="cost"></strong>
+                </div>
+                <div class="buttons">
+                  <button id="copy" class="primary" data-icon="copy">Copy quote</button>
+                  <button
+                    class="secondary"
+                    id="print"
+                    title="Print customer quote or save as PDF"
+                    aria-label="Print customer quote or save as PDF"
+                    data-icon="printer"
+                  ></button>
+                </div>
+                <div id="status" role="status"></div>
+              </div>
+            </div>
+            <section class="panel offer">
+              <h2>Check an offer</h2>
+              <div data-field="offer"></div>
+              <p id="verdict" aria-live="polite"></p>
+            </section>
+          </aside>
+        </div>
+      </div>
+      <div id="workbench" hidden></div>
+    </main>
+    <footer class="wrap row">
+      <span>Bare Box</span>
+      <button id="privacy">Privacy</button>
+    </footer>
+    <a class="mobile" href="#result">
+      <span>View quote</span>
+      <strong id="mobilePrice"></strong>
+      <span data-icon="down"></span>
+    </a>
+    <dialog aria-labelledby="dialogTitle">
+      <div class="row">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" data-icon="x" aria-label="Close"></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <article id="paper"></article>
+    <template id="pricingHelp">
+      <h3>Import a sliced file</h3>
+      <p>
+        Drop a G-code, BGCODE or sliced 3MF file into Print details. Bare Box reads the slicer’s
+        estimates on this device. It uses whole-batch totals and rounds up to the next minute. Check
+        the item name and set Quantity to the number of finished items. For several materials, use a
+        blended price per kg.
+      </p>
+      <p>
+        If your slicer reports only length or volume, confirm your filament details or enter the
+        weight manually. For an STL or unsliced project, slice the model first and export the print
+        file.
+      </p>
+      <h3>Start with your slicer</h3>
+      <p>
+        Enter the grams and time for one item, including supports and purge. If you sliced an entire
+        order, choose Whole batch and enter its totals. Switching changes what the numbers mean.
+        Quantity always counts finished items.
+      </p>
+      <h3>Replace the example rates</h3>
+      <p>
+        Use average power while printing. For machine wear, divide printer cost by expected printing
+        hours and add maintenance per hour. A $500 printer over 2,500 hours starts at $0.20/hr.
+      </p>
+      <p>
+        Failed attempts use a full print’s worth of material, electricity and wear. At 10% failure,
+        expect one extra attempt per nine successes. Include any retry labor in your hands-on time.
+      </p>
+      <h3>Include your time and fees</h3>
+      <p>
+        Enter total minutes for prep, finishing and packing. Include any seller-paid shipping or
+        per-item fees in extras for the whole order. The percentage applies to the sale price. The
+        fixed fee applies once. Set both to zero for a fee-free sale.
+      </p>
+      <h3>Check your quote</h3>
+      <p>
+        Margin is profit divided by price. Break-even includes labor and selling fees. Prices are
+        before taxes. Changing currency changes labels only. Use Show math for the calculation or
+        Check an offer to test another price.
+      </p>
+      <p>Copy and print include only the item, quantity, prices and tax note.</p>
+    </template>
+    <template id="privacyText">
+      <p>
+        Your browser reads the slicer file and calculates the quote on this device. Your file, costs
+        and quote stay here.
+      </p>
+      <p>
+        Choose “Remember my rates” to save your currency, filament price, machine costs, hourly
+        rate, margin and fees in this browser. Uncheck it to clear those settings.
+      </p>
+      <p>
+        Spool Check saves empty spool weights only when you ask. You can remove individual spools
+        there.
+      </p>
+    </template>
+    <noscript>This calculator needs JavaScript to run in your browser.</noscript>
+  </body>
+</html>

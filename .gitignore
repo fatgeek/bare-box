@@ -1,0 +1,26 @@
+# Only application source, distributable assets, and portable tests belong here.
+/*
+!/.gitignore
+!/README.md
+!/package.json
+!/docs/
+!/web/
+!/tests/
+/docs/*
+!/docs/hero.jpg
+/web/*
+!/web/*.js
+!/web/*.css
+!/web/index.html
+!/web/*.woff2
+!/web/*-license.txt
+!/web/mark.svg
+!/web/vase.jpg
+/tests/*
+!/tests/browser.cjs
+!/tests/gauge.cjs
+!/tests/pricing.cjs
+!/tests/slicer.cjs
+!/tests/tools.cjs
+!/tests/slice-fixtures.py
+!/package-lock.json

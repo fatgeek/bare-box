@@ -1,0 +1,136 @@
+'use strict'
+// All job state lives in the open tab. Only explicitly saved preferences persist.
+const tools = (() => {
+  const entries = new Map()
+  const nav = document.querySelector('.toolnav')
+  const pricingTitle = document.title,
+    pricingHelp = $('help').onclick
+  let current = ''
+  function route() {
+    const key = location.hash.slice(1).replace(/^(?:inputs|results)-/, '')
+    const active = entries.get(key)
+    const id = active ? key : 'pricing'
+    if (id === current) return
+    const navigating = !!current
+    current = id
+    $('quotePage').hidden = !!active
+    $('workbench').hidden = !active
+    document.body.classList.toggle('toolOpen', !!active)
+    for (const [code, entry] of entries) entry.el.hidden = code !== key
+    for (const a of nav.children) {
+      if (a.hash === '#' + id) a.setAttribute('aria-current', 'page')
+      else a.removeAttribute('aria-current')
+    }
+    const skip = document.querySelector('.skip')
+    skip.href = active ? '#inputs-' + key : '#calculator'
+    skip.textContent = active ? 'Skip to ' + active.title : 'Skip to calculator'
+    document.title = active ? active.title + ' — Bare Box' : pricingTitle
+    $('help').onclick = active ? () => modal(active.title, active.help) : pricingHelp
+    if (active) {
+      if (!active.ready) {
+        active.setup(active.el, active.refresh)
+        active.ready = true
+      }
+      active.refresh()
+    }
+    if (navigating) {
+      const title = (active?.el || $('quotePage')).querySelector('h1')
+      title.tabIndex = -1
+      title.focus({ preventScroll: true })
+      window.scrollTo(0, 0)
+    }
+  }
+  document.addEventListener('DOMContentLoaded', route)
+  window.addEventListener('hashchange', route)
+  // Refresh after Pricing's document input listener updates the shared formatter.
+  document.addEventListener('input', (e) => {
+    if (e.target === $('currency')) entries.get(current)?.refresh()
+  })
+  function register({ id, title, subtitle, help, inputs, setup = () => {}, calculate }) {
+    const el = document.createElement('div')
+    el.hidden = true
+    el.className = 'tool'
+    el.innerHTML = `<div class="toolHeading"><h1>${title}</h1><p>${subtitle}</p><a class="jump" href="#results-${id}">View results ↓</a></div>
+      <div class="workspace"><div class="panel toolInputs" id="inputs-${id}">${inputs}</div>
+      <aside id="results-${id}" tabindex="-1" class="panel readout" aria-label="${title} results"><div class="answer" aria-live="polite"></div>
+      <div class="extras"></div></aside></div>`
+    $('workbench').append(el)
+    const link = document.createElement('a')
+    link.textContent = title
+    link.href = '#' + id
+    nav.append(link)
+    const answer = el.querySelector('.answer'),
+      extra = el.querySelector('.extras')
+    function refresh() {
+      for (const node of el.querySelectorAll('[aria-invalid]')) node.removeAttribute('aria-invalid')
+      extra.hidden = true
+      try {
+        const output = calculate(el)
+        answer.innerHTML = output
+        extra.hidden = !extra.childElementCount
+      } catch (e) {
+        if (!(e instanceof RangeError)) throw e
+        answer.innerHTML = '<p class="negative"></p>'
+        answer.firstChild.textContent = e.message
+      }
+    }
+    el.addEventListener('input', refresh)
+    entries.set(id, { el, title, help, setup, refresh })
+  }
+  // Inputs below receive only fixed markup and numeric defaults.
+  function field(id, label, value, unit = '', mode = 'decimal') {
+    return `<div class="field"><label for="${id}">${label}</label><div class="control"><input id="${id}" value="${value}" inputmode="${mode}" autocomplete="off">${unit ? '<span>' + unit + '</span>' : ''}</div></div>`
+  }
+  function fail(id, message) {
+    $(id).setAttribute('aria-invalid', 'true')
+    throw new RangeError(message)
+  }
+  function num(id, min = 0, max = 100000, places = 2) {
+    const raw = read(id),
+      x = Number(raw)
+    if (
+      !/^(?:[0-9]+[.]?[0-9]*|[.][0-9]+)$/.test(raw) ||
+      x < min ||
+      x > max ||
+      Number(x.toFixed(places)) !== x
+    ) {
+      const name = $(id).labels[0]?.textContent || 'Value'
+      fail(
+        id,
+        name +
+          ' needs ' +
+          (places ? 'a number' : 'a whole number') +
+          ' from ' +
+          min +
+          ' to ' +
+          max +
+          (places ? ' with up to ' + places + ' decimals.' : '.'),
+      )
+    }
+    return x
+  }
+  const count = (id, min = 1, max = 10000) => num(id, min, max, 0)
+  const fmt = (n) => n.toLocaleString('en-US', { maximumFractionDigits: 3 })
+  const safe = (text) =>
+    String(text)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+  const lines = (rows) =>
+    '<dl>' +
+    rows.map(([key, val]) => `<div><dt>${key}</dt><dd>${val}</dd></div>`).join('') +
+    '</dl>'
+  const headline = (label, value, style = '') =>
+    `<p class="muted">${label}</p><div class="bigValue ${style}">${value}</div>`
+  function download(blob, name) {
+    const link = document.createElement('a')
+    link.href = URL.createObjectURL(blob)
+    link.download = name
+    document.body.append(link)
+    link.click()
+    link.remove()
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000)
+  }
+  return { download, register, field, fail, num, count, fmt, safe, lines, headline }
+})()
