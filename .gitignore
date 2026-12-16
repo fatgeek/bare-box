@@ -46,3 +46,7 @@
 !/tests/hub.cjs
 !/docs/catalog.scad
 !/docs/catalog.py
+
+!/web/art/
+!/tests/navigation.cjs
+!/docs/art/

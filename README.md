@@ -2,13 +2,15 @@
 
 # Bare Box
 
+Open `web/index.html` for the tool directory. Search by name or task with **/**, press **Enter** to open the first match, or use the grouped sidebar. On a phone, tap the menu to switch tools. Star frequently used tools and switch between illustrations and a compact list. Favorites and the layout preference stay in the current browser.
+
 Work out what to charge for a 3D print, from one prototype to a small production run. The default vase takes 5½ hours and uses 125 g of filament. With the example rates, it costs $14.53 including selling fees. A $20.77 quote leaves $6.24 in profit.
 
 [View the eight listing photos](listing-photos/)
 
 ## Price a job
 
-1. Open `web/index.html` in a recent browser. Drop in a G-code, BGCODE or sliced 3MF file, or enter the weight and time yourself. An unsliced model needs a pass through your slicer first.
+1. Choose **Print pricing** or open `web/index.html#pricing`. Drop in a G-code, BGCODE or sliced 3MF file, or enter the weight and time yourself. An unsliced model needs a pass through your slicer first.
 2. Set the finished quantity. Imports use whole-batch totals. For manual estimates, choose **Per item** or **Whole batch** to match your slicer.
 3. Enter your filament, power, machine wear, failure rate, labor, packaging and selling costs. Choose a target profit margin. Switching currencies changes the labels without converting the amounts.
 4. Check the break-even price and profit. **Show math** explains the calculation. Enter a buyer’s offer to see what you would earn or lose.
@@ -27,7 +29,7 @@ Copy the quote or print it to PDF. The customer gets the item, quantity, prices 
 
 ## Standalone tools and guides
 
-The **More tools** menu links to five pages that also open directly. No account or model marketplace is required.
+The directory includes pages that also open directly. No account or model marketplace is required.
 
 - [Leftover filament finder](web/tools/leftover-filament.html) filters eleven original small prints by remaining grams and reserve. It also compares sliced files with weight metadata locally, per plate. For multicolor jobs, check each material separately. Spool Check passes weights in the URL fragment only.
 - [3MF to STL](web/tools/3mf-to-stl.html) exports one mesh instance or all placed meshes to a binary STL in millimeters. It handles nested transforms, reflections and linked model files inside the package. Slicer attributes, materials and colors are lost. No boolean merging, model repair or reconstruction from G-code. Limits include 24 MiB of uncompressed model XML, 500 mesh instances, and 500,000 triangles or vertices per build.
@@ -36,6 +38,12 @@ The **More tools** menu links to five pages that also open directly. No account 
 - [Stringing](web/troubleshooting/stringing.html) suggests the first test and provides a two-tower STL.
 
 The [model source](docs/catalog.scad) and [catalog builder](docs/catalog.py) document the geometry and estimate settings. With OpenSCAD and PrusaSlicer 2.9.2 on PATH, run `python3 docs/catalog.py` to regenerate the STLs and weights. Keep the generated G-code temporary. Reference estimates assume 1.75 mm filament, a 0.4 mm nozzle, 0.2 mm layers, 2 perimeters, 4 solid layers above and below, 15% grid infill and no skirt. PLA and PETG use assumed densities of 1.24 and 1.27 g/cm³. Re-slice each STL for your printer before relying on the estimate. These models have been checked in a slicer only.
+
+## Maintaining the directory
+
+Edit [web/catalog.js](web/catalog.js) to add, reorder, regroup or remove a destination. Each entry points to a calculator hash or a relative HTML file. The hash or final filename without its extension is the unique key for navigation and favorites. Keep it stable when renaming a label. Use a matching 240 × 192 WebP in `web/art/` (editable SVG masters in `docs/art/`) or specify an existing illustration with `art`. The sidebar uses [Lucide](web/lucide-license.txt) symbols in `web/icons.js`.
+
+Calculator modules register the matching ID via `tools.register` and load from the main document. Standalone pages use the shared header and scripts from an existing page. The navigation tests check every destination and simulate a catalog change.
 
 ## Open a gauge in a slicer
 

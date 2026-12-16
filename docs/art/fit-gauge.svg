@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<radialGradient id="shadow">
+<stop stop-color="#080d15" stop-opacity=".8"/>
+<stop offset="1" stop-color="#070b10" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="violet" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#e0c9ff"/>
+<stop offset="50%" stop-color="#a681f7"/>
+<stop offset="100%" stop-color="#7148c3"/>
+</linearGradient>
+<linearGradient id="purple" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#9763eb"/>
+<stop offset="50%" stop-color="#5b37aa"/>
+<stop offset="100%" stop-color="#30236d"/>
+</linearGradient>
+</defs>
+<ellipse cx="57" cy="81" rx="41" ry="6" fill="url(#shadow)" stroke="none" stroke-width="1"/>
+<g transform="matrix(.94 -.44 .29 .83 7 52)">
+<rect x="0" y="8" width="96" height="36" rx="5" fill="url(#purple)"/>
+<rect x="0" y="0" width="96" height="36" rx="5" fill="url(#violet)"/>
+<ellipse cx="11" cy="16" rx="5" ry="5" fill="#342b65" stroke="#f5dfff" stroke-width="0.9"/>
+<ellipse cx="11" cy="17" rx="4" ry="3" fill="#1f2140" stroke="none" stroke-width="1"/>
+<ellipse cx="31" cy="16" rx="7" ry="7" fill="#342b65" stroke="#f5dfff" stroke-width="0.9"/>
+<ellipse cx="31" cy="17" rx="6" ry="5" fill="#1f2140" stroke="none" stroke-width="1"/>
+<ellipse cx="54" cy="16" rx="9" ry="9" fill="#342b65" stroke="#f5dfff" stroke-width="0.9"/>
+<ellipse cx="54" cy="17" rx="8" ry="7" fill="#1f2140" stroke="none" stroke-width="1"/>
+<ellipse cx="80" cy="16" rx="11" ry="11" fill="#342b65" stroke="#f5dfff" stroke-width="0.9"/>
+<ellipse cx="80" cy="17" rx="10" ry="9" fill="#1f2140" stroke="none" stroke-width="1"/>
+<path d="M5 36v-3M10 36v-6M15 36v-3M20 36v-6M25 36v-3M30 36v-6M35 36v-3M40 36v-6M45 36v-3M50 36v-6M55 36v-3M60 36v-6M65 36v-3M70 36v-6M75 36v-3M80 36v-6M85 36v-3M90 36v-6" fill="none" stroke="#472372" stroke-width="1.4"/>
+</g>
+</svg>

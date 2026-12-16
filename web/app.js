@@ -88,7 +88,7 @@ let batch = false,
   data,
   result,
   money
-const dialogs = document.querySelector('dialog')
+const dialogs = document.querySelector('dialog:not(.drawer)')
 function modal(title, html) {
   $('dialogTitle').textContent = title
   $('content').innerHTML = html

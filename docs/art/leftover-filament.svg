@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<radialGradient id="shadow">
+<stop stop-color="#080d15" stop-opacity=".8"/>
+<stop offset="1" stop-color="#070b10" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="gold" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#fff4b0"/>
+<stop offset="50%" stop-color="#ffc24c"/>
+<stop offset="100%" stop-color="#eb7622"/>
+</linearGradient>
+</defs>
+<ellipse cx="57" cy="81" rx="41" ry="6" fill="url(#shadow)" stroke="none" stroke-width="1"/>
+<g transform="rotate(-12 60 48)">
+<path d="M90 39C114 14 52 3 20 28C2 43 24 65 46 45" fill="none" stroke="url(#gold)" stroke-width="4"/>
+<path d="M91 32C70 13 16 23 15 39S76 63 96 40Q100 36 91 32" fill="none" stroke="#963e1d" stroke-width="6"/>
+<path d="M91 31C70 12 16 22 15 38S76 62 96 39Q100 35 91 31" fill="none" stroke="url(#gold)" stroke-width="4.5"/>
+<path d="M91 38C70 19 16 29 15 45S76 69 96 46Q100 42 91 38" fill="none" stroke="#963e1d" stroke-width="6"/>
+<path d="M91 37C70 18 16 28 15 44S76 68 96 45Q100 41 91 37" fill="none" stroke="url(#gold)" stroke-width="4.5"/>
+<path d="M91 44C70 25 16 35 15 51S76 75 96 52Q100 48 91 44" fill="none" stroke="#963e1d" stroke-width="6"/>
+<path d="M91 43C70 24 16 34 15 50S76 74 96 51Q100 47 91 43" fill="none" stroke="url(#gold)" stroke-width="4.5"/>
+<path d="M91 50C70 31 16 41 15 57S76 81 96 58Q100 54 91 50" fill="none" stroke="#963e1d" stroke-width="6"/>
+<path d="M91 49C70 30 16 40 15 56S76 80 96 57Q100 53 91 49" fill="none" stroke="url(#gold)" stroke-width="4.5"/>
+<path d="M91 56C70 37 16 47 15 63S76 87 96 64Q100 60 91 56" fill="none" stroke="#963e1d" stroke-width="6"/>
+<path d="M91 55C70 36 16 46 15 62S76 86 96 63Q100 59 91 55" fill="none" stroke="url(#gold)" stroke-width="4.5"/>
+<path d="M91 62C70 43 16 53 15 69S76 93 96 70Q100 66 91 62" fill="none" stroke="#963e1d" stroke-width="6"/>
+<path d="M91 61C70 42 16 52 15 68S76 92 96 69Q100 65 91 61" fill="none" stroke="url(#gold)" stroke-width="4.5"/>
+<path d="M45 58C62 34 86 55 92 71Q97 83 110 77" fill="none" stroke="#95371f" stroke-width="5"/>
+<path d="M45 57C62 33 86 54 92 70Q97 82 110 76" fill="none" stroke="#ffbb51" stroke-width="3.5"/>
+</g>
+</svg>

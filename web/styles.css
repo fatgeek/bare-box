@@ -13,7 +13,7 @@
 :root {
   color-scheme: dark;
   --bg: #111417;
-  --panel: #1b2025;
+  --panel: #1b2026;
   --line: #343b43;
   --dim: #afb9c4;
   --accent: #69b6ff;
@@ -39,7 +39,6 @@ body {
 }
 .row,
 .actions,
-.brand,
 .buttons,
 .control,
 button,
@@ -58,7 +57,6 @@ h2,
 h1,
 h2,
 h3,
-.brand,
 output {
   font-family: Manrope, sans-serif;
   margin: 0;
@@ -176,12 +174,6 @@ header {
 header .wrap {
   height: 68px;
 }
-.brand {
-  white-space: nowrap;
-  font-size: 24px;
-  font-weight: 800;
-  gap: 11px;
-}
 .actions {
   gap: 20px;
 }
@@ -248,7 +240,7 @@ select {
 .panel {
   background: var(--panel);
   border: var(--border);
-  border-radius: 6px;
+  border-radius: 12px;
   min-width: 0;
 }
 section,
@@ -670,7 +662,7 @@ dialog textarea {
     top: 16px;
   }
 }
-@media (max-width: 1030px) {
+@media (max-width: 1030px), (min-width: 1080px) and (max-width: 1290px) {
   #calculator {
     gap: 16px;
     grid-template-columns: 1.15fr 1fr;
@@ -765,13 +757,6 @@ dialog textarea {
   }
   header .wrap {
     height: 64px;
-  }
-  .brand {
-    font-size: 20px;
-    gap: 8px;
-  }
-  .brand img {
-    width: 26px;
   }
   select {
     font-size: 13px;
@@ -878,10 +863,6 @@ dialog textarea {
   .fields {
     grid-template-columns: 1fr;
   }
-  .brand {
-    font-size: 18px;
-    gap: 6px;
-  }
   h1 {
     font-size: 21px;
   }
@@ -912,7 +893,7 @@ dialog textarea {
   }
 }
 @media print {
-  body > *:not(#paper) {
+  body:not(.directoryOpen) > *:not(#paper) {
     display: none !important;
   }
   #paper {

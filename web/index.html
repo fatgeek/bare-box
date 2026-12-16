@@ -4,15 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#111417" />
-    <title>3D Print Pricing Calculator — Bare Box</title>
+    <title>3D printing tools — Bare Box</title>
     <meta
       name="description"
-      content="Price 3D prints for sale. Calculate filament, power, machine wear, failed prints, labor and selling fees. Check an offer or copy a customer quote for free."
+      content="Price prints, check a spool, plan jobs and convert 3MF files to STL. Free 3D printing tools that run in your browser."
     />
-    <meta property="og:title" content="3D Print Pricing Calculator — Bare Box" />
+    <meta property="og:title" content="3D printing tools — Bare Box" />
     <meta
       property="og:description"
-      content="Find your break-even price, quote a batch or check a buyer’s offer."
+      content="Price prints, check a spool, plan jobs and convert 3MF files to STL. Free 3D printing tools that run in your browser."
     />
     <link rel="manifest" href="./app.webmanifest" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
@@ -21,6 +21,8 @@
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./tools.css" />
     <link rel="stylesheet" href="./menu.css" />
+    <script defer src="./catalog.js"></script>
+    <script defer src="./icons.js"></script>
     <script defer src="./menu.js"></script>
     <script defer src="./cost.js"></script>
     <script defer src="./app.js"></script>
@@ -38,14 +40,10 @@
     <script defer src="./stl-actions.js"></script>
     <script defer src="./fit-gauge.js"></script>
   </head>
-  <body>
-    <a href="#calculator" class="skip">Skip to calculator</a>
+  <body class="directoryOpen">
+    <a href="#directory" class="skip">Skip to tools</a>
     <header>
-      <div class="wrap row">
-        <div class="brand">
-          <img src="./mark.svg" alt="" width="32" height="34" />
-          Bare Box
-        </div>
+      <div class="wrap bar">
         <div class="actions">
           <button data-icon="help" id="help" aria-label="How it works" title="How it works">
             How it works
@@ -80,14 +78,23 @@
         </div>
       </div>
     </header>
-    <nav class="wrap toolnav" aria-label="Printing tools">
-      <a href="#pricing" aria-current="page">Pricing</a>
-      <details class="hub-menu"><summary>More tools</summary><div><a href="./tools/leftover-filament.html">Leftover filament finder</a><a href="./tools/3mf-to-stl.html">3MF to STL converter</a><a href="./materials/pla-vs-petg.html">PLA vs PETG</a><a href="./reference/heat-set-inserts.html">Heat-set insert hole sizes</a><a href="./troubleshooting/stringing.html">Fix stringing on 3D prints</a></div></details>
-    </nav>
     <main class="wrap">
-      <div id="quotePage">
+      <section id="directory" tabindex="-1">
+        <div class="directoryTitle">
+          <h1 id="favorites">3D printing tools</h1>
+          <div class="viewToggle" role="group" aria-label="Directory layout">
+            <button id="gridView" aria-label="Grid view" title="Grid view"></button>
+            <button id="listView" aria-label="List view" title="List view"></button>
+          </div>
+        </div>
+        <div id="toolCards"></div>
+        <div id="noTools" hidden>
+          <h2></h2><p></p><button>Show all tools</button>
+        </div>
+      </section>
+      <div id="quotePage" hidden>
         <div class="title row">
-          <h1>3D print pricing calculator</h1>
+          <h1 id="pricing">3D print pricing calculator</h1>
           <button id="reset" data-icon="reset">
             Reset
             <span>example</span>
@@ -319,6 +326,7 @@
       <p>Copy and print include only the item, quantity, prices and tax note.</p>
     </template>
     <template id="privacyText">
+      <p>Your favorites and directory layout are saved in this browser.</p>
       <p>
         Downloading a Fit Gauge STL keeps it on your device. If you choose EasyPrint or
         PrusaSlicer, your browser sends the generated STL to Printables for temporary storage.
@@ -337,6 +345,6 @@
         there.
       </p>
     </template>
-    <noscript>This calculator needs JavaScript to run in your browser.</noscript>
+    <noscript>Bare Box needs JavaScript to run in your browser.</noscript>
   </body>
 </html>

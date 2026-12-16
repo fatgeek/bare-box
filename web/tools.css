@@ -1,27 +1,3 @@
-.toolnav {
-  display: flex;
-  gap: clamp(14px, 3vw, 44px);
-  border-bottom: var(--border);
-}
-.toolnav a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 50px;
-  border-bottom: 2px solid transparent;
-  padding: 2px 2px 0;
-  text-decoration: none;
-  color: var(--dim);
-  font-size: 14px;
-  font-weight: 590;
-}
-.toolnav a:hover {
-  color: white;
-}
-.toolnav a[aria-current] {
-  border-color: var(--accent);
-  color: var(--accent);
-}
 .toolOpen .mobile,
 .toolOpen #paper,
 .toolOpen .currency:empty {
@@ -196,27 +172,8 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
-  .toolnav {
-    justify-content: space-between;
-    gap: 4px;
-  }
-  .toolnav a {
-    flex: 1;
-  }
 }
 @media (max-width: 650px) {
-  .toolnav {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
-  }
-  .toolnav:not(:has(a:nth-child(3))) {
-    grid-template-columns: 1fr 1fr;
-  }
-  .toolnav a {
-    font-size: 13px;
-    min-height: 44px;
-  }
   .toolHeading {
     margin: 18px 0;
   }

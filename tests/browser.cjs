@@ -18,7 +18,7 @@ const url = process.argv[2] || 'file://' + process.cwd() + '/web/index.html'
     p.on('request', (req) => {
       if (new URL(req.url()).origin !== new URL(url).origin) external.push(req.url())
     })
-    await p.goto(url)
+    await p.goto(url + '#pricing')
     await p.evaluate(() => document.fonts.ready)
     const content = (id) => p.textContent('#' + id)
     assert.equal(await content('total'), '$20.77')

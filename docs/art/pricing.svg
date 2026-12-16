@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<radialGradient id="shadow">
+<stop stop-color="#080d15" stop-opacity=".8"/>
+<stop offset="1" stop-color="#070b10" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="blue" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#a3eaff"/>
+<stop offset="50%" stop-color="#4d9dfd"/>
+<stop offset="100%" stop-color="#2862d4"/>
+</linearGradient>
+<linearGradient id="navy" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#407ad3"/>
+<stop offset="50%" stop-color="#1c3f8a"/>
+<stop offset="100%" stop-color="#0d2455"/>
+</linearGradient>
+<linearGradient id="ice" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="50%" stop-color="#d8e7fe"/>
+<stop offset="100%" stop-color="#87a7cb"/>
+</linearGradient>
+<linearGradient id="gold" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#fff4b0"/>
+<stop offset="50%" stop-color="#ffc24c"/>
+<stop offset="100%" stop-color="#eb7622"/>
+</linearGradient>
+</defs>
+<ellipse cx="57" cy="81" rx="41" ry="6" fill="url(#shadow)" stroke="none" stroke-width="1"/>
+<g transform="matrix(1 .22 -.27 .89 41 6)">
+<rect x="0" y="6" width="56" height="72" rx="7" fill="url(#navy)"/>
+<rect x="0" y="0" width="56" height="72" rx="7" fill="url(#blue)"/>
+<rect x="6" y="6" width="44" height="20" rx="4" fill="#27609e"/>
+<rect x="7" y="8" width="42" height="17" rx="3" fill="#123752"/>
+<path d="M16 12h-3q-4 0-4 2.5t4 2.5t4 2.5t-4 2.5h-3m3-12v14M30 21h3m4 0h3m4 0h1" fill="none" stroke="#8effd5" stroke-width="1.8"/>
+<rect x="7" y="32" width="12" height="9" rx="2.5" fill="#16427a"/>
+<rect x="7" y="30" width="12" height="9" rx="2.5" fill="url(#ice)"/>
+<rect x="22" y="32" width="12" height="9" rx="2.5" fill="#16427a"/>
+<rect x="22" y="30" width="12" height="9" rx="2.5" fill="url(#ice)"/>
+<rect x="37" y="32" width="12" height="9" rx="2.5" fill="#16427a"/>
+<rect x="37" y="30" width="12" height="9" rx="2.5" fill="url(#gold)"/>
+<rect x="7" y="45" width="12" height="9" rx="2.5" fill="#16427a"/>
+<rect x="7" y="43" width="12" height="9" rx="2.5" fill="url(#ice)"/>
+<rect x="22" y="45" width="12" height="9" rx="2.5" fill="#16427a"/>
+<rect x="22" y="43" width="12" height="9" rx="2.5" fill="url(#ice)"/>
+<rect x="37" y="45" width="12" height="22" rx="2.5" fill="#16427a"/>
+<rect x="37" y="43" width="12" height="22" rx="2.5" fill="url(#gold)"/>
+<rect x="7" y="58" width="12" height="9" rx="2.5" fill="#16427a"/>
+<rect x="7" y="56" width="12" height="9" rx="2.5" fill="url(#ice)"/>
+<rect x="22" y="58" width="12" height="9" rx="2.5" fill="#16427a"/>
+<rect x="22" y="56" width="12" height="9" rx="2.5" fill="url(#ice)"/>
+<path d="M40 52h6m-3-3v6m-3-21h6" fill="none" stroke="#9e4919" stroke-width="1.7"/>
+</g>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<radialGradient id="shadow">
+<stop stop-color="#080d15" stop-opacity=".8"/>
+<stop offset="1" stop-color="#070b10" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="blue" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#a3eaff"/>
+<stop offset="50%" stop-color="#4d9dfd"/>
+<stop offset="100%" stop-color="#2862d4"/>
+</linearGradient>
+<linearGradient id="navy" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#407ad3"/>
+<stop offset="50%" stop-color="#1c3f8a"/>
+<stop offset="100%" stop-color="#0d2455"/>
+</linearGradient>
+<linearGradient id="ice" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="50%" stop-color="#d8e7fe"/>
+<stop offset="100%" stop-color="#87a7cb"/>
+</linearGradient>
+</defs>
+<ellipse cx="57" cy="81" rx="41" ry="6" fill="url(#shadow)" stroke="none" stroke-width="1"/>
+<path d="M19 11H62L80 29V83H19Z" fill="url(#navy)" stroke="none" stroke-width="1"/>
+<path d="M19 7H62L80 25V79H19Z" fill="url(#ice)" stroke="#f0f6ff" stroke-width="1"/>
+<path d="M62 7V25H80Z" fill="#92b5e1" stroke="none" stroke-width="1"/>
+<path d="M29 28h21M29 36h32M29 44h20" fill="none" stroke="#6692ce" stroke-width="3"/>
+<g transform="translate(48 47)">
+<path d="M0 0l28 14v26l-28 -14z" fill="url(#blue)" stroke="none" stroke-width="1"/>
+<path d="M28 14l28 -14v26l-28 14z" fill="url(#navy)" stroke="none" stroke-width="1"/>
+<path d="M0 0l28 -14 28 14 -28 14z" fill="#89cfff" stroke="none" stroke-width="1"/>
+</g>
+<path d="M48 47l28 14 28-14M76 61v26M48 47l28 40 28-40H48" fill="none" stroke="#b0eaff" stroke-width="1.4"/>
+</svg>

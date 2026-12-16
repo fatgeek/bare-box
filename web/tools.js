@@ -2,29 +2,47 @@
 // All job state lives in the open tab. Only explicitly saved preferences persist.
 const tools = (() => {
   const entries = new Map()
-  const nav = document.querySelector('.toolnav')
-  const pricingTitle = document.title,
+  const directoryTitle = document.title,
     pricingHelp = $('help').onclick
   let current = ''
   function route() {
-    const key = location.hash.slice(1).replace(/^(?:inputs|results)-/, '')
-    const active = entries.get(key)
-    const id = active ? key : 'pricing'
+    const hash = location.hash.slice(1).replace(/^(?:inputs|results)-/, '')
+    const key = ['calculator', 'result'].includes(hash) ? 'pricing' : hash
+    const known = toolCatalog.some((item) => item.href === '#' + key)
+    const active = known ? entries.get(key) : undefined
+    const id =
+      active || (known && key === 'pricing') ? key : key === 'favorites' ? key : 'directory'
+    const home = id === 'directory' || id === 'favorites'
     if (id === current) return
     const navigating = !!current
     current = id
-    $('quotePage').hidden = !!active
+    $('directory').hidden = !home
+    $('quotePage').hidden = id !== 'pricing'
+    $('help').hidden = home
+    document.querySelector('.currency').hidden = home
+    document.body.classList.toggle('directoryOpen', home)
     $('workbench').hidden = !active
-    document.body.classList.toggle('toolOpen', !!active)
+    document.body.classList.toggle('toolOpen', id !== 'pricing')
     for (const [code, entry] of entries) entry.el.hidden = code !== key
-    for (const a of nav.children) {
-      if (a.hash === '#' + id) a.setAttribute('aria-current', 'page')
-      else a.removeAttribute('aria-current')
-    }
+    toolMenu.select(id)
     const skip = document.querySelector('.skip')
-    skip.href = active ? '#inputs-' + key : '#calculator'
-    skip.textContent = active ? 'Skip to ' + active.title : 'Skip to calculator'
-    document.title = active ? active.title + ' — Bare Box' : pricingTitle
+    skip.onclick = home
+      ? (event) => {
+          event.preventDefault()
+          $('directory').focus()
+        }
+      : null
+    skip.href = home ? '#' + id : active ? '#inputs-' + key : '#calculator'
+    skip.textContent = home
+      ? 'Skip to tools'
+      : active
+        ? 'Skip to ' + active.title
+        : 'Skip to calculator'
+    document.title = home
+      ? id === 'favorites'
+        ? 'Favorites — Bare Box'
+        : directoryTitle
+      : (active ? active.title : '3D Print Pricing Calculator') + ' — Bare Box'
     $('help').onclick = active ? () => modal(active.title, active.help) : pricingHelp
     if (active) {
       if (!active.ready) {
@@ -34,7 +52,7 @@ const tools = (() => {
       active.refresh()
     }
     if (navigating) {
-      const title = (active?.el || $('quotePage')).querySelector('h1')
+      const title = (home ? $('directory') : active?.el || $('quotePage')).querySelector('h1')
       title.tabIndex = -1
       title.focus({ preventScroll: true })
       window.scrollTo(0, 0)
@@ -50,15 +68,11 @@ const tools = (() => {
     const el = document.createElement('div')
     el.hidden = true
     el.className = 'tool'
-    el.innerHTML = `<div class="toolHeading"><h1>${title}</h1><p>${subtitle}</p><a class="jump" href="#results-${id}">View results ↓</a></div>
+    el.innerHTML = `<div class="toolHeading"><h1 id="${id}">${title}</h1><p>${subtitle}</p><a class="jump" href="#results-${id}">View results ↓</a></div>
       <div class="workspace"><div class="panel toolInputs" id="inputs-${id}">${inputs}</div>
       <aside id="results-${id}" tabindex="-1" class="panel readout" aria-label="${title} results"><div class="answer" aria-live="polite"></div>
       <div class="extras"></div></aside></div>`
     $('workbench').append(el)
-    const link = document.createElement('a')
-    link.textContent = title
-    link.href = '#' + id
-    nav.append(link)
     const answer = el.querySelector('.answer'),
       extra = el.querySelector('.extras')
     function refresh() {

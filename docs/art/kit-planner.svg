@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<radialGradient id="shadow">
+<stop stop-color="#080d15" stop-opacity=".8"/>
+<stop offset="1" stop-color="#070b10" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="blue" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#a3eaff"/>
+<stop offset="50%" stop-color="#4d9dfd"/>
+<stop offset="100%" stop-color="#2862d4"/>
+</linearGradient>
+<linearGradient id="navy" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#407ad3"/>
+<stop offset="50%" stop-color="#1c3f8a"/>
+<stop offset="100%" stop-color="#0d2455"/>
+</linearGradient>
+<linearGradient id="gold" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#fff4b0"/>
+<stop offset="50%" stop-color="#ffc24c"/>
+<stop offset="100%" stop-color="#eb7622"/>
+</linearGradient>
+<linearGradient id="rust" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#fa7c34"/>
+<stop offset="50%" stop-color="#be431b"/>
+<stop offset="100%" stop-color="#702622"/>
+</linearGradient>
+<linearGradient id="violet" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#e0c9ff"/>
+<stop offset="50%" stop-color="#a681f7"/>
+<stop offset="100%" stop-color="#7148c3"/>
+</linearGradient>
+<linearGradient id="purple" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#9763eb"/>
+<stop offset="50%" stop-color="#5b37aa"/>
+<stop offset="100%" stop-color="#30236d"/>
+</linearGradient>
+<linearGradient id="green" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#b4fff1"/>
+<stop offset="50%" stop-color="#3ad8bd"/>
+<stop offset="100%" stop-color="#159989"/>
+</linearGradient>
+<linearGradient id="sea" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#36baae"/>
+<stop offset="50%" stop-color="#156478"/>
+<stop offset="100%" stop-color="#112e44"/>
+</linearGradient>
+</defs>
+<ellipse cx="57" cy="81" rx="41" ry="6" fill="url(#shadow)" stroke="none" stroke-width="1"/>
+<g transform="translate(36 29)">
+<path d="M0 0l22 11v22l-22 -11z" fill="url(#blue)" stroke="none" stroke-width="1"/>
+<path d="M22 11l22 -11v22l-22 11z" fill="url(#navy)" stroke="none" stroke-width="1"/>
+<path d="M0 0l22 -11 22 11 -22 11z" fill="#98d7ff" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(11 42)">
+<path d="M0 0l22 11v22l-22 -11z" fill="url(#violet)" stroke="none" stroke-width="1"/>
+<path d="M22 11l22 -11v22l-22 11z" fill="url(#purple)" stroke="none" stroke-width="1"/>
+<path d="M0 0l22 -11 22 11 -22 11z" fill="#dac6ff" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(61 42)">
+<path d="M0 0l22 11v22l-22 -11z" fill="url(#gold)" stroke="none" stroke-width="1"/>
+<path d="M22 11l22 -11v22l-22 11z" fill="url(#rust)" stroke="none" stroke-width="1"/>
+<path d="M0 0l22 -11 22 11 -22 11z" fill="#ffdf86" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(36 55)">
+<path d="M0 0l22 11v22l-22 -11z" fill="url(#green)" stroke="none" stroke-width="1"/>
+<path d="M22 11l22 -11v22l-22 11z" fill="url(#sea)" stroke="none" stroke-width="1"/>
+<path d="M0 0l22 -11 22 11 -22 11z" fill="#aaffed" stroke="none" stroke-width="1"/>
+</g>
+<g transform="translate(36 27)">
+<path d="M0 0l22 11v22l-22 -11z" fill="url(#blue)" stroke="none" stroke-width="1"/>
+<path d="M22 11l22 -11v22l-22 11z" fill="url(#navy)" stroke="none" stroke-width="1"/>
+<path d="M0 0l22 -11 22 11 -22 11z" fill="#a1deff" stroke="none" stroke-width="1"/>
+<g opacity=".32">
+<path d="M0 2l22 11 22 -11" fill="none" stroke="#182744" stroke-width="0.8"/>
+<path d="M0 5l22 11 22 -11" fill="none" stroke="#182744" stroke-width="0.8"/>
+<path d="M0 8l22 11 22 -11" fill="none" stroke="#182744" stroke-width="0.8"/>
+<path d="M0 11l22 11 22 -11" fill="none" stroke="#182744" stroke-width="0.8"/>
+<path d="M0 14l22 11 22 -11" fill="none" stroke="#182744" stroke-width="0.8"/>
+<path d="M0 17l22 11 22 -11" fill="none" stroke="#182744" stroke-width="0.8"/>
+<path d="M0 20l22 11 22 -11" fill="none" stroke="#182744" stroke-width="0.8"/>
+</g>
+</g>
+</svg>

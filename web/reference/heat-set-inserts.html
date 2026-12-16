@@ -15,33 +15,19 @@
       content="Look up a specific insert, check the required depth and print a labeled test strip."
     />
     <link rel="icon" href="../mark.svg" />
-    <link rel="stylesheet" href="../menu.css" />
     <link rel="stylesheet" href="../hub.css" />
+    <link rel="stylesheet" href="../menu.css" />
+    <script defer src="../catalog.js"></script>
+    <script defer src="../icons.js"></script>
     <script defer src="../menu.js"></script>
     <script defer src="../hub.js"></script>
     <script defer src="../gauge-mesh.js"></script>
     <script defer src="../inserts.js"></script>
   </head>
   <body>
-    <header>
-      <div class="wrap top">
-        <a class="logo" href="../index.html"
-          ><img width="32" height="34" src="../mark.svg" alt="" />Bare Box</a
-        >
-        <a class="home" href="../index.html">Calculators</a>
-        <details class="hub-menu">
-          <summary>More tools</summary>
-          <div>
-            <a href="../index.html">All calculators</a
-            ><a href="../tools/leftover-filament.html">Leftover filament finder</a
-            ><a href="../tools/3mf-to-stl.html">3MF to STL converter</a
-            ><a href="../materials/pla-vs-petg.html">PLA vs PETG</a
-            ><a href="../troubleshooting/stringing.html">Fix stringing on 3D prints</a>
-          </div>
-        </details>
-      </div>
-    </header>
-    <main class="wrap">
+    <a href="#content" class="skip">Skip to tool</a>
+    <header><div class="wrap bar"></div></header>
+    <main class="wrap" id="content" tabindex="-1">
       <h1>Heat-set insert hole sizes</h1>
       <p class="intro">
         Look up a specific insert, check the required depth and print a labeled test strip.
@@ -189,12 +175,6 @@
       </section>
     </main>
     <footer class="wrap">
-      <nav aria-label="Related tools">
-        <a href="../tools/leftover-filament.html">Leftover filament finder</a
-        ><a href="../tools/3mf-to-stl.html">3MF to STL converter</a
-        ><a href="../materials/pla-vs-petg.html">PLA vs PETG</a
-        ><a href="../troubleshooting/stringing.html">Fix stringing on 3D prints</a>
-      </nav>
       <p>Files and calculations stay in this browser. No account required.</p>
     </footer>
   </body>

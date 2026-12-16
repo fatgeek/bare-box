@@ -33,7 +33,7 @@ assert.equal(parse('; total filament weight [g] : 14.87').grams, 14.87)
     const errors = [],
       requests = []
     p.on('pageerror', (e) => errors.push(e.message))
-    await p.goto(url)
+    await p.goto(url + '#pricing')
     await p.evaluate(() => document.fonts.ready)
     p.on('request', (r) => requests.push(r.url()))
     const set = async (file) => {

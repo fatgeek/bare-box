@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<radialGradient id="shadow">
+<stop stop-color="#080d15" stop-opacity=".8"/>
+<stop offset="1" stop-color="#070b10" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="ice" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="50%" stop-color="#d8e7fe"/>
+<stop offset="100%" stop-color="#87a7cb"/>
+</linearGradient>
+<linearGradient id="gold" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#fff4b0"/>
+<stop offset="50%" stop-color="#ffc24c"/>
+<stop offset="100%" stop-color="#eb7622"/>
+</linearGradient>
+<linearGradient id="rust" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#fa7c34"/>
+<stop offset="50%" stop-color="#be431b"/>
+<stop offset="100%" stop-color="#702622"/>
+</linearGradient>
+</defs>
+<ellipse cx="57" cy="81" rx="41" ry="6" fill="url(#shadow)" stroke="none" stroke-width="1"/>
+<g transform="rotate(-12 60 48)">
+<ellipse cx="64" cy="49" rx="35" ry="37" fill="url(#rust)" stroke="none" stroke-width="1"/>
+<ellipse cx="60" cy="47" rx="35" ry="37" fill="url(#gold)" stroke="none" stroke-width="1"/>
+<ellipse cx="57" cy="46" rx="35" ry="37" fill="url(#gold)" stroke="#ffde79" stroke-width="1"/>
+<ellipse cx="57" cy="46" rx="29" ry="31" fill="url(#rust)" stroke="none" stroke-width="1"/>
+<ellipse cx="56" cy="47" rx="28" ry="30" fill="url(#ice)" stroke="none" stroke-width="1"/>
+<g transform="rotate(0 56 47)">
+<path d="M56 20v3" fill="none" stroke="#526584" stroke-width="2"/>
+</g>
+<g transform="rotate(30 56 47)">
+<path d="M56 20v3" fill="none" stroke="#526584" stroke-width="2"/>
+</g>
+<g transform="rotate(60 56 47)">
+<path d="M56 20v3" fill="none" stroke="#526584" stroke-width="2"/>
+</g>
+<g transform="rotate(90 56 47)">
+<path d="M56 20v3" fill="none" stroke="#526584" stroke-width="2"/>
+</g>
+<g transform="rotate(120 56 47)">
+<path d="M56 20v3" fill="none" stroke="#526584" stroke-width="2"/>
+</g>
+<g transform="rotate(150 56 47)">
+<path d="M56 20v3" fill="none" stroke="#526584" stroke-width="2"/>
+</g>
+<g transform="rotate(180 56 47)">
+<path d="M56 20v3" fill="none" stroke="#526584" stroke-width="2"/>
+</g>
+<g transform="rotate(210 56 47)">
+<path d="M56 20v3" fill="none" stroke="#526584" stroke-width="2"/>
+</g>
+<g transform="rotate(240 56 47)">
+<path d="M56 20v3" fill="none" stroke="#526584" stroke-width="2"/>
+</g>
+<g transform="rotate(270 56 47)">
+<path d="M56 20v3" fill="none" stroke="#526584" stroke-width="2"/>
+</g>
+<g transform="rotate(300 56 47)">
+<path d="M56 20v3" fill="none" stroke="#526584" stroke-width="2"/>
+</g>
+<g transform="rotate(330 56 47)">
+<path d="M56 20v3" fill="none" stroke="#526584" stroke-width="2"/>
+</g>
+<path d="M45 35l11 12 14-9" fill="none" stroke="#243453" stroke-width="4"/>
+<path d="M56 47l6 16" fill="none" stroke="#d74837" stroke-width="2"/>
+<ellipse cx="56" cy="47" rx="4" ry="4" fill="url(#gold)" stroke="#a4522b" stroke-width="1"/>
+</g>
+</svg>
