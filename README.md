@@ -53,9 +53,9 @@ Only a slicer button starts an upload. The [Printables import link](https://slic
 
 ## Feedback on a hosted copy
 
-The hosted contact form accepts suggestions and bug reports. The visitor chooses a tool, writes a message and can include an email address for a reply. Files, quotes and calculator inputs stay out of the request.
+The hosted contact form accepts suggestions, bug reports and model requests. **Suggest a model** in the leftover filament finder opens the form with the tool and request type selected. The visitor chooses a tool, writes a message and can include an email address for a reply. Files, quotes and calculator inputs stay out of the request.
 
-Local copies do not send feedback anywhere. To enable it on your own host, load `feedback.css` and defer `feedback.js` after the other scripts on each page. Set the script's `data-feedback` attribute to your same-origin POST endpoint. The JSON fields are `id` (a retry identifier), `kind` (`suggestion` or `bug`), `tool` (the catalog key or `general`), `message` (up to 3,000 characters) and `email` (empty when omitted). Only return `{"ok":true}` after a successful private save. Keep delivery settings server-side and document your handling of submitted data.
+Local copies do not send feedback anywhere. To enable it on your own host, load `feedback.css` and defer `feedback.js` after the other scripts on each page. Set the script's `data-feedback` attribute to your same-origin POST endpoint. The JSON fields are `id` (a retry identifier), `kind` (`suggestion`, `bug` or `model`), `tool` (the catalog key or `general`), `message` (up to 3,000 characters) and `email` (empty when omitted). Only return `{"ok":true}` after a successful private save. Keep delivery settings server-side and document your handling of submitted data.
 
 ## Install on a phone
 

@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="feedbackTypes">
           <label><input type="radio" name="kind" value="suggestion" checked>${icon('lightbulb')}Suggestion</label>
           <label><input type="radio" name="kind" value="bug">${icon('bug')}Bug report</label>
+          <label><input type="radio" name="kind" value="model">${icon('box')}Model request</label>
         </div>
       </fieldset>
       <label>Tool<select name="tool"><option value="general">Bare Box in general</option></select></label>
@@ -52,20 +53,37 @@ document.addEventListener('DOMContentLoaded', () => {
   let dirty = false
   let pending = false
   let requestId
-  function describe() {
-    const bug = kind.value === 'bug'
-    form.querySelector('.messageLabel').textContent = bug ? 'What went wrong?' : 'Your suggestion'
-    message.placeholder = bug
-      ? 'What did you do, what happened, and what did you expect?'
-      : 'What would make your next print easier?'
+  const prompts = {
+    suggestion: ['Your suggestion', 'What would make your next print easier?'],
+    bug: ['What went wrong?', 'What did you do, what happened, and what did you expect?'],
+    model: [
+      'What should we add to the finder?',
+      'Describe the model, what you’d use it for and roughly how many grams it should use.',
+    ],
   }
-  function show() {
+  function describe() {
+    const [label, hint] = prompts[kind.value]
+    form.querySelector('.messageLabel').textContent = label
+    message.placeholder = hint
+  }
+  function show(modelRequest = false) {
     if (drawer.open) drawer.close()
-    if (!dirty) {
+    if (modelRequest) {
+      if (kind.value !== 'model' || tool.value !== 'leftover-filament') requestId = null
+      kind.value = 'model'
+      tool.value = 'leftover-filament'
+    } else if (!dirty) {
+      kind.value = 'suggestion'
       const current = sidebar.querySelector('[aria-current]')?.dataset.page
       tool.value = toolCatalog.some((item) => item.id === current) ? current : 'general'
     }
+    describe()
     dialog.showModal()
+  }
+  const suggest = document.querySelector('#suggestModel')
+  if (suggest) {
+    suggest.onclick = () => show(true)
+    suggest.hidden = false
   }
   for (const place of [sidebar, footer]) {
     const trigger = document.createElement('button')
@@ -73,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
     trigger.type = 'button'
     trigger.setAttribute('aria-haspopup', 'dialog')
     trigger.innerHTML = icon('message-square-more') + 'Send feedback'
-    trigger.onclick = show
+    trigger.onclick = () => show()
     if (place === footer) footer.prepend(trigger)
     else place.append(trigger)
   }

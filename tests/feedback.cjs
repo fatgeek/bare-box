@@ -111,6 +111,32 @@ const host = 'https://example.test/'
     await p.click('footer .feedbackLink')
     assert.equal(await p.inputValue('.feedback textarea'), '')
     assert.equal(await p.inputValue('.feedback input[type=email]'), '')
+    await p.goto(host + 'tools/leftover-filament.html#left=1&keep=1')
+    assert.match(await p.innerText('#matches'), /No sample/)
+    const suggest = p.getByRole('button', { name: 'Suggest a model' })
+    await suggest.focus()
+    await p.keyboard.press('Enter')
+    assert(await p.isChecked('.feedback input[value=model]'))
+    assert.equal(await p.inputValue('.feedback select'), 'leftover-filament')
+    assert.match(await p.innerText('.messageLabel'), /finder/)
+    await p.click('.feedback input[value=bug]')
+    await p.keyboard.press('Escape')
+    await suggest.click()
+    assert(await p.isChecked('.feedback input[value=model]'))
+    await p.fill('.feedback textarea', 'A cable clip under 3 g')
+    await p.click('.feedback [type=submit]')
+    await p.waitForSelector('text=Feedback received')
+    assert.deepEqual(posts.at(-1)[0], {
+      id: posts.at(-1)[0].id,
+      tool: 'leftover-filament',
+      kind: 'model',
+      message: 'A cable clip under 3 g',
+      email: '',
+    })
+    await p.click('.feedbackThanks button')
+    assert.equal(await p.inputValue('#left'), '1')
+    await p.click('footer .feedbackLink')
+    assert(await p.isChecked('.feedback input[value=suggestion]'))
     assert.deepEqual(errors, [])
     console.log(
       '12 pages at 3 widths. Both triggers, keyboard, validation, retry, rate limit, privacy, success and calculator state passed.',

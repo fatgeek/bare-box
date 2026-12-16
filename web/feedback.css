@@ -1,3 +1,31 @@
+.finderActions {
+  flex-wrap: wrap;
+}
+.finderActions h2 {
+  margin-right: auto;
+}
+#suggestModel {
+  background: none;
+  border: 0;
+  color: var(--accent);
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#suggestModel:hover {
+  color: white;
+}
+@media (max-width: 640px) {
+  .finderActions h2 {
+    flex-basis: 100%;
+  }
+  .finderActions button {
+    font-size: 14px;
+  }
+  .finderActions #choose {
+    padding-inline: 10px;
+  }
+}
 .feedbackLink {
   display: flex;
   align-items: center;
@@ -67,7 +95,7 @@ body:has(.feedback[open]) {
   overflow: hidden;
 }
 dialog.feedback {
-  width: min(480px, 94vw);
+  width: min(526px, 94vw);
   max-width: 94vw;
   max-height: 94dvh;
   color: #f5f8fc;
@@ -116,7 +144,7 @@ dialog.feedback {
 }
 .feedbackTypes {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1.2fr;
   gap: 8px;
   margin-top: 7px;
 }
@@ -219,6 +247,14 @@ dialog.feedback {
   font-size: 16px;
   margin-bottom: 22px;
 }
+@media (max-width: 520px) {
+  .feedbackTypes {
+    grid-template-columns: 1fr 1fr;
+  }
+  .feedbackTypes label:last-child {
+    grid-column: 1 / -1;
+  }
+}
 @media (max-width: 380px) {
   .feedbackTypes label {
     font-size: 13px;
@@ -229,6 +265,7 @@ dialog.feedback {
   }
 }
 @media print {
+  #suggestModel,
   .feedbackLink,
   .feedback {
     display: none !important;
