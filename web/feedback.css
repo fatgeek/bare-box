@@ -1,0 +1,236 @@
+.feedbackLink {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 0;
+  font:
+    550 14px/1.4 Inter,
+    sans-serif;
+  color: var(--dim);
+  border: 0;
+  background: none;
+  min-height: 44px;
+}
+.feedbackLink:hover {
+  background: none;
+  color: var(--accent);
+}
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 10px;
+}
+.sidebar > * {
+  flex-shrink: 0;
+}
+.sidebar .feedbackLink {
+  margin-top: auto;
+  border-top: 1px solid var(--edge);
+  border-radius: 0;
+  padding: 11px 12px 7px;
+}
+.sidebar .navEmpty {
+  margin-bottom: 12px;
+}
+.sidebar .toolnav {
+  padding-bottom: 12px;
+}
+footer.row > span {
+  display: none;
+}
+footer:not(.row) .feedbackLink {
+  margin-bottom: 8px;
+}
+@media screen and (min-width: 1080px) and (max-height: 935px) {
+  .sidebar .navGroup {
+    margin-top: 14px;
+  }
+  .sidebar .toolnav a {
+    min-height: 40px;
+  }
+}
+@media screen and (min-width: 1080px) and (max-height: 825px) {
+  .sidebar .navGroup {
+    margin-top: 8px;
+  }
+  .sidebar .toolnav a {
+    min-height: 36px;
+    padding-block: 7px;
+  }
+  .sidebar .sideHead {
+    height: 62px;
+    margin-bottom: 4px;
+  }
+}
+body:has(.feedback[open]) {
+  overflow: hidden;
+}
+dialog.feedback {
+  width: min(480px, 94vw);
+  max-width: 94vw;
+  max-height: 94dvh;
+  color: #f5f8fc;
+  background: var(--tile);
+  border: 1px solid #404b57;
+  border-radius: 16px;
+  padding: clamp(16px, 4vw, 26px);
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.feedback::backdrop {
+  background: #06090dcc;
+}
+.feedbackHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: -8px -8px 12px 0;
+}
+.feedback h2 {
+  font:
+    760 24px/1.25 Manrope,
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+.feedback form {
+  display: grid;
+  gap: 17px;
+}
+.feedback fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.feedback label,
+.feedback legend {
+  display: block;
+  padding: 0;
+  margin: 0;
+  color: #e4ebf2;
+  font:
+    560 14px/1.45 Inter,
+    sans-serif;
+}
+.feedbackTypes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 7px;
+}
+.feedbackTypes label,
+.feedback select,
+.feedback textarea,
+.feedback input[type='email'] {
+  display: block;
+  padding: 10px 12px;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  font:
+    400 16px/1.45 Inter,
+    sans-serif;
+  color: #f5f8fc;
+  border: 1px solid #414e5c;
+  border-radius: 8px;
+  background: #11161b;
+  margin: 6px 0 0;
+}
+.feedback select {
+  appearance: auto;
+  height: auto;
+  cursor: pointer;
+}
+.feedback textarea {
+  resize: vertical;
+  height: 110px;
+  min-height: 84px;
+}
+.feedbackTypes label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  position: relative;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 580;
+  color: var(--dim);
+  margin: 0;
+  padding: 10px 4px;
+}
+.feedbackTypes input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  margin: 0;
+  min-height: 0;
+}
+.feedbackTypes label:has(:checked) {
+  color: var(--active-label);
+  border-color: var(--accent);
+  background: var(--selected);
+}
+.feedback :is(select, textarea, input[type='email'], button):focus-visible,
+.feedbackTypes label:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.feedback .optional,
+.feedback p {
+  color: var(--dim);
+  font:
+    400 13px/1.5 Inter,
+    sans-serif;
+  margin: 0;
+}
+.feedback [role='alert'] {
+  font-size: 14px;
+  color: #ffa6b6;
+}
+.feedback .feedbackAction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  font:
+    670 15px Inter,
+    sans-serif;
+  color: #0b1b2c;
+  width: 100%;
+  cursor: pointer;
+}
+.feedbackAction:hover {
+  background: #9dcfff;
+}
+.feedback .feedbackAction:disabled {
+  opacity: 0.68;
+  cursor: wait;
+}
+.feedbackThanks p {
+  font-size: 16px;
+  margin-bottom: 22px;
+}
+@media (max-width: 380px) {
+  .feedbackTypes label {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .feedback h2 {
+    font-size: 21px;
+  }
+}
+@media print {
+  .feedbackLink,
+  .feedback {
+    display: none !important;
+  }
+}
