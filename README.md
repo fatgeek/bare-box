@@ -6,8 +6,6 @@ Open `web/index.html` for the tool directory. Search by name or task with **/**,
 
 Work out what to charge for a 3D print, from one prototype to a small production run. The default vase takes 5½ hours and uses 125 g of filament. With the example rates, it costs $14.53 including selling fees. A $20.77 quote leaves $6.24 in profit.
 
-[View the eight listing photos](listing-photos/)
-
 ## Price a job
 
 1. Choose **Print pricing** or open `web/index.html#pricing`. Drop in a G-code, BGCODE or sliced 3MF file, or enter the weight and time yourself. An unsliced model needs a pass through your slicer first.
