@@ -31,6 +31,10 @@ Copy the quote or print it to PDF. The customer gets the item, quantity, prices 
 
 Only a slicer button starts an upload. The [Printables import link](https://slicer.printables.com/developers/import) expires after 30 minutes. Your quote and any files imported into Pricing stay on your device. If you serve the app with a Content Security Policy, allow `https://slicer.printables.com/import` in `connect-src`.
 
+## Install on a phone
+
+Open the hosted site in a browser and tap **Install** in the header. Android opens its install prompt when available. On iPhone and iPad, use **Share → Add to Home Screen** in Safari and turn on **Open as Web App** if shown. The home-screen icon opens Bare Box in its own window. Opening the HTML file directly skips installation.
+
 ## Run locally
 
 The `web/` directory contains the complete app. It runs without a build, backend or external scripts. Slicer files are read in the browser. Saved rates and empty spool weights use local storage only when you choose to save them.

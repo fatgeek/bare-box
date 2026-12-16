@@ -14,11 +14,15 @@
       property="og:description"
       content="Find your break-even price, quote a batch or check a buyer’s offer."
     />
+    <link rel="manifest" href="./app.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Bare Box" />
     <link rel="icon" href="./mark.svg" />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./tools.css" />
     <script defer src="./cost.js"></script>
     <script defer src="./app.js"></script>
+    <script defer src="./install.js"></script>
     <script defer src="./slicer.js"></script>
     <script defer src="./import.js"></script>
     <script defer src="./tools.js"></script>
@@ -65,6 +69,12 @@
             </select>
             <span data-icon="down"></span>
           </label>
+          <button id="install" type="button" aria-label="Install app" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+            </svg>
+            <span>Install<span class="appLabel"> app</span></span>
+          </button>
         </div>
       </div>
     </header>
@@ -247,6 +257,22 @@
       <div id="content"></div>
     </dialog>
     <article id="paper"></article>
+    <template id="installApple">
+      <ol class="installSteps">
+        <li>Open this page in <strong>Safari</strong>.</li>
+        <li>Tap <strong>Share</strong> or find it under <strong>More</strong>.</li>
+        <li>Choose <strong>Add to Home Screen</strong>.</li>
+        <li>Turn on <strong>Open as Web App</strong> if shown, then tap <strong>Add</strong>.</li>
+      </ol>
+    </template>
+    <template id="installAndroid">
+      <ol class="installSteps">
+        <li>Open this page in <strong>Chrome</strong>.</li>
+        <li>Tap the <strong>three-dot menu</strong> beside the address bar.</li>
+        <li>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>. Look under <strong>Install and create shortcut</strong> if needed.</li>
+        <li>Tap <strong>Install</strong> or <strong>Add</strong> to confirm.</li>
+      </ol>
+    </template>
     <template id="pricingHelp">
       <h3>Import a sliced file</h3>
       <p>

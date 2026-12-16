@@ -32,3 +32,8 @@
 !/listing-photos/
 /listing-photos/*
 !/listing-photos/*.jpg
+
+!/web/app.webmanifest
+!/web/icon-*.png
+!/web/apple-touch-icon.png
+!/tests/install.cjs

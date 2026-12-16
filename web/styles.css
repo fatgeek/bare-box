@@ -185,6 +185,34 @@ header .wrap {
 .actions {
   gap: 20px;
 }
+#install {
+  border: 1px solid #375f85;
+  border-radius: 6px;
+  background: #192c3d;
+  color: #aad5ff;
+  padding-inline: 12px;
+  white-space: nowrap;
+  gap: 6px;
+}
+#install:hover {
+  color: white;
+  border-color: var(--accent);
+}
+.installSteps {
+  margin: 16px 0 0;
+  padding-left: 22px;
+  line-height: 1.55;
+  color: var(--dim);
+}
+.installSteps li + li {
+  margin-top: 12px;
+}
+.installSteps li::marker {
+  color: var(--accent);
+}
+.installSteps strong {
+  color: #f5f6f8;
+}
 .currency {
   position: relative;
 }
@@ -821,11 +849,23 @@ dialog textarea {
   }
 }
 @media (max-width: 455px) {
+  #install {
+    font-size: 13px;
+    padding-inline: 9px;
+  }
+  #install .appLabel {
+    display: none;
+  }
   header .wrap {
     gap: 6px;
   }
   .actions {
     gap: 6px;
+  }
+}
+@media (max-width: 380px) {
+  #install svg {
+    display: none;
   }
 }
 @media (max-width: 365px) {
