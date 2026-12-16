@@ -36,16 +36,11 @@
       <p class="note">Slice flat at 100% with the numbers facing up. Use the filament and settings for your final part. Start with the largest hole and work down.</p>
       <p class="note">Each raised label gives the designed diameter in millimeters. Actual fit varies by printer.</p></section>`,
     setup(el) {
-      el.querySelector('.extras').innerHTML =
-        '<button class="primary" id="downloadGauge">Download STL</button><p class="note">Generated in this browser. Import as millimeters.</p>'
-      $('downloadGauge').onclick = () => {
+      stlActions(el, () => {
         const { diameters, pitch, height, nominal } = geometry()
-        const bytes = gaugeMesh.stl(diameters, pitch, height)
-        tools.download(
-          new Blob([bytes], { type: 'model/stl' }),
-          'bare-box-fit-' + nominal / 100 + 'mm-' + diameters.length + '-holes.stl',
-        )
-      }
+        const name = `bare-box-fit-${nominal / 100}mm-${diameters.length}-holes.stl`
+        return new File([gaugeMesh.stl(diameters, pitch, height)], name, { type: 'model/stl' })
+      })
     },
     calculate() {
       const g = geometry(),

@@ -23,6 +23,12 @@ Copy the quote or print it to PDF. The customer gets the item, quantity, prices 
 | Kit Planner | Count complete kits and find the parts you still need to print. |
 | Fit Gauge | Download a labeled STL to test hole sizes with a real peg. |
 
+## Open a gauge in a slicer
+
+**Download STL** saves the model locally. **Open in EasyPrint** sends the same generated file to Printables and opens a new tab. You may need to sign in. On desktop, **Open in PrusaSlicer** uses the installed app and may prompt you to allow it to open.
+
+Only a slicer button starts an upload. The [Printables import link](https://slicer.printables.com/developers/import) expires after 30 minutes. Your quote and any files imported into Pricing stay on your device. If you serve the app with a Content Security Policy, allow `https://slicer.printables.com/import` in `connect-src`.
+
 ## Run locally
 
 The `web/` directory contains the complete app. It runs without a build, backend or external scripts. Slicer files are read in the browser. Saved rates and empty spool weights use local storage only when you choose to save them.

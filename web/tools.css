@@ -111,6 +111,20 @@
 .tool .compact:hover {
   background: #34383c;
 }
+.slicerChoices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  border-top: var(--border);
+  padding-top: 18px;
+}
+.slicerChoices button {
+  flex: 1 1 175px;
+}
+.slicerStatus:empty {
+  display: none;
+}
 .tool .extras:empty {
   display: none;
 }

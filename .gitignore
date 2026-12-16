@@ -27,3 +27,4 @@
 
 !/tests/spool.cjs
 !/docs/spool-weights.md
+!/tests/stl-actions.cjs
