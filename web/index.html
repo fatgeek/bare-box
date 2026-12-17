@@ -153,9 +153,9 @@
                     <span class="basis"></span>
                   </label>
                   <div class="control time">
-                    <input id="hours" value="5" inputmode="numeric" aria-label="Print hours" />
+                    <input id="hours" value="5" inputmode="numeric" aria-label="Print time (hours)" />
                     <span>hr</span>
-                    <input id="minutes" value="30" inputmode="numeric" aria-label="Print minutes" />
+                    <input id="minutes" value="30" inputmode="numeric" aria-label="Print time (minutes)" />
                     <label for="minutes">min</label>
                   </div>
                   <small></small>
@@ -182,14 +182,14 @@
                 <div data-field="wage"></div>
                 <div data-field="extras" class="wide"></div>
                 <div class="wide feeExamples">
-                  <label for="feeExample">Apply a fee example</label>
+                  <label for="feeExample">Selling fee preset</label>
                   <select id="feeExample">
-                    <option value="">Choose rates…</option>
+                    <option value="">Custom rates</option>
                     <option value="direct">Direct sale · no fees</option>
                     <option value="etsy">Etsy US · 9.5% + $0.25</option>
                     <option value="stripe">Stripe US · 2.9% + $0.30</option>
                   </select>
-                  <p>US examples use USD. Add listing fees in extras. <button type="button" id="feeInfo">See assumptions</button></p>
+                  <p>US examples use USD. Etsy listing fees are extra. <button type="button" id="feeInfo">See assumptions</button></p>
                 </div>
                 <div data-field="fee"></div>
                 <div data-field="fixed"></div>
@@ -277,7 +277,6 @@
       </div>
       <div id="content"></div>
     </dialog>
-    <article id="paper"></article>
     <template id="installApple">
       <ol class="installSteps">
         <li>Open this page in <strong>Safari</strong>.</li>

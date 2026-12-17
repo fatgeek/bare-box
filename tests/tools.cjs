@@ -14,7 +14,7 @@ const base = process.argv[2] || 'file://' + process.cwd() + '/web/index.html'
     async function open(id) {
       if (p.url() === 'about:blank') await p.goto(base + '#' + id)
       else await p.click('.toolnav a[data-page="' + id + '"]')
-      await p.waitForSelector('.tool:not([hidden]) .answer')
+      await p.waitForSelector('#results-' + id + ' .answer')
       const current = p.locator('.toolnav a[aria-current]')
       assert.equal(await current.getAttribute('data-page'), id)
       const href = await current.getAttribute('href')

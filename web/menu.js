@@ -96,7 +96,7 @@ const toolMenu = (() => {
     if (!card.parentNode) {
       card.className = 'toolCard'
       card.innerHTML = `<a href="${href(item)}">
-        <img loading="lazy" src="${prefix}art/${item.art || item.id}.webp" width="112" height="88" alt="">
+        <img loading="lazy" src="${item.thumbnail || prefix + 'art/' + (item.art || item.id) + '.webp'}" width="112" height="88" alt="">
         <div><h2>${item.name}</h2><p>${item.description}</p></div></a>`
       cards.append(card)
     }

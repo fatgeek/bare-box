@@ -5,6 +5,10 @@ const tools = (() => {
   const directoryTitle = document.title,
     pricingHelp = $('help').onclick
   let current = ''
+  const directory = $('directory')
+  const pricingPanel = $('quotePage')
+  const mobileQuote = document.querySelector('a.mobile')
+  const workbench = $('workbench')
   // The portable edition uses fragments. A static host can also supply real
   // paths and page metadata, without losing unsaved work between calculators.
   const pages = window.bareRoutes
@@ -28,14 +32,25 @@ const tools = (() => {
     if (id === current) return
     const navigating = !!current
     current = id
-    $('directory').hidden = !home
-    $('quotePage').hidden = id !== 'pricing'
+    for (const node of [directory, pricingPanel, mobileQuote]) {
+      if (node === directory ? home : id === 'pricing') {
+        if (!node.isConnected) {
+          if (node === mobileQuote) document.body.append(node)
+          else workbench.before(node)
+        }
+        node.hidden = false
+      } else {
+        node.hidden = true
+        parked.append(node)
+      }
+    }
+    workbench.replaceChildren()
+    if (active) workbench.append(active.el)
     $('help').hidden = home
     document.querySelector('.currency').hidden = home
     document.body.classList.toggle('directoryOpen', home)
-    $('workbench').hidden = !active
+    workbench.hidden = !active
     document.body.classList.toggle('toolOpen', id !== 'pricing')
-    for (const [code, entry] of entries) entry.el.hidden = code !== key
     const heading = $(home ? 'favorites' : id)
     for (const node of document.querySelectorAll('main h1, #favorites, #pricing, .toolHeading > h2')) {
       const tag = node === heading ? 'h1' : 'h2'
@@ -71,7 +86,10 @@ const tools = (() => {
       if (id !== 'favorites') document.title = page.title
       $('routeNotes').innerHTML = page.notes
       $('routeNotes').hidden = home
-      $('siteIntro').hidden = id !== 'directory'
+      if (home) {
+        $('siteIntro').hidden = id !== 'directory'
+        $('siteIntro').textContent = page.intro
+      }
     }
     $('help').onclick = active ? () => modal(active.title, active.help) : pricingHelp
     if (active) {
@@ -109,13 +127,11 @@ const tools = (() => {
   })
   function register({ id, title, subtitle, help, inputs, setup = () => {}, calculate }) {
     const el = document.createElement('div')
-    el.hidden = true
     el.className = 'tool'
     el.innerHTML = `<div class="toolHeading"><h2 id="${id}">${title}</h2><p>${subtitle}</p><a class="jump" href="#results-${id}">View results ↓</a></div>
       <div class="workspace"><div class="panel toolInputs" id="inputs-${id}">${inputs}</div>
       <aside id="results-${id}" tabindex="-1" class="panel readout" aria-label="${title} results"><div class="answer" aria-live="polite"></div>
       <div class="extras"></div></aside></div>`
-    $('workbench').append(el)
     const answer = el.querySelector('.answer'),
       extra = el.querySelector('.extras')
     function refresh() {
@@ -136,7 +152,7 @@ const tools = (() => {
   }
   // Inputs below receive only fixed markup and numeric defaults.
   function field(id, label, value, unit = '', mode = 'decimal') {
-    return `<div class="field"><label for="${id}">${label}</label><div class="control"><input id="${id}" value="${value}" inputmode="${mode}" autocomplete="off">${unit ? '<span>' + unit + '</span>' : ''}</div></div>`
+    return `<div class="field"><label id="${id}-label" for="${id}">${label}</label><div class="control"><input id="${id}" ${unit ? `aria-labelledby="${id}-label ${id}-unit"` : ''} value="${value}" inputmode="${mode}" autocomplete="off">${unit ? '<span id="' + id + '-unit">' + unit + '</span>' : ''}</div></div>`
   }
   function fail(id, message) {
     $(id).setAttribute('aria-invalid', 'true')

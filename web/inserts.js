@@ -1,5 +1,5 @@
 'use strict'
-const chart = Array.from(byId('chart').tBodies[0].rows)
+const chart = Array.from(document.querySelectorAll('.insertChart tbody tr'))
 const part = byId('part'),
   hole = byId('hole'),
   depth = byId('depth')

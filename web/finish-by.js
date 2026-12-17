@@ -46,8 +46,8 @@
   }
   register({
     id: 'finish-by',
-    title: 'Finish By',
-    subtitle: 'Plan backward from a deadline, including plate changes and overnight runs.',
+    title: '3D print deadline planner',
+    subtitle: 'Finish By works backward from your deadline using your slicer’s time per plate.',
     help: '<p>All printers start together. Every plate, including a partial one, uses the full run time. Changeover is the total time to clear and reload the group. The first launch assumes printers are ready.</p><p>Limit starts and swaps to the hours you are available. Prints may finish outside those hours. The deadline is for printing only. Subtract packing and delivery time first. All times are local.</p>',
     inputs: `<section><div class="heading row"><h2>Production run</h2><button class="quiet" id="useTiming">Use pricing details</button></div>
     <div class="fields">${field('partsNeeded', 'Items needed', 36, '', 'numeric')}${field('plateSize', 'Items per plate', 6, '', 'numeric')}

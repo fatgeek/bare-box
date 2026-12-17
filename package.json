@@ -6,6 +6,8 @@
     "test:browser": "node tests/navigation.cjs && node tests/browser.cjs && node tests/tools.cjs && node tests/spool.cjs && node tests/slicer.cjs && node tests/stl-actions.cjs && node tests/install.cjs && node tests/hub.cjs && node tests/feedback.cjs"
   },
   "devDependencies": {
-    "playwright": "1.66.0"
+    "esbuild": "0.27.3",
+    "playwright": "1.66.0",
+    "saxes": "6.0.0"
   }
 }

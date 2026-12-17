@@ -893,7 +893,7 @@ dialog textarea {
   }
 }
 @media print {
-  body:not(.directoryOpen) > *:not(#paper) {
+  body:has(> #paper) > *:not(#paper) {
     display: none !important;
   }
   #paper {

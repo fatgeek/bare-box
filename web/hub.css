@@ -305,11 +305,11 @@ td {
 thead th {
   color: var(--accent);
 }
-#chart td:nth-child(3) {
+.insertChart td:nth-child(3) {
   color: white;
   font-weight: 700;
 }
-#chart .active {
+.insertChart .active {
   background: #25384a;
 }
 ol {
@@ -365,15 +365,15 @@ footer.wrap {
     padding: 10px 4px;
     overflow-wrap: anywhere;
   }
-  #chart {
+  .insertChart {
     table-layout: fixed;
   }
-  #chart th,
-  #chart td {
+  .insertChart th,
+  .insertChart td {
     font-size: 12px;
     padding-inline: 3px;
   }
-  #chart th:first-child {
+  .insertChart th:first-child {
     width: 26%;
   }
   .primary {
@@ -390,3 +390,6 @@ footer.wrap {
 .diagnostic figcaption {font-size:14px; color:var(--dim); margin-top:6px}
 .panel h3 {margin: 1.5em 0 .4em}
 button[hidden] {display:none}
+
+.insertChart th {overflow-wrap:anywhere}
+.split > * {min-width:0}

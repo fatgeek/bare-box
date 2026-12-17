@@ -1,6 +1,9 @@
 'use strict'
-const $ = (id) => document.getElementById(id)
-const all = (selector) => [...document.querySelectorAll(selector)]
+// Detached panels retain in-tab inputs for handoffs without adding unrelated
+// text or controls to the active page. Nothing is serialized to storage.
+const parked = document.createDocumentFragment()
+const $ = (id) => document.getElementById(id) || parked.getElementById(id)
+const all = (selector) => [...document.querySelectorAll(selector), ...parked.querySelectorAll(selector)]
 // Only static labels and icons belong in these templates. Use textContent for user data.
 const paths = {
   copy: 'M10 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1ZM15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1',
@@ -24,7 +27,7 @@ const fields = {
   wage: ['Hourly rate', '20.00', '/hr'],
   extras: ['Packaging, shipping & other costs', '1.00', '$'],
   fee: ['Marketplace fee', '9.5', '%'],
-  fixed: ['Fixed fee', '0.30', '$'],
+  fixed: ['Fixed fee', '0.25', '$'],
   offer: ['Buyer’s price for the full order', '', '$'],
 }
 for (const el of all('[data-field]')) {
@@ -37,7 +40,7 @@ for (const el of all('[data-field]')) {
   const suffix = unit === '$' ? '' : `<span>${unit}</span>`
   const placeholder = key === 'offer' ? 'placeholder="Enter amount"' : ''
   el.innerHTML = `
-    <label for="${key}">${label}${basis}</label>
+    <label id="${key}-label" for="${key}">${label}${basis}</label>
     <div class="control">
       ${prefix}
       <input id="${key}" value="${value}" inputmode="decimal" autocomplete="off" ${placeholder}>
@@ -183,6 +186,11 @@ function render() {
   money = (c) => fmt.format(c / 100)
   for (const node of all('.symbol'))
     node.textContent = fmt.formatToParts(0).find((p) => p.type === 'currency').value
+  for (const [key, [, , unit]] of Object.entries(fields)) {
+    const label = $(key + '-label').textContent.split(' · ')[0]
+    const suffix = unit === '$' ? currency : unit.startsWith('/') ? currency + unit : unit
+    $(key).setAttribute('aria-label', label + (batch && key === 'grams' ? ' · batch' : '') + ' (' + suffix + ')')
+  }
   $('status').textContent = ''
   for (const el of all('#calculator .field small')) el.textContent = ''
   for (const el of all('.basis')) el.textContent = batch ? ' · batch' : ''
@@ -207,7 +215,7 @@ function render() {
   for (const key of ['copy', 'print', 'math']) $(key).disabled = !result
   const price = result ? money(result.total) : '—'
   $('total').textContent = $('mobilePrice').textContent = price
-  document.querySelector('.hero').classList.toggle('long', price.length > 8)
+  $('quotePage').querySelector('.hero').classList.toggle('long', price.length > 8)
   $('unit').textContent = result
     ? result.quantity === 1
       ? 'For 1 item'
@@ -221,15 +229,21 @@ function render() {
     amount.textContent = result ? money(result[key]) : '—'
     meter.style.setProperty('--share', totalCost ? result[key] / totalCost : 0)
   }
-  $('paper').replaceChildren()
-  if (result)
-    for (const line of customer().split('\n')) {
-      const p = document.createElement('p')
-      p.textContent = line
-      $('paper').append(p)
-    }
+  updateExamples()
   offer()
 }
+window.addEventListener('beforeprint', () => {
+  if (!result || !$('quotePage').isConnected || $('quotePage').hidden) return
+  const paper = document.createElement('article')
+  paper.id = 'paper'
+  for (const line of customer().split('\n')) {
+    const p = document.createElement('p')
+    p.textContent = line
+    paper.append(p)
+  }
+  document.body.append(paper)
+})
+window.addEventListener('afterprint', () => $('paper')?.remove())
 function customer() {
   const text = $('name').value.trim() || '3D print'
   return [
@@ -269,7 +283,7 @@ for (const id of ['batch', 'single'])
 function clearImport() {
   imported = null
   $('transfer').hidden = true
-  $('kg').labels[0].textContent = 'Filament price'
+  $('kg-label').textContent = 'Filament price'
 }
 function importJob(job) {
   const fields = ['name', 'quantity', 'grams', 'hours', 'minutes', 'kg', 'offer']
@@ -288,7 +302,7 @@ function importJob(job) {
   $('grams').value = job.grams
   $('offer').value = ''
   $('kg').value = job.material == null ? originalRate : job.rate.toFixed(2)
-  $('kg').labels[0].textContent =
+  $('kg-label').textContent =
     job.material == null ? 'Filament price' : 'Blended price (approx.)'
   $('transfer').hidden = false
   $('importNote').textContent =
@@ -301,7 +315,7 @@ function importJob(job) {
     clearImport()
     if (previous) {
       imported = previous
-      if (previous.material != null) $('kg').labels[0].textContent = 'Blended price (approx.)'
+      if (previous.material != null) $('kg-label').textContent = 'Blended price (approx.)'
       $('transfer').hidden = false
       $('importNote').textContent = priorNote
       $('undoImport').hidden = true
@@ -322,7 +336,6 @@ $('reset').onclick = () => {
     clearImport()
     $('sliceStatus').textContent = ''
     $('currency').value = 'USD'
-    updateExamples()
     $('remember').checked = batch = false
     remember()
     dialogs.close()
@@ -426,26 +439,26 @@ const observer = new IntersectionObserver((entries) => {
   )
 })
 observer.observe($('result'))
-render()
-
 // One-shot examples leave both fee fields editable and never change currency.
 const feeExamples = { direct: ['0', '0.00'], etsy: ['9.5', '0.25'], stripe: ['2.9', '0.30'] }
 function updateExamples() {
+  const choice = Object.entries(feeExamples).find(([key, values]) =>
+    (key === 'direct' || $('currency').value === 'USD') &&
+    read('fee') && read('fixed') && +read('fee') === +values[0] && +read('fixed') === +values[1])
+  $('feeExample').value = choice?.[0] || ''
   for (const option of $('feeExample').options)
     if (['etsy', 'stripe'].includes(option.value)) option.disabled = $('currency').value !== 'USD'
 }
-updateExamples()
-$('currency').addEventListener('change', updateExamples)
+render()
 $('feeExample').onchange = () => {
   const values = feeExamples[$('feeExample').value]
   if (!values) return
   $('fee').value = values[0]
   $('fixed').value = values[1]
-  $('feeExample').value = ''
   $('fee').dispatchEvent(new Event('input', { bubbles: true }))
 }
 $('feeInfo').onclick = () => modal('Fee examples', `
   <p>US rates checked December 16, 2026. Apply an example to replace both fee fields. Check your seller agreement and adjust them for your order.</p>
-  <p><a href="https://www.etsy.com/legal/fees/" target="_blank" rel="noopener">Etsy</a> charges 6.5% per sale. US <a href="https://help.etsy.com/hc/en-us/articles/115015628847" target="_blank" rel="noopener">Etsy Payments</a> adds 3% plus $0.25 per order. Add $0.20 per applicable listing or renewal in extras.</p>
+  <p><a href="https://www.etsy.com/legal/fees/" target="_blank" rel="noopener">Etsy</a> charges 6.5% per sale. US <a href="https://help.etsy.com/hc/en-us/articles/115015628847" target="_blank" rel="noopener">Etsy Payments</a> adds 3% plus $0.25 per order. The $0.20 listing or renewal fee is excluded. Add it to extras for each applicable listing. Etsy also charges fees on shipping. Include any shipping collected in the order total and put postage costs in extras.</p>
   <p><a href="https://stripe.com/pricing" target="_blank" rel="noopener">Stripe</a> uses 2.9% plus $0.30 for a standard US online domestic card payment.</p>
   <p>These estimates use one sale total before tax. Actual fees can also apply to shipping and tax. Advertising, currency conversion and other surcharges are excluded.</p>`)

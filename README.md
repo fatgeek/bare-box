@@ -4,7 +4,7 @@
 
 Open `web/index.html` for the tool directory. Search by name or task with **/**, press **Enter** to open the first match, or use the grouped sidebar. On a phone, tap the menu to switch tools. Star frequently used tools and switch between illustrations and a compact list. Favorites and the layout preference stay in the current browser.
 
-Work out what to charge for a 3D print, from one prototype to a small production run. The default vase takes 5½ hours and uses 125 g of filament. With the example rates, it costs $14.53 including selling fees. A $20.77 quote leaves $6.24 in profit.
+Work out what to charge for a 3D print, from one prototype to a small production run. The default vase takes 5½ hours and uses 125 g of filament. With the Etsy US example rates, it costs $14.47 including selling fees. A $20.68 quote leaves $6.21 in profit. Add any applicable listing fees to extras.
 
 ## Price a job
 
@@ -81,3 +81,7 @@ npm run test:browser
 ```
 
 The bundled Inter and Manrope fonts include their [Inter](web/inter-license.txt) and [Manrope](web/manrope-license.txt) license notices.
+
+### Browser worker for hosted conversion
+
+Local file use keeps the native XML parser. For a hosted build, run `npm ci` and bundle `web/mesh-worker.js` with esbuild for the browser. Set the converter script element’s `data-worker` to the same-origin bundle URL and ship `web/mesh-license.txt`. The worker reads the archive locally and transfers only the requested STL back to the page. The original 3MF stays on the device.
