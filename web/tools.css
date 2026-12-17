@@ -495,3 +495,33 @@
 #inputs-spool-check .heading:first-child {
   margin-bottom: 8px;
 }
+
+.startLink {
+  display: none;
+}
+@media screen and (max-width: 860px) {
+  #inputs-finish-by :is(input, button) {
+    scroll-margin-bottom: 84px;
+  }
+  .startLink:not([hidden]) {
+    position: sticky;
+    bottom: env(safe-area-inset-bottom, 0);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px;
+    min-height: 48px;
+    background: #192d41;
+    color: var(--accent);
+    border-radius: 0 0 11px 11px;
+    border-top: var(--border);
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .startLink strong {
+    color: white;
+    text-align: right;
+    margin-left: auto;
+  }
+}

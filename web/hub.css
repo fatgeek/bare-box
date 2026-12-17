@@ -394,3 +394,9 @@ button[hidden] {display:none}
 
 .insertChart th {overflow-wrap:anywhere}
 .split > * {min-width:0}
+table caption {
+  text-align: left;
+  font-size: 14px;
+  color: var(--dim);
+  padding: 8px 0;
+}

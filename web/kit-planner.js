@@ -12,7 +12,7 @@
     div.dataset.code = id
     div.innerHTML = `<div class="row"><h3>Part ${n}</h3><button class="quiet">Remove</button></div>
       <div class="fields">
-      ${field(id + 'Name', 'Part name', name, '', 'text')}
+      ${field(id + 'Name', 'Name', name, '', 'text')}
       ${field(id + 'Need', 'Per kit', needed, '', 'numeric')}
       ${field(id + 'Stock', 'In stock', stock, '', 'numeric')}
       ${field(id + 'Capacity', 'Parts per plate', capacity, '', 'numeric')}</div>
@@ -21,6 +21,7 @@
       ${field(id + 'Time', 'Print time', minutes, 'min', 'numeric')}
       ${field(id + 'Rate', 'Filament price', rate, '/kg')}
       </div></details>`
+    tools.labelRow(div)
     $('kitParts').append(div)
     $(id + 'Name').maxLength = 60
     return div

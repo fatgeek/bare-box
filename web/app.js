@@ -367,7 +367,7 @@ $('copy').onclick = async () => {
   }
 }
 $('print').onclick = () => window.print()
-$('privacy').onclick = () => modal('Privacy', $('privacyText').innerHTML)
+if ($('privacy')) $('privacy').onclick = () => modal('Privacy', $('privacyText').innerHTML)
 $('help').onclick = () => modal('How it works', $('pricingHelp').innerHTML)
 
 $('math').onclick = () => {

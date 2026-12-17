@@ -49,16 +49,18 @@
     id: 'finish-by',
     title: '3D print deadline planner',
     subtitle: 'Finish By works backward from your deadline using your slicer’s time per plate.',
-    help: '<p>All printers start together. Every plate, including a partial one, uses the full run time. Changeover is the total time to clear and reload the group. The first launch assumes printers are ready.</p><p>Limit starts and swaps to the hours you are available. Prints may finish outside those hours. The deadline is for printing only. Subtract packing and delivery time first. All times are local.</p>',
+    help: '<p>All printers start together. Every plate, including a partial one, uses the full run time. Changeover is the total time to clear and reload the group. The first launch assumes printers are ready. Spare plates reserve extra capacity for failed prints and are included in the schedule and CSV.</p><p>Limit starts and swaps to the hours you are available. Prints may finish outside those hours. The deadline is for printing only. Subtract packing and delivery time first. All times are local.</p>',
     inputs: `<section><div class="heading row"><h2>Production run</h2><button class="quiet" id="useTiming">Use pricing details</button></div>
     <div class="fields">${field('partsNeeded', 'Items needed', 36, '', 'numeric')}${field('plateSize', 'Items per plate', 6, '', 'numeric')}
     ${field('runH', 'Hours per plate', 5, 'hr', 'numeric')}${field('runM', 'Extra minutes', 30, 'min', 'numeric')}
-    ${field('printers', 'Identical printers', 2, '', 'numeric')}${field('changeover', 'Changeover', 15, 'min', 'numeric')}</div>
-    <p class="note">Printers start together. Allow enough time to change all plates between runs.</p></section>
+    ${field('printers', 'Identical printers', 2, '', 'numeric')}${field('changeover', 'Changeover', 15, 'min', 'numeric')}
+    ${field('sparePlates', 'Spare plates', 0, '', 'numeric')}</div>
+    <p class="note">Printers start together. Allow time to change all plates between runs. Add spare plates to include reprint time in the schedule and CSV.</p></section>
     <section><h2 class="heading">Your availability</h2>${dateField('due', 'Printing deadline · local time', 'datetime-local', localISO(deadline))}
     <div class="inline"><label class="check"><input type="checkbox" id="shifts" checked> Limit starts and swaps to these hours</label></div>
     <div class="fields" id="shiftTimes">${dateField('shiftStart', 'Available from', 'time', '08:00')}${dateField('shiftEnd', 'Until', 'time', '21:00')}</div>
-    <p class="note">Prints can finish overnight. A partial plate takes the same time as a full one.</p></section>`,
+    <p class="note">Prints can finish overnight. A partial plate takes the same time as a full one.</p></section>
+    <a class="startLink" href="#results-finish-by"><span>Latest start</span> <strong></strong> ↓</a>`,
     setup(el, refresh) {
       $('useTiming').onclick = () => {
         $('partsNeeded').value = read('quantity')
@@ -70,7 +72,10 @@
     },
     calculate(el) {
       $('shiftTimes').hidden = !$('shifts').checked
-      const plates = Math.ceil(count('partsNeeded') / count('plateSize')),
+      const shortcut = el.querySelector('.startLink')
+      shortcut.hidden = true
+      const spares = count('sparePlates', 0, 100),
+        plates = Math.ceil(count('partsNeeded') / count('plateSize')) + spares,
         printers = count('printers', 1, 100)
       const run = count('runH', 0, 10000) * 60 + count('runM', 0, 59),
         swap = count('changeover', 0, 1440)
@@ -87,7 +92,9 @@
       const runs = plan(plates),
         start = runs[0].start,
         late = +start < Date.now()
-      const reprint = plan(plates + 1)[0].start
+      shortcut.querySelector('strong').textContent = when(start)
+      shortcut.querySelector('span').textContent = late ? 'Start passed' : 'Latest start'
+      shortcut.hidden = false
       const extra = el.querySelector('.extras')
       extra.innerHTML = `<button class="compact" id="downloadPlan">Download schedule (.csv)</button>`
       $('downloadPlan').onclick = () => {
@@ -114,11 +121,15 @@
           ['Total plates', plates],
           ['Printer runs', runs.length],
           ['Last plate finishes', when(runs.at(-1).finish)],
-          ['Start with one spare plate', when(reprint)],
+          spares
+            ? ['Spare plates included', spares]
+            : ['Start with one spare plate', when(plan(plates + 1)[0].start)],
         ]) +
         '<h2>Run schedule</h2>' +
         shown +
-        '<p class="note">Times use your device’s local time zone. The spare plate is optional.</p>'
+        '<p class="note">Times use your device’s local time zone. ' +
+        (spares ? 'The schedule includes spare capacity.' : 'The spare plate is optional.') +
+        '</p>'
       )
     },
   })

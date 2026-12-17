@@ -155,6 +155,18 @@ const tools = (() => {
   function field(id, label, value, unit = '', mode = 'decimal') {
     return `<div class="field"><label id="${id}-label" for="${id}">${label}</label><div class="control"><input id="${id}" ${unit ? `aria-labelledby="${id}-label ${id}-unit"` : ''} value="${value}" inputmode="${mode}" autocomplete="off">${unit ? '<span id="' + id + '-unit">' + unit + '</span>' : ''}</div></div>`
   }
+  // Associate each repeated control with its stable, visible row heading.
+  function labelRow(row) {
+    const heading = row.querySelector('h3')
+    heading.id = row.dataset.code + '-heading'
+    row.setAttribute('role', 'group')
+    row.setAttribute('aria-labelledby', heading.id)
+    row.querySelector('button').setAttribute('aria-label', 'Remove ' + heading.textContent)
+    for (const input of row.querySelectorAll('input')) {
+      const field = input.getAttribute('aria-labelledby') || input.id + '-label'
+      input.setAttribute('aria-labelledby', heading.id + ' ' + field)
+    }
+  }
   function fail(id, message) {
     $(id).setAttribute('aria-invalid', 'true')
     throw new RangeError(message)
@@ -206,5 +218,5 @@ const tools = (() => {
     link.remove()
     setTimeout(() => URL.revokeObjectURL(link.href), 30000)
   }
-  return { download, register, field, fail, num, count, fmt, safe, lines, headline }
+  return { download, register, field, labelRow, fail, num, count, fmt, safe, lines, headline }
 })()

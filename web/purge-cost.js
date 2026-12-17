@@ -14,9 +14,10 @@
     item.dataset.code = code
     const [rate, a, b, s, t, p, q, u, v] = values
     item.innerHTML = `<div class="row"><h3>Filament ${n}</h3><button class="quiet">Remove</button></div>
-      ${field(code + 'Rate', 'Price per kg', rate, '/kg')}
+      ${field(code + 'Rate', 'Price per kg', rate)}
       <div class="matrix">${headings}${row(code + 'model', 'Model (g)', a, b)}${row(code + 'supports', 'Supports (g)', s, t)}
       ${row(code + 'purge', 'Purge (g)', p, q)}${row(code + 'tower', 'Tower (g)', u, v)}</div>`
+    tools.labelRow(item)
     el.querySelector('#colorRows').append(item)
     return item
   }
