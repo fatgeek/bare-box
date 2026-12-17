@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 const { chromium } = require('playwright')
 const assert = require('node:assert/strict')
 const base = process.argv[2] || 'file://' + process.cwd() + '/web/index.html'

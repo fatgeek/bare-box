@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Rebuild catalog weights with OpenSCAD and PrusaSlicer 2.9.2 from the repo root."""
 import json, re, subprocess, tempfile
 from pathlib import Path
@@ -34,4 +35,4 @@ with tempfile.TemporaryDirectory() as temp:
             weights.append(float(grams[1]))
         name, detail = text.split('|')
         catalog.append(dict(key=key,name=name,detail=detail,pla=weights[0],petg=weights[1]))
-Path('web/models/catalog.js').write_text('const catalog = '+json.dumps(catalog,ensure_ascii=False,indent=2)+'\n')
+Path('web/models/catalog.js').write_text('// SPDX-License-Identifier: MPL-2.0\nconst catalog = '+json.dumps(catalog,ensure_ascii=False,indent=2)+'\n')

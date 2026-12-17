@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 'use strict'
 
 // The local download and both slicer destinations use the same freshly generated File.

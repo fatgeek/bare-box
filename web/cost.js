@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 // Monetary inputs are in major units. Ledger entries and outputs are in cents.
 // Rates are basis points. Use exact integer ratios for boundary rounding.
 const pricing = (() => {

@@ -2,6 +2,10 @@
 
 # Bare Box
 
+Bare Box is a free, open-source toolkit for 3D printing. Find a print for the last few grams on a spool, convert 3MF files to STL, check a fit or plan and price a batch. The tools run in your browser without an account.
+
+[Software · MPL 2.0](LICENSE) · [Models and guides · CC BY 4.0](web/content-license.txt) · [Licensing details](web/licenses.txt)
+
 Open `web/index.html` for the tool directory. Search by name or task with **/**, press **Enter** to open the first match, or use the grouped sidebar. On a phone, tap the menu to switch tools. Star frequently used tools and switch between illustrations and a compact list. Favorites and the layout preference stay in the current browser.
 
 Work out what to charge for a 3D print, from one prototype to a small production run. The default vase takes 5½ hours and uses 125 g of filament. With the Etsy US example rates, it costs $14.47 including selling fees. A $20.68 quote leaves $6.21 in profit. Add any applicable listing fees to extras.
@@ -80,8 +84,15 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-The bundled Inter and Manrope fonts include their [Inter](web/inter-license.txt) and [Manrope](web/manrope-license.txt) license notices.
-
 ### Browser worker for hosted conversion
 
 Local file use keeps the native XML parser. For a hosted build, run `npm ci` and bundle `web/mesh-worker.js` with esbuild for the browser. Set the converter script element’s `data-worker` to the same-origin bundle URL and ship `web/mesh-license.txt`. The worker reads the archive locally and transfers only the requested STL back to the page. The original 3MF stays on the device.
+
+## Licensing
+
+- **Software** is open source under the [Mozilla Public License 2.0](LICENSE). When distributing changed MPL files, keep them under the MPL and make their source available to recipients. For a minified bundle, tell recipients where to get that source.
+- **Original models and guide text** are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This covers the [OpenSCAD designs](docs/catalog.scad), [STLs and model previews](web/models/) and original educational text. You can share, adapt and sell prints. Credit Bare Box, link to the source and license, and note changes when sharing.
+- **Branding** is reserved. Replace the Bare Box logo and app icons in a rebranded fork. The licenses grant no trademark rights.
+- **Other works** keep their own terms, including [Inter](web/inter-license.txt), [Manrope](web/manrope-license.txt), [Lucide](web/lucide-license.txt), [XML parser dependencies](web/mesh-license.txt), the CC0 stringing photo and externally linked models.
+
+See the [license guide](web/licenses.txt) for scope and an example credit.

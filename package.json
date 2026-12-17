@@ -1,6 +1,7 @@
 {
   "name": "bare-box",
   "private": true,
+  "license": "MPL-2.0",
   "scripts": {
     "test": "node tests/pricing.cjs && node tests/gauge.cjs",
     "test:browser": "node tests/navigation.cjs && node tests/browser.cjs && node tests/tools.cjs && node tests/spool.cjs && node tests/slicer.cjs && node tests/stl-actions.cjs && node tests/install.cjs && node tests/hub.cjs && node tests/feedback.cjs"

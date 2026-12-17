@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 'use strict'
 ;(() => {
   const { register, field, count, fail, headline, lines } = tools

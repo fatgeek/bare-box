@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 const { chromium } = require('playwright')
 const assert = require('node:assert/strict')
 const fs = require('node:fs')

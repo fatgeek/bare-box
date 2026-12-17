@@ -1,0 +1,38 @@
+Bare Box — open-source 3D printing tools
+
+Software
+The original application code, tests and build scripts are available under
+the Mozilla Public License 2.0 (MPL-2.0). See LICENSE at the repository
+root or https://www.mozilla.org/MPL/2.0/. Files marked MPL-2.0 include
+the code and markup of the interactive guides. The terms for guide text
+and model designs are below.
+
+Models and guides
+The original designs in docs/catalog.scad, their STL files and previews in
+web/models/, and original educational guide text (including the spool
+weight notes, PLA vs PETG, heat-set inserts, stringing and pricing guides)
+are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+See content-license.txt or https://creativecommons.org/licenses/by/4.0/.
+You may share and adapt these works, including for commercial purposes.
+When sharing, credit Bare Box, link to the source and license, and indicate
+any changes. Example credit for an adaptation, with the source URL added
+where you share it:
+
+    Parts tray by Bare Box. CC BY 4.0.
+    https://creativecommons.org/licenses/by/4.0/
+    Modified to add a divider.
+
+Brand
+The Bare Box name, logo, wordmark and app icons are reserved. These
+licenses grant no trademark rights or permission to imply endorsement.
+The original logo and app icon artwork is excluded from the grants above.
+All rights reserved in that artwork. Replace it when branding a fork.
+
+Other material
+The bundled Inter and Manrope fonts, Lucide icons and parser dependencies
+retain their own terms. See inter-license.txt, manrope-license.txt,
+lucide-license.txt and mesh-license.txt in web/. The stringing example
+photograph by A7N8X and its resized copy are CC0. See the photo credit
+in the stringing guide. Third-party references and models linked from
+other sites retain their own terms. No rights in a user's own files
+are claimed.

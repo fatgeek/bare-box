@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 'use strict'
 const byId = (id) => document.getElementById(id)
 function saveSTL(bytes, name) {

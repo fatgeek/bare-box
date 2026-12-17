@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 'use strict'
 
 // One record per identifiable spool, never a brand-wide default.

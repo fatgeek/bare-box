@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 'use strict'
 function diagnose() {
   const issue = byId('symptom').selectedIndex,

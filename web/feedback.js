@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 'use strict'
 // Loaded by hosts that provide the feedback endpoint. No remote service is used by local copies.
 document.addEventListener('DOMContentLoaded', () => {

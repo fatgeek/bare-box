@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 'use strict'
 // Parse only. Never fetch a submitted URL or try to discover a download behind it.
 function modelPageUrl(value) {

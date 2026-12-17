@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 const assert = require('node:assert/strict')
 const { readFileSync } = require('node:fs')
 const { chromium, devices } = require('playwright')

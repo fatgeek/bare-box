@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 'use strict'
 // The hosted converter runs this geometry code in a Worker. Local files
 // use the same validation and transforms with the built-in DOM parser.

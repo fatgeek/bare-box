@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 'use strict'
 const chart = Array.from(document.querySelectorAll('.insertChart tbody tr'))
 const part = byId('part'),

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 'use strict'
 // Detached panels retain in-tab inputs for handoffs without adding unrelated
 // text or controls to the active page. Nothing is serialized to storage.

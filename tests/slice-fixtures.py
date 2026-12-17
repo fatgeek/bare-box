@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MPL-2.0
 """Generate small slicer fixtures from scratch, without any user print files."""
 from pathlib import Path
 import struct

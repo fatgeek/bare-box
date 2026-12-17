@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 'use strict'
 ;(() => {
   if (location.protocol === 'file:' || window.top !== window) return

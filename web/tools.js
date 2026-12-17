@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 'use strict'
 // All job state lives in the open tab. Only explicitly saved preferences persist.
 const tools = (() => {

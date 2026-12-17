@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 'use strict'
 const { SaxesParser } = require('saxes')
 const meshConverter = require('./mesh')

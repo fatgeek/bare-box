@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 'use strict'
 // One record per destination. Hash routes share the calculator page.
 // File routes are relative to this folder and work without a server.

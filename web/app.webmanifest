@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Bare Box",
   "short_name": "Bare Box",
-  "description": "Price 3D prints, check filament, plan batches and make fit gauges.",
+  "description": "Free, open-source 3D printing tools for filament, files, fit, planning and pricing.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

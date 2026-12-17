@@ -51,3 +51,6 @@
 !/tests/navigation.cjs
 !/docs/art/
 !/tests/feedback.cjs
+
+!/LICENSE
+!/web/licenses.txt

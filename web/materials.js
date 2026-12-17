@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 'use strict'
 function compare() {
   const use = byId('use').selectedIndex

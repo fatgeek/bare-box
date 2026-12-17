@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 'use strict'
 
 // Keep search local. Changing a previous selection must never leave its tare in the calculation.

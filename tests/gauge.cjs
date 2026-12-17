@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 const assert = require('node:assert/strict')
 const mesh = require('../web/gauge-mesh.js')
 for (const [name, holes, pitch, height] of [

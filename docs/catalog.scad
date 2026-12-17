@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: CC-BY-4.0
 // Bare Box mini prints. Dimensions in millimeters. Choose with -D 'part="tray"'.
 part = "tray";
 $fn = 64;

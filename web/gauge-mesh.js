@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MPL-2.0
 'use strict'
 // Coordinates are millimetres. Shared edges use the same lattice on the face,
 // the raised digits and the hole surrounds. No overlapping shells or booleans.
