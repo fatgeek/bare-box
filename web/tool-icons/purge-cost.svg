@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
+  <title>A mountain of purge waste for one tiny gear</title>
+  <g stroke="#ff6048" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 41q9-1 9-7c0-8-13 2-4 6 6 3 16-1 18-5s-7-7-10 0 8 9 12 5"/>
+    <path d="M8 31C1 21 13 21 19 26 26 32 17 34 13 29 9 22 20 18 27 24C34 30 28 34 23 32"/>
+    <path d="M11 24C6 17 16 10 23 15S37 18 33 13 18 10 19 15 33 27 38 23C41 19 26 15 27 22S32 33 37 28"/>
+    <path d="M9 14c8 3 7-13 14-9s-3 20-9 14" stroke-width="2.8"/>
+  </g>
+  <path fill="#ffefd7" fill-rule="evenodd" d="M38 32h3l.5 2 1.65 1 2-.6 1.45 2.5-1.6 1.3v1.6l1.6 1.3-1.45 2.5-2-.6-1.65 1-.5 2h-3l-.5-2-1.65-1-2 .6-1.45-2.5 1.6-1.3v-1.6l-1.6-1.3 1.45-2.5 2 .6 1.65-1zM42 39a2.5 2.5 0 1 0-5 0 2.5 2.5 0 1 0 5 0"/>
+</svg>

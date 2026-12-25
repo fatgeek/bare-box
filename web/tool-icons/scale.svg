@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <title>The same part, twice the size</title>
+  <path fill="#ffefd7" d="M18 10 31.5 3 45 10l-13.5 7zM17 12l13 7v15l-13-7zm16 7 13-7v15l-13 7zM2 34l7-3.5 7 3.5-7 3.5zm0 2 6 3v7l-6-3zm8 3 6-3v7l-6 3z"/>
+  <path fill="#ff6048" d="M19 41q11 0 18-5l-4-1 12-4-2 12-3-4q-8 6-21 5Z"/>
+</svg>

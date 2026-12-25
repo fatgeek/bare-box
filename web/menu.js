@@ -7,6 +7,8 @@ const toolMenu = (() => {
   const root = hosted ? '/' : home ? '' : '../index.html'
   const prefix = hosted ? '/' : home ? './' : '../'
   const url = (item) => item.path || (item.href.startsWith('#') ? root : prefix) + item.href
+  const illustration = (item) =>
+    `<img class="toolIllustration" src="${prefix}tool-icons/${item.id}.svg" width="48" height="48" alt="" loading="lazy">`
   const calculatorBundle = document.currentScript.dataset.calculator
   document.querySelector('[data-static-nav]')?.remove()
   const quote = document.querySelector('#quoteTemplate')
@@ -211,11 +213,13 @@ const toolMenu = (() => {
       card.innerHTML =
         '<a href="' +
         url(t) +
-        '"><h3>' +
+        '">' +
+        illustration(t) +
+        '<div class="entryLabel"><h3>' +
         t.name +
         '</h3><p>' +
         t.description +
-        '</p></a><button class="collect">' +
+        '</p></div></a><button class="collect">' +
         icon('bookmark') +
         '</button>'
       const btn = card.querySelector('button')
@@ -383,7 +387,9 @@ const toolMenu = (() => {
               url(t) +
               '" ' +
               (t.id === active ? 'aria-current="page"' : '') +
-              '><span>' +
+              '>' +
+              illustration(t) +
+              '<span>' +
               t.name +
               '</span><small>' +
               t.group +

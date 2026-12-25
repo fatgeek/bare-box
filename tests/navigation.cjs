@@ -48,6 +48,21 @@ const base = process.argv[2] || pathToFileURL(process.cwd() + '/web/index.html')
       assert.match(scheme, /dark/)
       assert(overflow <= 0, page.url() + ' overflows at ' + width + 'px by ' + overflow)
     }
+    async function checkIcons(entries, size) {
+      const icons = await entries.evaluateAll((rows) =>
+        Promise.all(rows.map(async (row) => {
+          const id = row.dataset.tool || row.dataset.page
+          const img = row.querySelector('img.toolIllustration')
+          await img.decode()
+          return [id, new URL(img.src).pathname, img.alt, img.width, img.height, img.naturalWidth]
+        })),
+      )
+      assert(icons.length > 0)
+      for (const [id, path, alt, width, height, natural] of icons) {
+        assert(path.endsWith('/tool-icons/' + id + '.svg'), path)
+        assert.deepEqual([alt, width, height, natural], ['', size, size, 48], id)
+      }
+    }
     const decodeImages = () =>
       page.evaluate(() => Promise.all([...document.images].map((img) => img.decode())))
     await page.goto(base)
@@ -56,8 +71,9 @@ const base = process.argv[2] || pathToFileURL(process.cwd() + '/web/index.html')
       cards.map((card) => [card.dataset.tool, card.querySelector('a').href]),
     )
     assert.equal(new Set(items.map(([id]) => id)).size, items.length)
-    assert.equal(items.length, 12)
-    assert.equal(await visible.locator('a img').count(), 0)
+    const catalog = await page.evaluate(() => toolCatalog.map((item) => item.id))
+    assert.deepEqual(items.map(([id]) => id).sort(), catalog.filter((id) => id !== 'kumiko').sort())
+    await checkIcons(visible, 48)
     await decodeImages()
     for (const width of [320, 390, 580, 768, 1079, 1080, 1280, 1440]) await checkLayout(width)
     for (const [id, url] of items) {
@@ -68,7 +84,9 @@ const base = process.argv[2] || pathToFileURL(process.cwd() + '/web/index.html')
       for (const width of [320, 390, 1280]) await checkLayout(width)
       await page.click('.switcher')
       assert.equal(await page.getAttribute('.toolnav [aria-current]', 'data-page'), id)
-      assert.equal(await page.locator('.toolnav a img').count(), 0)
+      const links = page.locator('.toolnav a')
+      assert.equal(await links.count(), catalog.length)
+      await checkIcons(links, 32)
       await page.keyboard.press('Escape')
       await page.locator('.jumpbox').waitFor({ state: 'hidden' })
     }
@@ -90,11 +108,13 @@ const base = process.argv[2] || pathToFileURL(process.cwd() + '/web/index.html')
     await page.goBack()
     await ready('directory')
     await page.click('#listView')
+    await checkIcons(visible, 32)
     await visible.first().locator('button').click()
     await page.reload()
     await page.waitForSelector('#toolCards.compact')
     await tab('favorites')
     assert.equal(await visible.count(), 1)
+    await checkIcons(visible, 32)
     await visible.first().locator('button').click()
     await page.click('#noTools button')
     await ready('directory')
@@ -119,6 +139,7 @@ const base = process.argv[2] || pathToFileURL(process.cwd() + '/web/index.html')
     await page.click('.toolnav [data-page=pricing]')
     assert.equal(await page.inputValue('#quantity'), '7')
     await tab('recent')
+    await checkIcons(visible, 48)
     assert.equal(await visible.first().getAttribute('data-tool'), 'pricing')
     await page.click('.bookHead button')
     assert.equal(await visible.count(), 0)
@@ -139,6 +160,7 @@ const base = process.argv[2] || pathToFileURL(process.cwd() + '/web/index.html')
     await page.click('#saveBox')
     await tab('favorites')
     assert.equal(await visible.first().getAttribute('data-tool'), 'kumiko')
+    await checkIcons(visible, 48)
     await tab('directory')
     await search.fill('kumiko')
     await search.press('Enter')
@@ -200,6 +222,8 @@ const base = process.argv[2] || pathToFileURL(process.cwd() + '/web/index.html')
       const host = 'https://example.test/'
       await page.route(host + '**', (route) => {
         const path = 'web/' + (new URL(route.request().url()).pathname.slice(1) || 'index.html')
+        if (/^web\/tool-icons\/sample\d+\.svg$/.test(path))
+          return route.fulfill({ path: 'web/tool-icons/pricing.svg' })
         if (path !== 'web/catalog.js') return route.fulfill({ path })
         const original = fs.readFileSync(path, 'utf8')
         return route.fulfill({

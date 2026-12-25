@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <title>Pull one mesh out of a project file</title>
+  <path fill="#ffefd7" fill-rule="evenodd" d="M4 6q0-3 3-3h15v10q0 2 2 2h10v3l-14 7v16H7q-3 0-3-3zm21-2 8 8h-8zM8 18v6h7v4l8-7-8-7v4z"/>
+  <path fill="#ff6048" d="m23 26 11-5.5L45 26l-11 5.5zm-1 2 8 15-8-4zm3 1 8 4v10zm10 4 10-5v11l-10 6z"/>
+</svg>

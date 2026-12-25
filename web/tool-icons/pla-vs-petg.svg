@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <title>One test strip snaps, the other folds in half</title>
+  <path fill="#ffefd7" d="M8 6h10v13l-4 3-3-2-3 2zM8 26l3-2 3 2 4-3v19H8z"/>
+  <path fill="#ff6048" d="M2 15l4 5-5-2zm-1 7 5 1-5 2zm1 7 4-3-2 5zM25 43C20 18 18 6 28 4c12-2 14 11 18 34l-7 2c-4-22-6-30-10-29-3 .7-1 11 3 31z"/>
+</svg>
