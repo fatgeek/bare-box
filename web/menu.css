@@ -517,33 +517,15 @@ kbd,
 }
 #directory .toolCard a {
   display: flex;
+  flex-direction: column;
   flex: 1;
   position: relative;
   min-width: 0;
-  align-items: center;
-  padding: 15px 0;
+  justify-content: center;
+  padding: 17px 0 18px;
   min-height: 91px;
-  gap: clamp(10px, 1.04vw, 17px);
-  border-radius: 7px;
-}
-.toolLabel {
-  display: grid;
   gap: 3px;
-  min-width: 0;
-}
-.miniature {
-  display: block;
-  flex: none;
-  width: clamp(43px, 3.85vw, 56px);
-  height: auto;
-  filter: drop-shadow(0 4px 3px #0004);
-}
-.compact .miniature,
-.jumpbox .miniature {
-  width: 32px;
-}
-.jumpbox .toolnav a span {
-  flex: 1;
+  border-radius: 7px;
 }
 .toolCard h3 {
   font-size: 1.195rem;
@@ -1278,14 +1260,6 @@ svg.measure {
     gap: 10px 11px;
   }
 }
-@media (hover: hover) and (pointer: fine) {
-  .toolCard .miniature {
-    transition: transform 0.22s var(--ease);
-  }
-  .toolCard a:is(:hover, :focus-visible) .miniature {
-    transform: translateY(-2px) rotate(-4deg) scale(1.07);
-  }
-}
 @media (max-width: 930px) {
   nav.pages {
     gap: 18px;
@@ -1307,19 +1281,5 @@ svg.measure {
 @media (max-width: 355px) {
   .bar:not(.hasTool) nav.pages a {
     font-size: 14px;
-  }
-}
-@media screen and (min-width: 981px) and (max-width: 1260px) {
-  #directory #toolCards:not(.compact) .toolCard a {
-    padding-block: 10px;
-    min-height: 92px;
-  }
-}
-@media screen and (min-width: 361px) and (max-width: 620px) {
-  #directory #toolCards:not(.compact) .miniature {
-    width: 48px;
-  }
-  #directory .toolCard a {
-    gap: 13px;
   }
 }

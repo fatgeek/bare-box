@@ -14,12 +14,6 @@ const toolMenu = (() => {
   const find = (id) => toolCatalog.find((t) => t.id === id)
   const icon = (name) =>
     '<svg viewBox="0 0 24 24" aria-hidden="true" class="navGlyph">' + glyphs[name] + '</svg>'
-  const miniature = (t) =>
-    '<img class="miniature" alt="" width="54" height="54" decoding="async" src="' +
-    prefix +
-    'objects/' +
-    (t.art || t.id) +
-    '.webp">'
   const head = document.querySelector('.bar')
   const tabNames = { directory: 'All tools', favorites: 'Favorites', recent: 'Recent' }
   const isHome = (id) => Object.hasOwn(tabNames, id)
@@ -217,13 +211,11 @@ const toolMenu = (() => {
       card.innerHTML =
         '<a href="' +
         url(t) +
-        '">' +
-        miniature(t) +
-        '<div class="toolLabel"><h3>' +
+        '"><h3>' +
         t.name +
         '</h3><p>' +
         t.description +
-        '</p></div></a><button class="collect">' +
+        '</p></a><button class="collect">' +
         icon('bookmark') +
         '</button>'
       const btn = card.querySelector('button')
@@ -391,9 +383,7 @@ const toolMenu = (() => {
               url(t) +
               '" ' +
               (t.id === active ? 'aria-current="page"' : '') +
-              '>' +
-              miniature(t) +
-              '<span>' +
+              '><span>' +
               t.name +
               '</span><small>' +
               t.group +

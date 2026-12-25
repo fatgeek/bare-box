@@ -52,7 +52,7 @@ To list a reviewed model, add its name, detail, modelUrl and estimated weights i
 
 ## Maintaining the directory
 
-Edit [web/catalog.js](web/catalog.js) to add, reorder, regroup or remove a destination. The hash or final filename without its extension supplies the key for navigation and favorites. Give an in-page destination an explicit key. Keep keys stable when renaming labels. Add a 112 × 112 WebP named for the key in `web/objects/`. The navigation controls use [Lucide](web/lucide-license.txt) symbols in `web/icons.js`.
+Edit [web/catalog.js](web/catalog.js) to add, reorder, regroup or remove a destination. The hash or final filename without its extension supplies the key for navigation and favorites. Give an in-page destination an explicit key. Keep keys stable when renaming labels. The navigation controls use [Lucide](web/lucide-license.txt) symbols in `web/icons.js`.
 
 Calculator modules register the matching ID via `tools.register`. Add new modules to the script list in `startCalculators` in [web/menu.js](web/menu.js). The directory loads the scripts on the first calculator visit. A host can supply a single bundle with `data-calculator` on the menu script. Standalone pages use the shared header and scripts from an existing page. The navigation tests check every destination and simulate a catalog change.
 

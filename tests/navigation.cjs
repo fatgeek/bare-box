@@ -57,6 +57,7 @@ const base = process.argv[2] || pathToFileURL(process.cwd() + '/web/index.html')
     )
     assert.equal(new Set(items.map(([id]) => id)).size, items.length)
     assert.equal(items.length, 12)
+    assert.equal(await visible.locator('a img').count(), 0)
     await decodeImages()
     for (const width of [320, 390, 580, 768, 1079, 1080, 1280, 1440]) await checkLayout(width)
     for (const [id, url] of items) {
@@ -67,6 +68,7 @@ const base = process.argv[2] || pathToFileURL(process.cwd() + '/web/index.html')
       for (const width of [320, 390, 1280]) await checkLayout(width)
       await page.click('.switcher')
       assert.equal(await page.getAttribute('.toolnav [aria-current]', 'data-page'), id)
+      assert.equal(await page.locator('.toolnav a img').count(), 0)
       await page.keyboard.press('Escape')
       await page.locator('.jumpbox').waitFor({ state: 'hidden' })
     }
@@ -206,7 +208,7 @@ const base = process.argv[2] || pathToFileURL(process.cwd() + '/web/index.html')
             original +
             `
           toolCatalog.splice(toolCatalog.findIndex(item=>item.id==='finish-by'),1)
-          for(let i=0;i<24;i++) toolCatalog.push({id:'sample'+i,href:'#sample'+i,group:'New tools',art:'pricing',name:'An unusually long title for a new calculator '+i,description:'Example'})
+          for(let i=0;i<24;i++) toolCatalog.push({id:'sample'+i,href:'#sample'+i,group:'New tools',name:'An unusually long title for a new calculator '+i,description:'Example'})
         `,
         })
       })
