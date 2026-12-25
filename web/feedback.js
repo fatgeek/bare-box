@@ -4,11 +4,10 @@
 document.addEventListener('DOMContentLoaded', () => {
   const endpoint = document.querySelector('script[data-feedback]')?.dataset.feedback
   if (!endpoint) return
-  const sidebar = document.querySelector('.sidebar')
   const drawer = document.querySelector('.drawer')
   const footer = document.querySelector('footer')
   const icon = (name) =>
-    `<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24">${glyphs[name]}</svg>`
+    `<svg class="navGlyph" aria-hidden="true" viewBox="0 0 24 24">${glyphs[name]}</svg>`
   const dialog = document.createElement('dialog')
   dialog.className = 'feedback'
   dialog.setAttribute('aria-labelledby', 'feedbackTitle')
@@ -78,14 +77,14 @@ document.addEventListener('DOMContentLoaded', () => {
     message.placeholder = linked ? 'What makes this a useful leftover print?' : hint
   }
   function show(modelRequest = false) {
-    if (drawer.open) drawer.close()
+    if (drawer?.open) drawer.close()
     if (modelRequest) {
       if (kind.value !== 'model' || tool.value !== 'leftover-filament') requestId = null
       kind.value = 'model'
       tool.value = 'leftover-filament'
     } else if (!dirty) {
       kind.value = 'suggestion'
-      const current = sidebar.querySelector('[aria-current]')?.dataset.page
+      const current = document.querySelector('.bar')?.dataset.active
       tool.value = toolCatalog.some((item) => item.id === current) ? current : 'general'
     }
     describe()
@@ -96,15 +95,15 @@ document.addEventListener('DOMContentLoaded', () => {
     suggest.onclick = () => show(true)
     suggest.hidden = false
   }
-  for (const place of [sidebar, footer]) {
+  if (footer) {
     const trigger = document.createElement('button')
     trigger.className = 'feedbackLink'
     trigger.type = 'button'
     trigger.setAttribute('aria-haspopup', 'dialog')
     trigger.innerHTML = icon('message-square-more') + 'Send feedback'
     trigger.onclick = () => show()
-    if (place === footer) footer.prepend(trigger)
-    else place.append(trigger)
+    const links = footer.querySelector('.endLinks') || footer
+    links.prepend(trigger)
   }
   const contact = document.querySelector('[data-contact]')
   if (contact) {

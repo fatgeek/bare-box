@@ -41,6 +41,8 @@ const host = 'https://example.test/'
       '#kit-planner',
       '#purge-cost',
       '#fit-gauge',
+      '#scale',
+      'models/library',
       'tools/leftover-filament',
       'tools/3mf-to-stl',
       'materials/pla-vs-petg',
@@ -48,20 +50,15 @@ const host = 'https://example.test/'
       'reference/heat-set-inserts',
     ]) {
       await p.goto(host + slug)
+      if (slug.startsWith('#')) await p.waitForSelector('.bar[data-active="' + slug.slice(1) + '"]')
       await p.evaluate(() => document.fonts.ready)
       for (const width of [1440, 390, 320]) {
         await p.setViewportSize({ width, height: width === 1440 ? 900 : 740 })
-        await p.waitForFunction(
-          () =>
-            document.querySelector('.drawer').contains(document.querySelector('.sidebar')) ===
-            innerWidth < 1080,
-        )
-        if (width < 1080) await p.click('.mobileHead button')
-        await p.click('.sidebar .feedbackLink')
+        await p.click('footer .feedbackLink')
         await p.waitForSelector('.feedback[open]')
         assert.equal(
           await p.inputValue('.feedback select'),
-          slug.split('/').pop().replace('#', '') || 'general',
+          slug === 'models/library' ? 'general' : slug.split('/').pop().replace('#', '') || 'general',
         )
         assert(await p.isHidden('.drawer'))
         assert(
@@ -172,7 +169,7 @@ const host = 'https://example.test/'
     assert(!('modelUrl' in posts.at(-1)[0]))
     assert.deepEqual(errors, [])
     console.log(
-      '12 pages at 3 widths. Both triggers, keyboard, validation, retry, rate limit, privacy, success and calculator state passed.',
+      '14 pages at 3 widths. Both triggers, keyboard, validation, retry, rate limit, privacy, success and calculator state passed.',
     )
   } finally {
     await b.close()

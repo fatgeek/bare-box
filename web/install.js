@@ -35,7 +35,7 @@
 
   button.addEventListener('click', async () => {
     if (!promptEvent) {
-      modal('Install Bare Box', $(apple ? 'installApple' : 'installAndroid').innerHTML)
+      toolMenu.info('Install Bare Box', document.getElementById(apple ? 'installApple' : 'installAndroid').innerHTML)
       return
     }
 
@@ -48,10 +48,10 @@
       if (choice.outcome === 'accepted') installed = true
     } catch {
       const steps = apple ? 'installApple' : android ? 'installAndroid' : null
-      modal(
+      toolMenu.info(
         'Install Bare Box',
         steps
-          ? $(steps).innerHTML
+          ? document.getElementById(steps).innerHTML
           : '<p>Open the browser menu and choose Install Bare Box, or use the install icon in the address bar.</p>',
       )
     } finally {

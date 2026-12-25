@@ -12,13 +12,19 @@ const base = process.argv[2] || 'file://' + process.cwd() + '/web/index.html'
     const fill = (id, n) => p.fill('#' + id, String(n))
     const click = (id) => p.click('#' + id)
     const answer = async (re) => assert.match(await p.locator('.answer:visible').innerText(), re)
+    async function switchTo(id) {
+      await p.click('.switcher')
+      await p.click('.toolnav a[data-page="' + id + '"]')
+    }
     async function open(id) {
       if (p.url() === 'about:blank') await p.goto(base + '#' + id)
-      else await p.click('.toolnav a[data-page="' + id + '"]')
+      else await switchTo(id)
       await p.waitForSelector('#results-' + id + ' .answer')
+      await p.click('.switcher')
       const current = p.locator('.toolnav a[aria-current]')
       assert.equal(await current.getAttribute('data-page'), id)
       const href = await current.getAttribute('href')
+      await p.keyboard.press('Escape')
       const url = new URL(p.url())
       if (href === '#' + id) assert.equal(url.hash, href)
       else {
@@ -51,10 +57,10 @@ const base = process.argv[2] || 'file://' + process.cwd() + '/web/index.html'
     await answer(/0 g left/)
     await p.click('#inputs-spool-check summary')
     await click('removeTare')
-    await p.click('.toolnav a[data-page="pricing"]')
+    await switchTo('pricing')
     await fill('quantity', 3)
     await click('batch')
-    await p.click('.toolnav a[data-page="spool-check"]')
+    await switchTo('spool-check')
     await click('useJob')
     assert.equal(await p.inputValue('#runs'), '1')
     await answer(/125 g left/)

@@ -46,7 +46,7 @@
 }
 .tool .bigValue {
   font:
-    760 clamp(32px, 3.4vw, 48px) / 1.2 Manrope,
+    760 clamp(32px, 3.4vw, 48px) / 1.2 Desk,
     sans-serif;
   letter-spacing: -0.035em;
   margin: 6px 0 12px;
@@ -144,14 +144,14 @@
   height: auto;
   stroke: none;
   fill: currentColor;
-  background: #131518;
+  background: #111718;
   border: var(--border);
   border-radius: 6px;
   margin: 18px 0;
 }
 .tool .viz text {
   font:
-    500 14px Inter,
+    500 14px Desk,
     sans-serif;
 }
 .tool .viz text.small {
@@ -259,10 +259,10 @@
   align-items: center;
   gap: 18px;
   padding: 10px 16px;
-  background: #192c3d;
+  background: #1d3232;
   border-radius: 6px;
   margin-bottom: 16px;
-  color: #c0e1ff;
+  color: #a5e6dc;
   font-size: 14px;
 }
 .handoff button {
@@ -288,7 +288,7 @@
 .tool .matrix h3 {
   color: var(--dim);
   font:
-    600 14px Inter,
+    600 14px Desk,
     sans-serif;
   letter-spacing: 0;
 }
@@ -369,7 +369,7 @@
 .tool .strip {
   margin: 18px 0;
   padding: 16px;
-  background: #131518;
+  background: #111718;
   border-radius: 6px;
   overflow-x: auto;
 }
@@ -381,7 +381,7 @@
 }
 .tool .strip text {
   font:
-    740 3.8px Inter,
+    740 3.8px Desk,
     sans-serif;
   letter-spacing: -0.1px;
 }
@@ -445,7 +445,7 @@
   padding: 0;
   list-style: none;
   background: var(--panel);
-  border: 1px solid #52606c;
+  border: 1px solid #516365;
   border-radius: 6px;
   box-shadow: 0 10px 24px #0005;
 }
@@ -476,7 +476,7 @@
 }
 #spoolMatches li:hover,
 #spoolMatches [aria-selected='true'] {
-  background: #243340;
+  background: #263439;
   box-shadow: inset 3px 0 var(--accent);
 }
 #matchCount {
@@ -512,7 +512,7 @@
     gap: 8px;
     padding: 12px;
     min-height: 48px;
-    background: #192d41;
+    background: #1b3334;
     color: var(--accent);
     border-radius: 0 0 11px 11px;
     border-top: var(--border);
@@ -525,3 +525,7 @@
     margin-left: auto;
   }
 }
+
+.scaleValue {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+#copyScale {font-size:15px;background:#223331;padding:0 14px;border-radius:10px}
+#copyScale:hover {background:#2b4540}

@@ -25,13 +25,15 @@ where you share it:
 Brand
 The Bare Box name, logo, wordmark and app icons are reserved. These
 licenses grant no trademark rights or permission to imply endorsement.
-The original logo and app icon artwork is excluded from the grants above.
+The logo, app icons, and the Kumiko Leaf design preview (boxes.webp)
+are excluded from the grants above.
 All rights reserved in that artwork. Replace it when branding a fork.
 
 Other material
-The bundled Inter and Manrope fonts, Lucide icons and parser dependencies
-retain their own terms. See inter-license.txt, manrope-license.txt,
-lucide-license.txt and mesh-license.txt in web/. The stringing example
+The Host Grotesk, Outfit, Inter and Manrope fonts, Lucide icons and parser
+dependencies retain their own terms. See host-grotesk-license.txt,
+outfit-license.txt, inter-license.txt, manrope-license.txt, lucide-license.txt
+and mesh-license.txt in web/. The stringing example
 photograph by A7N8X and its resized copy are CC0. See the photo credit
 in the stringing guide. Third-party references and models linked from
 other sites retain their own terms. No rights in a user's own files

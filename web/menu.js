@@ -1,282 +1,642 @@
 // SPDX-License-Identifier: MPL-2.0
 'use strict'
+// This script is shared by the directory, the calculators and the file-based tools.
 const toolMenu = (() => {
-  const directory = document.querySelector('#directory')
+  const home = document.querySelector('#directory')
   const hosted = document.body.hasAttribute('data-site')
-  const prefix = hosted ? '/' : directory ? './' : '../'
-  const root = hosted ? '/' : directory ? '' : '../index.html'
-  const href = (item) => item.path || (item.href.startsWith('#') ? root : prefix) + item.href
+  const root = hosted ? '/' : home ? '' : '../index.html'
+  const prefix = hosted ? '/' : home ? './' : '../'
+  const url = (item) => item.path || (item.href.startsWith('#') ? root : prefix) + item.href
+  const calculatorBundle = document.currentScript.dataset.calculator
   document.querySelector('[data-static-nav]')?.remove()
-  // Keep the inactive calculator out of the directory's readable content.
   const quote = document.querySelector('#quoteTemplate')
   if (quote) quote.replaceWith(quote.content)
+  const find = (id) => toolCatalog.find((t) => t.id === id)
   const icon = (name) =>
-    `<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">${glyphs[name] || glyphs.box}</svg>`
-  const home = directory && !hosted ? '#directory' : root
-  const bar = document.querySelector('.bar')
-  const panel = document.createElement('div')
-  panel.className = 'sidebar'
-  const brand = `<a class="wordmark" href="${home}"><img src="${prefix}mark.svg" width="30" height="32" alt="">Bare Box</a>`
-  const groups = new Set(toolCatalog.map((item) => item.group))
-  panel.innerHTML = `
-    <div class="sideHead">${brand}<button class="navButton" aria-label="Close tools">${icon('x')}</button></div>
-    <nav class="toolnav" aria-label="3D printing tools">
-      <a href="${home}" data-page="directory">${icon('layout-grid')}All tools<span>${toolCatalog.length}</span></a>
-      <a href="${root}#favorites" data-page="favorites">${icon('star')}Favorites<span></span></a>
-      ${Array.from(
-        groups,
-        (group) =>
-          `<div class="navGroup"><h2>${group}</h2>${toolCatalog
-            .filter((item) => item.group === group)
-            .map(
-              (item) =>
-                `<a href="${href(item)}" data-page="${item.id}">${icon(item.icon)}${item.name}</a>`,
-            )
-            .join('')}</div>`,
-      ).join('')}
-    </nav>
-    <div class="navEmpty" hidden>No matching tools</div>`
-  const drawer = document.createElement('dialog')
-  drawer.className = 'drawer'
-  drawer.setAttribute('aria-label', 'All tools')
-  document.body.append(drawer)
-  bar.insertAdjacentHTML(
+    '<svg viewBox="0 0 24 24" aria-hidden="true" class="navGlyph">' + glyphs[name] + '</svg>'
+  const miniature = (t) =>
+    '<img class="miniature" alt="" width="54" height="54" decoding="async" src="' +
+    prefix +
+    'objects/' +
+    (t.art || t.id) +
+    '.webp">'
+  const head = document.querySelector('.bar')
+  const tabNames = { directory: 'All tools', favorites: 'Favorites', recent: 'Recent' }
+  const isHome = (id) => Object.hasOwn(tabNames, id)
+  const byId = (id) => document.getElementById(id)
+  const search = byId('toolQuery')
+  const tray = byId('toolCards')
+  let active = '',
+    queuedFiles = null,
+    engine = false,
+    loading = false
+  const groups = [...new Set(toolCatalog.map((t) => t.group))]
+  function read(name, fallback) {
+    try {
+      return localStorage.getItem('barebox.' + name) ?? fallback
+    } catch {
+      return fallback
+    }
+  }
+  function store(name, value) {
+    try {
+      localStorage.setItem('barebox.' + name, value)
+    } catch {}
+  }
+  function ids(name) {
+    try {
+      return [
+        ...new Set(JSON.parse(read(name, '[]')).filter((id) => typeof id === 'string' && find(id))),
+      ]
+    } catch {
+      return []
+    }
+  }
+  let saved = ids('favorites'),
+    recent = ids('recent'),
+    compact = read('layout', 'grid') === 'list'
+  function saveList(name, data) {
+    store(name, JSON.stringify(data))
+  }
+  const pop = document.createElement('dialog')
+  pop.className = 'drawer jumpbox'
+  pop.setAttribute('aria-labelledby', 'jumpTitle')
+  document.body.append(pop)
+  function dialog(title, content, style = '') {
+    pop.className = 'drawer jumpbox ' + style
+    pop.innerHTML =
+      '<div class="popTitle"><h2 id="jumpTitle">' +
+      title +
+      '</h2><button type="button" aria-label="Close">' +
+      icon('x') +
+      '</button></div>' +
+      content
+    pop.querySelector('.popTitle button').onclick = () => pop.close()
+    if (!pop.open) pop.showModal()
+    pop.scrollTop = 0
+  }
+  function info(title, content) {
+    dialog(title, '<div class="reader">' + content + '</div>', 'infoBox')
+  }
+  pop.addEventListener('click', (ev) => {
+    if (ev.target !== pop) return
+    const rect = pop.getBoundingClientRect()
+    if (
+      ev.clientX < rect.left ||
+      ev.clientX > rect.right ||
+      ev.clientY < rect.top ||
+      ev.clientY > rect.bottom
+    )
+      pop.close()
+  })
+  const lockup =
+    '<a class="wordmark" href="' +
+    root +
+    '#directory" aria-label="Bare Box, all tools"><img width="250" height="56" src="' +
+    prefix +
+    'wordmark.svg" alt="Bare Box"></a>'
+  const tabs =
+    '<nav class="pages" aria-label="Site">' +
+    ['directory', 'models', 'favorites', 'recent']
+      .map((id) => {
+        const path = id === 'models' ? prefix + 'models/library.html' : root + '#' + id
+        const graphic =
+          id === 'favorites' ? icon('bookmark') : id === 'recent' ? icon('history') : ''
+        return (
+          '<a data-page="' +
+          id +
+          '" href="' +
+          path +
+          '">' +
+          graphic +
+          (tabNames[id] || 'Models') +
+          '</a>'
+        )
+      })
+      .join('') +
+    '</nav>'
+  head.insertAdjacentHTML(
     'afterbegin',
-    `<div class="mobileHead"><button class="navButton" aria-label="Open tools" aria-haspopup="dialog">${icon('menu')}</button>${brand}</div>`,
+    lockup +
+      tabs +
+      '<button class="switcher" aria-label="Switch tools" aria-haspopup="dialog">' +
+      icon('search') +
+      ' <span>Switch tool</span><kbd>/</kbd></button>',
   )
-  const open = bar.querySelector('.navButton')
-  const sideHead = panel.querySelector('.sideHead')
-  const nav = panel.querySelector('nav')
-  const searchBox = document.createElement('div')
-  searchBox.className = 'toolSearch'
-  searchBox.innerHTML = `<label for="toolQuery">${icon('search')}Search</label><input id="toolQuery" type="search" placeholder="Tools or tasks" aria-label="Search tools" autocomplete="off" spellcheck="false"><kbd>/</kbd><button aria-label="Clear search" hidden>${icon('x')}</button><span class="matchStatus" role="status"></span>`
-  const search = searchBox.querySelector('input')
-  const clear = searchBox.querySelector('button')
-  const narrow = matchMedia('(max-width: 1079px)')
-  let selected
-  let favorites = new Set()
-  let list = false
-  function readPrefs() {
-    try {
-      const saved = JSON.parse(localStorage.getItem('barebox.favorites') || '[]')
-      favorites = new Set(
-        toolCatalog
-          .filter((item) => Array.isArray(saved) && saved.includes(item.id))
-          .map((item) => item.id),
-      )
-      list = localStorage.getItem('barebox.layout') === 'list'
-    } catch {
-      /* Private browsing can disable storage. */
-    }
+  head.insertAdjacentHTML('beforeend', '<div class="toolCommands"></div>')
+  const commands = head.querySelector('.toolCommands')
+  commands.innerHTML =
+    '<button class="saveOpen" aria-label="Add to favorites">' + icon('bookmark') + '</button>'
+  if (home) {
+    commands.insertAdjacentHTML(
+      'beforeend',
+      '<button class="viewChoice" id="listView" aria-label="Compact view">' +
+        icon('list') +
+        '</button><button class="viewChoice" id="gridView" aria-label="Detailed view">' +
+        icon('layout-grid') +
+        '</button><button id="pickJob" aria-label="Price a file" title="Price a sliced file">' +
+        icon('folder-open') +
+        '<span>Price a file</span></button><input type="file" id="masterImport" hidden accept=".gcode,.gco,.g,.bgcode,.3mf" aria-label="Choose a sliced print file">',
+    )
   }
-  function save(key, value) {
-    try {
-      localStorage.setItem('barebox.' + key, value)
-    } catch {
-      /* Keep the in-memory choice. */
-    }
+  const saveOpen = head.querySelector('.saveOpen')
+  const switcher = head.querySelector('.switcher')
+  const cards = new Map()
+  function styleSave(btn, id) {
+    const on = saved.includes(id)
+    btn.setAttribute('aria-pressed', String(on))
+    btn.setAttribute(
+      'aria-label',
+      (on ? 'Remove ' : 'Save ') + find(id).name + (on ? ' from favorites' : ' to favorites'),
+    )
+    btn.title = on ? 'Remove from favorites' : 'Add to favorites'
   }
-  readPrefs()
-  const cards = document.querySelector('#toolCards')
-  const rows = toolCatalog.map((item) => {
-    const link = nav.querySelector(`[data-page="${item.id}"]`)
-    const text = [
-      item.name,
-      item.group,
-      item.description,
-      item.keywords,
-      item.id,
-      item.href,
-      item.href.startsWith('#') ? '' : item.id + '.html',
-    ]
+  function toggleSave(id) {
+    if (saved.includes(id)) saved = saved.filter((i) => i !== id)
+    else saved.push(id)
+    saveList('favorites', saved)
+    if (find(active)) styleSave(saveOpen, active)
+    if (home && active === 'favorites') filter()
+    else if (cards.has(id)) styleSave(cards.get(id).btn, id)
+  }
+  function matches(item, phrase) {
+    const all = [item.group, item.name, item.keywords, item.description, item.id, item.href]
       .join(' ')
       .toLowerCase()
-    if (!cards) return { link, text }
-    // Enhance static directory cards when the host supplies them.
-    const card = cards.querySelector('[data-tool="' + item.id + '"]') || document.createElement('article')
-    if (!card.parentNode) {
-      card.className = 'toolCard'
-      card.innerHTML = `<a href="${href(item)}">
-        <img loading="lazy" src="${item.thumbnail || prefix + 'art/' + (item.art || item.id) + '.webp'}" width="112" height="88" alt="">
-        <div><h2>${item.name}</h2><p>${item.description}</p></div></a>`
-      cards.append(card)
-    }
-    card.insertAdjacentHTML('beforeend',
-      `<button aria-label="Favorite ${item.name}">${icon('star')}</button>`)
-    const star = card.querySelector('button')
-    star.onclick = () => {
-      if (favorites.has(item.id)) favorites.delete(item.id)
-      else favorites.add(item.id)
-      save('favorites', JSON.stringify([...favorites]))
-      filter()
-      if (card.hidden)
-        (
-          cards.querySelector('article:not([hidden]) button') ||
-          directory.querySelector('#noTools button')
-        ).focus()
-    }
-    return { link, text, card, star, id: item.id }
-  })
-  const onHome = () => selected === 'directory' || selected === 'favorites'
-  function filter() {
-    const query = search.value.trim().toLowerCase()
-    const terms = query.split(/\s+/)
-    let matches = 0,
-      visible = 0
-    clear.hidden = !search.value
-    searchBox.querySelector('kbd').hidden = !clear.hidden
-    nav.querySelector('[data-page="favorites"] span').textContent = favorites.size || ''
-    for (const { link, text, card, star, id } of rows) {
-      link.hidden = !terms.every((term) => text.includes(term))
-      if (!link.hidden) matches++
-      if (!card) continue
-      const favorite = favorites.has(id)
-      card.hidden = link.hidden || (selected === 'favorites' && !favorite)
-      if (!card.hidden) visible++
-      star.setAttribute('aria-pressed', favorite)
-      star.title = favorite ? 'Remove from favorites' : 'Add to favorites'
-    }
-    for (const group of nav.querySelectorAll('.navGroup'))
-      group.hidden = !group.querySelector('a:not([hidden])')
-    panel.querySelector('.navEmpty').hidden = matches > 0
-    const total = onHome() && !drawer.open ? visible : matches
-    searchBox.querySelector('.matchStatus').textContent = query
-      ? total + (total === 1 ? ' tool' : ' tools')
-      : ''
-    if (!cards) return
-    const empty = directory.querySelector('#noTools')
-    empty.hidden = visible > 0
-    empty.querySelector('h2').textContent = query ? 'No matching tools' : 'No favorites yet'
-    empty.querySelector('p').textContent = query
-      ? 'Try a shorter name or a different task.'
-      : 'Select the star on a tool to keep it here.'
-    cards.classList.toggle('listView', list)
-    directory.querySelector('#gridView').setAttribute('aria-pressed', !list)
-    directory.querySelector('#listView').setAttribute('aria-pressed', list)
+    return phrase
+      .toLowerCase()
+      .trim()
+      .split(/\s+/)
+      .every((part) => all.includes(part))
   }
-  if (directory) {
-    for (const type of ['grid', 'list']) {
-      const button = directory.querySelector('#' + type + 'View')
-      button.innerHTML = icon(type === 'grid' ? 'layout-grid' : type)
-      button.onclick = () => {
-        list = type === 'list'
-        save('layout', type)
-        filter()
+  function results(query, mode = 'directory') {
+    const list =
+      mode === 'recent' ? recent.map(find) : mode === 'favorites' ? saved.map(find) : toolCatalog
+    return list.filter(
+      (t) => (t.id !== 'kumiko' || mode !== 'directory' || query.trim()) && matches(t, query),
+    )
+  }
+  function markCurrent(id) {
+    for (const a of head.querySelectorAll('[data-page]')) {
+      if (id === a.dataset.page) a.setAttribute('aria-current', 'page')
+      else a.removeAttribute('aria-current')
+    }
+    head.dataset.active = id
+    const tool = find(id)
+    saveOpen.hidden = !tool
+    if (tool) styleSave(saveOpen, id)
+    switcher.hidden = !tool
+    head.classList.toggle('hasTool', !!tool)
+    if (home) {
+      byId('pickJob').hidden = !!tool
+      if (tool) byId('gridView').hidden = byId('listView').hidden = true
+    }
+  }
+  const figures = [
+    '<path d="M4 26V13Q4 11 6 11H10Q12 11 12 13V26M13 26V6Q13 4 15 4H19Q21 4 21 6V26M22 26V17Q22 15 24 15H28Q30 15 30 17V26M2 27H32"/>',
+    '<ellipse cx="17" cy="16" rx="13" ry="12"/><ellipse cx="17" cy="16" rx="9" ry="8"/><ellipse cx="17" cy="16" rx="4.5" ry="4"/><path d="M17 28H32" />',
+    '<path d="M3 24L12 6H24L15 24zM11 24L20 6M24 6l7 18H19M22 18H28M3 27H31"/>',
+  ]
+  const groupsHtml = groups.map(
+    (name, i) =>
+      '<section class="family"><h2><svg viewBox="0 0 34 32" aria-hidden="true">' +
+      (figures[i] || figures[0]) +
+      '</svg>' +
+      name +
+      '</h2><div class="entries"></div></section>',
+  )
+  const sections = []
+  let cursor = -1
+  function buildHome() {
+    tray.innerHTML = groupsHtml.join('') + '<section class="selections entries" hidden></section>'
+    sections.push(...tray.querySelectorAll('.family'))
+    for (const t of toolCatalog) {
+      const card = document.createElement('article')
+      card.className = 'toolCard'
+      card.dataset.tool = t.id
+      card.innerHTML =
+        '<a href="' +
+        url(t) +
+        '">' +
+        miniature(t) +
+        '<div class="toolLabel"><h3>' +
+        t.name +
+        '</h3><p>' +
+        t.description +
+        '</p></div></a><button class="collect">' +
+        icon('bookmark') +
+        '</button>'
+      const btn = card.querySelector('button')
+      btn.onclick = () => {
+        toggleSave(t.id)
+        if (!card.isConnected || card.hidden)
+          (
+            tray.querySelector('.toolCard:not([hidden]) button') ||
+            home.querySelector('#noTools button')
+          ).focus()
+      }
+      cards.set(t.id, {
+        card,
+        btn,
+        group: sections[groups.indexOf(t.group)].querySelector('.entries'),
+      })
+    }
+    home.querySelector('.find label').innerHTML = icon('search')
+    const clear = home.querySelector('.find button')
+    for (const link of head.querySelectorAll('a[href^="#"]')) {
+      link.addEventListener('click', () => {
+        if (link.hash === '#' + active && isHome(active)) {
+          search.value = ''
+          filter()
+          window.scrollTo(0, 0)
+        }
+      })
+    }
+    clear.innerHTML = icon('x')
+    clear.onclick = () => {
+      search.value = ''
+      filter()
+      search.focus()
+    }
+    search.oninput = filter
+    search.onkeydown = (e) => {
+      if (e.isComposing) return
+      if (e.key === 'Escape') {
+        if (search.value) {
+          e.preventDefault()
+          clear.click()
+        } else search.blur()
+        return
+      }
+      const items = [...tray.querySelectorAll('article:not([hidden]) a')]
+      if (!items.length) return
+      if (e.key === 'Enter') {
+        e.preventDefault()
+        items[Math.max(cursor, 0)]?.click()
+      }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault()
+        cursor =
+          cursor < 0
+            ? e.key === 'ArrowDown'
+              ? 0
+              : items.length - 1
+            : (cursor + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length
+        items.forEach((item, i) => item.closest('article').classList.toggle('chosen', cursor === i))
+        items[cursor].scrollIntoView({ block: 'nearest' })
+        home.querySelector('.matchStatus').textContent =
+          items[cursor].querySelector('h3').textContent
       }
     }
-    directory.querySelector('#noTools button').onclick = () => {
+    search.onblur = () => {
+      cursor = -1
+      for (const c of tray.querySelectorAll('.chosen')) c.classList.remove('chosen')
+    }
+    for (const key of ['listView', 'gridView']) {
+      const btn = byId(key)
+      btn.title = btn.getAttribute('aria-label')
+      btn.onclick = () => {
+        compact = key === 'listView'
+        store('layout', compact ? 'list' : 'grid')
+        filter()
+        byId(compact ? 'gridView' : 'listView').focus({ preventScroll: true })
+      }
+    }
+    home.querySelector('#noTools button').onclick = () => {
+      if (search.value) {
+        clear.click()
+        return
+      }
       location.hash = 'directory'
-      reset()
+    }
+    home.querySelector('.bookHead button').onclick = () => {
+      recent = []
+      saveList('recent', recent)
+      filter()
       search.focus()
     }
   }
-  function reset() {
-    search.value = ''
-    filter()
-  }
-  function layout() {
-    if (!narrow.matches) {
-      drawer.close()
-      document.querySelector('header').before(panel)
-      bar.prepend(searchBox)
-    } else {
-      drawer.append(panel)
-      if (onHome() && !drawer.open) directory.querySelector('.directoryTitle').after(searchBox)
-      else sideHead.after(searchBox)
+  function filter() {
+    if (!home || !home.isConnected || !isHome(active)) return
+    cursor = -1
+    const query = search.value.trim(),
+      found = results(query, active),
+      grouped = active === 'directory' && !query
+    const stream = tray.querySelector('.selections')
+    const visible = new Set(found.map((i) => i.id))
+    tray.classList.toggle('compact', compact)
+    tray.classList.toggle('byTime', !grouped)
+    byId('listView').hidden = compact
+    byId('gridView').hidden = !compact
+    home.querySelector('.find button').hidden = !search.value
+    home.querySelector('.find kbd').hidden = !!search.value
+    home.querySelector('.matchStatus').textContent = query
+      ? found.length + ' matching ' + (found.length === 1 ? 'tool' : 'tools')
+      : ''
+    for (const [id, t] of cards) {
+      styleSave(t.btn, id)
+      t.card.classList.remove('chosen')
+      t.card.hidden = !visible.has(id)
+      if (grouped && visible.has(id)) t.group.append(t.card)
+      else if (t.card.hidden) t.card.remove()
     }
-    const current = nav.querySelector('[aria-current]')
-    if (current && !narrow.matches && current.getBoundingClientRect().bottom > innerHeight)
-      panel.scrollTop += current.getBoundingClientRect().bottom - innerHeight + 12
+    if (!grouped) for (const t of found) stream.append(cards.get(t.id).card)
+    sections.forEach((section) => (section.hidden = !grouped))
+    stream.hidden = grouped
+    const empty = home.querySelector('#noTools')
+    empty.hidden = !!found.length
+    empty.querySelector('h2').textContent = query
+      ? 'No matching tools'
+      : active === 'recent'
+        ? 'No recent tools'
+        : 'No favorites yet'
+    empty.querySelector('p').textContent = query
+      ? 'Try another task, material or file type.'
+      : active === 'recent'
+        ? 'Tools you open will appear here, most recent first.'
+        : 'Select the bookmark beside a tool to keep it here.'
+    empty.querySelector('button').textContent = query ? 'Clear search' : 'Browse all tools'
+    const caption = home.querySelector('.bookHead')
+    caption.hidden = grouped || !found.length
+    caption.querySelector('span').textContent = query
+      ? found.length === 1
+        ? '1 result'
+        : found.length + ' results'
+      : active === 'recent'
+        ? 'Last opened'
+        : 'Saved tools'
+    caption.querySelector('button').hidden = active !== 'recent' || !!query
   }
-  open.onclick = () => {
-    reset()
-    sideHead.after(searchBox)
-    drawer.showModal()
-    panel.scrollTop = 0
-  }
-  sideHead.querySelector('button').onclick = () => drawer.close()
-  drawer.onclick = (e) => {
-    if (e.target === drawer) drawer.close()
-  }
-  drawer.onclose = () => {
-    reset()
-    layout()
-  }
-  panel.onclick = (e) => {
-    if (!e.target.closest('a')) return
-    if (e.target.closest('a').hash === location.hash) window.scrollTo(0, 0)
-    drawer.close()
-    reset()
-  }
-  narrow.addEventListener('change', layout)
-  search.oninput = () => {
-    filter()
-    panel.scrollTop = 0
-  }
-  clear.onclick = () => {
-    reset()
-    search.focus()
-  }
-  search.onkeydown = (e) => {
-    if (e.key === 'Escape' && search.value) {
-      e.preventDefault()
-      clear.click()
-    }
-    if (e.key === 'Enter') {
-      const first =
-        onHome() && !drawer.open
-          ? cards.querySelector('article:not([hidden]) a')
-          : nav.querySelector('.navGroup:not([hidden]) a:not([hidden])')
-      first?.click()
-    }
-  }
-  document.addEventListener('keydown', (e) => {
-    if (
-      e.key !== '/' ||
-      e.ctrlKey ||
-      e.metaKey ||
-      e.altKey ||
-      e.target.matches('input,select,textarea,[contenteditable]') ||
-      document.querySelector('dialog[open]:not(.drawer)')
+  function quickSwitch() {
+    dialog(
+      'Switch tool',
+      '<div class="find quick"><label for="jumpInput">' +
+        icon('search') +
+        '</label><input id="jumpInput" placeholder="Find a tool" type="search" aria-label="Find a tool" autocomplete="off"><kbd>Esc</kbd></div><nav class="toolnav" aria-label="All tools"></nav>',
+      'jumpMenu',
     )
+    const box = pop.querySelector('input'),
+      nav = pop.querySelector('nav')
+    let idx = -1
+    const update = () => {
+      const found = results(box.value, 'switch')
+      idx = -1
+      nav.innerHTML =
+        found
+          .map(
+            (t) =>
+              '<a data-page="' +
+              t.id +
+              '" href="' +
+              url(t) +
+              '" ' +
+              (t.id === active ? 'aria-current="page"' : '') +
+              '>' +
+              miniature(t) +
+              '<span>' +
+              t.name +
+              '</span><small>' +
+              t.group +
+              '</small></a>',
+          )
+          .join('') || '<p>No matching tools.</p>'
+    }
+    nav.onclick = (e) => {
+      if (e.target.closest('a')) pop.close()
+    }
+    box.oninput = update
+    box.onkeydown = (e) => {
+      if (e.isComposing) return
+      const links = [...nav.querySelectorAll('a')]
+      if (e.key === 'Escape' && box.value) {
+        e.preventDefault()
+        box.value = ''
+        update()
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault()
+        links[Math.max(0, idx)]?.click()
+      }
+      if (links.length && ['ArrowDown', 'ArrowUp'].includes(e.key)) {
+        e.preventDefault()
+        const d = e.key === 'ArrowUp' ? -1 : 1
+        idx = idx < 0 ? (d < 0 ? links.length - 1 : 0) : (idx + d + links.length) % links.length
+        links.forEach((a, i) => a.classList.toggle('pointed', idx === i))
+        links[idx].scrollIntoView({ block: 'nearest' })
+      }
+    }
+    update()
+    box.focus()
+  }
+  switcher.onclick = quickSwitch
+  saveOpen.onclick = () => toggleSave(active)
+  document.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.isComposing || e.altKey || document.querySelector('dialog[open]'))
+      return
+    const shortcut = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'
+    if (!shortcut && (e.key !== '/' || e.target.matches('textarea,input,select,[contenteditable]')))
       return
     e.preventDefault()
-    if (narrow.matches && !onHome() && !drawer.open) open.click()
-    search.focus()
-    search.select()
+    if (active === 'models') {
+      window.scrollTo(0, 0)
+      byId('modelQuery').focus()
+      byId('modelQuery').select()
+    } else if (isHome(active) && search) {
+      window.scrollTo(0, 0)
+      search.focus()
+      search.select()
+    } else quickSwitch()
   })
-  window.addEventListener('pageshow', (event) => {
-    if (event.persisted) {
-      readPrefs()
-      reset()
-    }
-  })
-  function select(id) {
-    if (selected === id) return
-    selected = id
-    if (directory)
-      directory.querySelector('#favorites').textContent =
-        id === 'favorites' ? 'Favorites' : '3D printing tools'
-    for (const link of nav.querySelectorAll('a')) {
-      if (link.dataset.page === id) link.setAttribute('aria-current', 'page')
-      else link.removeAttribute('aria-current')
-    }
-    drawer.close()
-    reset()
-    layout()
-  }
-  // Home navigation is usable while the calculator modules are still loading.
-  if (directory) {
-    if (hosted && location.pathname !== '/' && !location.hash) directory.hidden = true
-    else if (!location.hash || location.hash === '#directory') select('directory')
-    else if (location.hash === '#favorites') select('favorites')
-    else directory.hidden = true
-  } else
-    select(
-      location.pathname
-        .split('/')
-        .pop()
-        .replace(/\.html$/, ''),
+  byId('aboutSite').onclick = () =>
+    info(
+      'About Bare Box',
+      '<img class="identity" src="' +
+        prefix +
+        'wordmark.svg" alt="Bare Box"><p>Bare Box is a growing collection of free, open-source 3D printing tools and original models.</p><p>Prepare files, compare materials, plan jobs, troubleshoot prints and work out costs in your browser. No account or printer connection required.</p><p>Press <kbd>/</kbd> to search. Use the arrow keys to move between results and Enter to open one.</p>',
     )
-  return { select }
+  byId('privacy').onclick = () =>
+    info(
+      'Privacy',
+      byId('privacyText')?.innerHTML ||
+        '<p>Files and calculations run in your browser. Recent tools and favorites are stored on this device. You can clear them in Recent or Favorites.</p><p>Your files stay local unless you explicitly send a model to a slicer service.</p>',
+    )
+  byId('openLicense').onclick = () =>
+    info(
+      'Licenses',
+      '<p>Bare Box software is open source under the Mozilla Public License 2.0. The small downloadable models and guides are licensed under Creative Commons Attribution 4.0. The Kumiko design preview and Bare Box branding are reserved.</p><p><a download href="' +
+        prefix +
+        'licenses.txt">Download licensing details</a></p>',
+    )
+  function select(id) {
+    if (!id) return
+    if (pop.open) pop.close()
+    const changed = active !== id
+    active = id
+    if (find(id) && changed) {
+      recent = [id, ...ids('recent').filter((k) => k !== id)].slice(0, 12)
+      saveList('recent', recent)
+    }
+    markCurrent(id)
+    if (isHome(id) && home) {
+      home.querySelector('#favorites').textContent =
+        id === 'directory' ? '3D printing tools' : tabNames[id]
+      document.title = (id === 'directory' ? '3D printing tools' : tabNames[id]) + ' — Bare Box'
+      if (changed) {
+        search.value = ''
+        window.scrollTo(0, 0)
+      }
+      filter()
+    }
+    if (queuedFiles && engine) {
+      const files = queuedFiles
+      queuedFiles = null
+      if (id === 'pricing') window.dispatchEvent(new CustomEvent('bare-import', { detail: files }))
+    }
+  }
+  if (!home) {
+    const id = byId('library')
+      ? 'library'
+      : toolCatalog.find((t) => t.path === location.pathname)?.id ||
+        location.pathname
+          .split('/')
+          .pop()
+          .replace(/\.html$/, '')
+    select(id === 'library' ? 'models' : id)
+    if (id === 'library') {
+      const save = byId('saveBox')
+      styleSave(save, 'kumiko')
+      save.innerHTML = icon('bookmark')
+      save.onclick = () => {
+        toggleSave('kumiko')
+        styleSave(save, 'kumiko')
+      }
+      byId('modelLabel').innerHTML = icon('search')
+    }
+  } else {
+    buildHome()
+    document.querySelector('.skip').onclick = (ev) => {
+      ev.preventDefault()
+      search.focus()
+    }
+    const input = byId('masterImport')
+    byId('pickJob').onclick = () => input.click()
+    function readSlice(files) {
+      if (!files.length) return
+      queuedFiles = [...files]
+      if (active === 'pricing') {
+        select('pricing')
+      } else {
+        location.hash = 'pricing'
+      }
+    }
+    input.onchange = () => {
+      readSlice(input.files)
+      input.value = ''
+    }
+    document.addEventListener('dragover', (e) => {
+      if (!isHome(active) || !e.dataTransfer?.types.includes('Files')) return
+      e.preventDefault()
+      home.classList.add('dropping')
+    })
+    document.addEventListener('dragleave', (e) => {
+      if (!e.relatedTarget) home.classList.remove('dropping')
+    })
+    document.addEventListener('drop', (e) => {
+      home.classList.remove('dropping')
+      if (!isHome(active) || !e.dataTransfer?.files.length) return
+      e.preventDefault()
+      e.stopImmediatePropagation()
+      readSlice(e.dataTransfer.files)
+    })
+    // Load only the directory on first visit. A host can supply a single bundled
+    // calculator script. The checked-in files also work directly from disk.
+    function startCalculators() {
+      const sources = calculatorBundle
+        ? [calculatorBundle]
+        : [
+            'cost',
+            'app',
+            'slicer',
+            'import',
+            'tools',
+            'spool-weights',
+            'spool-lookup',
+            'spool-check',
+            'finish-by',
+            'purge-cost',
+            'kit-planner',
+            'gauge-mesh',
+            'stl-actions',
+            'fit-gauge',
+            'scale',
+          ].map((name) => prefix + name + '.js')
+      return Promise.all(
+        sources.map(
+          (src) =>
+            new Promise((resolve, reject) => {
+              const script = document.createElement('script')
+              // Fetch in parallel, execute in dependency order.
+              script.async = false
+              script.src = src
+              script.onload = resolve
+              script.onerror = reject
+              document.head.append(script)
+            }),
+        ),
+      )
+    }
+    function initRoute() {
+      if (engine) return
+      const hash = location.hash.slice(1).replace(/^(?:inputs|results)-/, '')
+      const token =
+        hash || toolCatalog.find((item) => item.path === location.pathname)?.id || 'directory'
+      const dest =
+        find(token)?.href.startsWith('#') || ['calculator', 'result'].includes(token)
+          ? token
+          : isHome(token)
+            ? token
+            : 'directory'
+      const loadingTool = byId('loadingTool')
+      if (isHome(dest)) {
+        home.hidden = false
+        loadingTool.hidden = true
+        select(dest)
+        window.scrollTo(0, 0)
+        return
+      }
+      home.hidden = true
+      loadingTool.hidden = false
+      if (loading) return
+      loading = true
+      startCalculators().then(
+        () => {
+          engine = true
+          loadingTool.hidden = true
+          window.removeEventListener('hashchange', initRoute)
+          window.dispatchEvent(new Event('bare-ready'))
+        },
+        () => {
+          queuedFiles = null
+          loadingTool.innerHTML =
+            '<p>Could not load this tool. Check your connection.</p><button type="button">Reload</button> <a href="#directory">Back to tools</a>'
+          loadingTool.querySelector('button').onclick = () => location.reload()
+        },
+      )
+    }
+    window.addEventListener('hashchange', initRoute)
+    initRoute()
+  }
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return
+    saved = ids('favorites')
+    recent = ids('recent')
+    if (find(active)) {
+      recent = [active, ...recent.filter((k) => k !== active)].slice(0, 12)
+      saveList('recent', recent)
+    }
+    markCurrent(active)
+    if (active === 'models') styleSave(byId('saveBox'), 'kumiko')
+    filter()
+  })
+  return { select, info }
 })()

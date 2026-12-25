@@ -36,7 +36,7 @@ const base = process.argv[2] || 'https://example.test/'
     await page.fill('#quantity', '4')
     await button.click()
     assert.match(await dialog.innerText(), /Chrome/)
-    await page.click('#close')
+    await page.click('.jumpbox .popTitle button')
     assert.equal(await page.inputValue('#quantity'), '4')
 
     // The browser's system prompt is outside the DOM. Simulate its single-use event.
@@ -65,7 +65,7 @@ const base = process.argv[2] || 'https://example.test/'
     await button.click()
     assert.match(await dialog.innerText(), /Add to Home Screen/)
     assert.match(await dialog.innerText(), /Open as Web App/)
-    await page.click('#close')
+    await page.click('.jumpbox .popTitle button')
     await page.evaluate(() => window.dispatchEvent(new Event('appinstalled')))
     assert(!(await button.isVisible()))
     await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }))

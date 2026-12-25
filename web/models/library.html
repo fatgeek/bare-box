@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" style="background: #101416; color-scheme: only dark">
+  <!-- SPDX-License-Identifier: MPL-2.0 -->
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="only dark" />
+    <meta name="theme-color" content="#101416" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Printable models — Bare Box</title>
+    <link rel="icon" href="../mark.svg" />
+    <link rel="stylesheet" href="../hub.css" />
+    <link rel="stylesheet" href="../menu.css" />
+    <link rel="stylesheet" href="../library.css" />
+    <script defer src="../catalog.js"></script>
+    <script defer src="../icons.js"></script>
+    <script defer src="../menu.js"></script>
+    <script defer src="./catalog.js"></script>
+    <script defer src="../library.js"></script>
+  </head>
+  <body class="directoryOpen">
+    <a class="skip" href="#content">Skip to models</a>
+    <header>
+      <div class="wrap bar">
+        <div class="actions">
+          <a class="weigh" href="../tools/leftover-filament.html">Find by weight</a>
+        </div>
+      </div>
+    </header>
+    <main id="library" class="wrap">
+      <div id="content" tabindex="-1">
+        <h1>Printable models</h1>
+        <div class="find">
+          <label id="modelLabel" for="modelQuery" aria-label="Search models"></label>
+          <input
+            type="search"
+            id="modelQuery"
+            placeholder="Search models"
+            aria-label="Search models"
+            autocomplete="off"
+          /><kbd>/</kbd>
+          <button id="clear" type="button" aria-label="Clear search" hidden>×</button>
+        </div>
+      </div>
+      <article class="showcase" id="box" tabindex="-1">
+        <img
+          src="./boxes.webp"
+          width="960"
+          height="720"
+          alt="A dark Kumiko box with maple-colored leaf panels beside a smaller box in the reverse colors."
+        />
+        <div class="copy">
+          <h2>Kumiko Leaf box</h2>
+          <p>
+            A hinged box with a repeating leaf pattern. See how the lattice looks in light and dark
+            finishes.
+          </p>
+          <div class="launch">
+            <button type="button" id="previewBox" aria-haspopup="dialog">View design</button
+            ><button id="saveBox" type="button" aria-label="Save Kumiko Leaf box"></button>
+          </div>
+        </div>
+      </article>
+      <section>
+        <div class="head">
+          <h2 id="small">Small prints</h2>
+          <a href="../index.html#fit-gauge">Make a fit gauge ↗</a>
+        </div>
+        <div id="modelList" aria-labelledby="small"></div>
+        <p id="outcome" role="status"></p>
+      </section>
+    </main>
+    <dialog id="designView" aria-labelledby="viewTitle">
+      <form method="dialog" class="popTitle">
+        <h2 id="viewTitle">Kumiko Leaf box</h2>
+        <button aria-label="Close design preview" autofocus>×</button>
+      </form>
+      <img
+        src="./boxes.webp"
+        width="960"
+        height="720"
+        alt="Two sizes of the leaf lattice box, one with an ivory frame and one with a dark frame."
+      />
+      <p>Design preview only. No print files are available for this box.</p>
+    </dialog>
+    <footer class="wrap">
+      <a class="local" href="../index.html">All tools</a>
+      <div class="endLinks">
+        <button id="aboutSite">About</button><button id="privacy">Privacy</button
+        ><button id="openLicense">Licenses</button>
+      </div>
+    </footer>
+  </body>
+</html>
