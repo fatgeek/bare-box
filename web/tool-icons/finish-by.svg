@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <title>A stopwatch racing its last minute</title>
+  <path fill="#ff6048" d="M3 18q5-5 13-5l-4 5zM1 25q3-4 10-4l-1 4zM3 29h7l1 3H3a1.5 1.5 0 0 1 0-3M29 14a13 13 0 0 1 8 3L29 27Z"/>
+  <path fill="#ffefd7" fill-rule="evenodd" d="M27 9V7h-2q-1 0-1-1V3q0-1 1-1h8q1 0 1 1v3q0 1-1 1h-2v2q4 .5 7 2.5L40 9l-1-1 2-2 5 4-2 2-1-1-2 2.7A18 18 0 1 1 27 9ZM29 13a14 14 0 1 0 0 28 14 14 0 1 0 0-28M27.7 24.2l-2.5-8.7h-2.8l3.8 10a3 3 0 1 0 1.5-1.3M17 26h4v2h-4zm20 0h4v2h-4zM28 35h2v4h-2z"/>
+</svg>

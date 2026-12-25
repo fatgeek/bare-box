@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="background:#101416;color-scheme:only dark">
   <!-- SPDX-License-Identifier: MPL-2.0 -->
   <head>
     <meta charset="utf-8" />
+    <meta name="color-scheme" content="only dark">
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#111417" />
+    <meta name="theme-color" content="#101416" />
     <title>3D printing tools — Bare Box</title>
     <meta
       name="description"
@@ -26,23 +27,9 @@
     <script defer src="./model-url.js"></script>
     <script defer src="./icons.js"></script>
     <script defer src="./menu.js"></script>
-    <script defer src="./cost.js"></script>
-    <script defer src="./app.js"></script>
     <script defer src="./install.js"></script>
-    <script defer src="./slicer.js"></script>
-    <script defer src="./import.js"></script>
-    <script defer src="./tools.js"></script>
-    <script defer src="./spool-weights.js"></script>
-    <script defer src="./spool-lookup.js"></script>
-    <script defer src="./spool-check.js"></script>
-    <script defer src="./finish-by.js"></script>
-    <script defer src="./purge-cost.js"></script>
-    <script defer src="./kit-planner.js"></script>
-    <script defer src="./gauge-mesh.js"></script>
-    <script defer src="./stl-actions.js"></script>
-    <script defer src="./fit-gauge.js"></script>
   </head>
-  <body class="directoryOpen">
+  <body class="directoryOpen toolOpen">
     <a href="#directory" class="skip">Skip to tools</a>
     <header>
       <div class="wrap bar">
@@ -71,29 +58,29 @@
             </select>
             <span data-icon="down"></span>
           </label>
-          <button id="install" type="button" aria-label="Install app" hidden>
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
-            </svg>
-            <span>Install<span class="appLabel"> app</span></span>
-          </button>
+
         </div>
       </div>
     </header>
     <main class="wrap">
       <section id="directory" tabindex="-1">
-        <div class="directoryTitle">
+        <div class="mast">
           <h1 id="favorites">3D printing tools</h1>
-          <div class="viewToggle" role="group" aria-label="Directory layout">
-            <button id="gridView" aria-label="Grid view" title="Grid view"></button>
-            <button id="listView" aria-label="List view" title="List view"></button>
+          <div class="find">
+            <label for="toolQuery" aria-label="Search tools"></label>
+            <input id="toolQuery" type="search" placeholder="Search tools or tasks" aria-label="Search tools" autocomplete="off" enterkeyhint="go" spellcheck="false">
+            <kbd>/</kbd>
+            <button type="button" aria-label="Clear search" hidden></button>
           </div>
+          <div class="matchStatus" role="status"></div>
         </div>
+        <div class="bookHead" hidden><span></span><button type="button" hidden>Clear recent tools</button></div>
         <div id="toolCards"></div>
         <div id="noTools" hidden>
           <h2></h2><p></p><button>Show all tools</button>
         </div>
       </section>
+      <div id="loadingTool" role="status" hidden>Opening tool…</div>
       <div id="quotePage" hidden>
         <div class="title row">
           <h2 id="pricing">3D print pricing calculator</h2>
@@ -263,8 +250,13 @@
       <div id="workbench" hidden></div>
     </main>
     <footer class="wrap row">
-      <a class="licenseLink" href="./licenses.txt">Bare Box · Open source</a>
-      <button id="privacy">Privacy</button>
+      <span class="local">Free to use. No account required.</span>
+      <div class="endLinks"><button id="install" type="button" aria-label="Install app" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+            </svg>
+            <span>Install<span class="appLabel"> app</span></span>
+          </button><button id="aboutSite">About</button><button id="privacy">Privacy</button><button id="openLicense">Licenses</button></div>
     </footer>
     <a class="mobile" href="#result">
       <span>View quote</span>
@@ -337,7 +329,7 @@
       <p>Copy and print include only the item, quantity, prices and tax note.</p>
     </template>
     <template id="privacyText">
-      <p>Your favorites and directory layout are saved in this browser.</p>
+      <p>Your favorites, recently opened tool names and view preference stay in this browser. Clear your history in Recent.</p>
       <p>
         Downloading a Fit Gauge STL keeps it on your device. If you choose EasyPrint or
         PrusaSlicer, your browser sends the generated STL to Printables for temporary storage.

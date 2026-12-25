@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <title>A nozzle printing its own price tag</title>
+  <path fill="#ffefd7" d="M2 3h7V2h4v6h2V2h5v6h2V2h4v1h7v2h-7v2h7v2h-7v1H9V9H2V7h7V5H2zm9 9h13l-5 5h-3z"/>
+  <g transform="translate(34 19) rotate(39)">
+    <path fill="#ffefd7" fill-rule="evenodd" d="M-11 5-5-1Q-4-2-3-2h6q1 0 2 1l6 6v19q0 2-2 2H-9q-2 0-2-2ZM-2.6 3a2.6 2.6 0 1 0 5.2 0 2.6 2.6 0 1 0-5.2 0M-1.35 7v2c-6 .8-6.1 7-.5 8l2.9.5c3.1.7 1 3.4-5.4 1l-1.25 2.8q2 1 4.25 1.2v1.9h2.7v-2c6.2-1 6.1-7 .6-8l-3.1-.6c-2.9-.6-.7-3.3 4.9-1.2l1.2-2.7q-1.6-.8-3.6-1V7Z"/>
+  </g>
+  <path stroke="#ff6048" fill="none" stroke-width="3" stroke-linecap="round" d="M17.5 17c0 10 16-6 14.5 4.5"/>
+</svg>

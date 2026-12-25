@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <title>A leaf panel and a lid left slightly open</title>
+  <path fill="#ffefd7" d="m2 15 5-8 32-4 6 8zM4 17l37-3-28 7zM3 19l8 5v20l-8-6zM13 24l32-8v23l-32 6z"/>
+  <path fill="#ff6048" transform="translate(29 31) skewY(-10)" d="M0-10l2.4 5L0-1.4-2.4-5zM0 10l2.4-5L0 1.4-2.4 5zM-10-5l6 .5 2.5 4-5-.6zM10 5l-6-.5-2.5-4 5 .6zM10-5l-6 .5-2.5 4 5-.6zM-10 5l6-.5 2.5-4-5 .6z"/>
+</svg>

@@ -92,7 +92,7 @@ let batch = false,
   data,
   result,
   money
-const dialogs = document.querySelector('dialog:not(.drawer)')
+const dialogs = document.querySelector('dialog[aria-labelledby=dialogTitle]')
 function modal(title, html) {
   $('dialogTitle').textContent = title
   $('content').innerHTML = html
@@ -343,19 +343,25 @@ $('reset').onclick = () => {
     render()
   }
 }
+async function copyText(text) {
+  if (navigator.clipboard) return navigator.clipboard.writeText(text)
+  const tmp = document.createElement('textarea')
+  tmp.value = text
+  tmp.style.cssText = 'position:fixed;opacity:0;top:0;left:0;pointer-events:none'
+  const focus = document.activeElement
+  document.body.append(tmp)
+  try {
+    tmp.select()
+    if (!document.execCommand('copy')) throw Error()
+  } finally {
+    tmp.remove()
+    focus?.focus({preventScroll:true})
+  }
+}
 $('copy').onclick = async () => {
   const text = customer()
   try {
-    if (navigator.clipboard) await navigator.clipboard.writeText(text)
-    else {
-      const tmp = document.createElement('textarea')
-      tmp.value = text
-      document.body.append(tmp)
-      tmp.select()
-      const copied = document.execCommand('copy')
-      tmp.remove()
-      if (!copied) throw Error()
-    }
+    await copyText(text)
     $('status').textContent = 'Customer quote copied without costs or profit.'
   } catch {
     modal(
@@ -367,7 +373,7 @@ $('copy').onclick = async () => {
   }
 }
 $('print').onclick = () => window.print()
-if ($('privacy')) $('privacy').onclick = () => modal('Privacy', $('privacyText').innerHTML)
+
 $('help').onclick = () => modal('How it works', $('pricingHelp').innerHTML)
 
 $('math').onclick = () => {

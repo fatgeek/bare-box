@@ -1,22 +1,10 @@
 /* SPDX-License-Identifier: MPL-2.0 */
-@font-face {
-  font-family: Inter;
-  src: url('./inter.woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: Manrope;
-  src: url('./manrope.woff2');
-  font-weight: 200 800;
-  font-display: swap;
-}
 :root {
   color-scheme: dark;
-  --accent: #69b6ff;
-  --dim: #b8c4d0;
-  --panel: #1b2026;
-  --line: #353e47;
+  --accent: #78dfcf;
+  --dim: #afbec0;
+  --panel: #191f22;
+  --line: #344044;
   --pad: clamp(18px, 2.6vw, 32px);
 }
 * {
@@ -24,10 +12,10 @@
 }
 body {
   margin: 0;
-  background: #111417;
-  color: #f5f8fc;
+  background: #101416;
+  color: #e4ebeb;
   font:
-    16px/1.58 Inter,
+    16px/1.58 Desk,
     sans-serif;
   font-variant-numeric: tabular-nums;
 }
@@ -54,7 +42,7 @@ h1,
 h2,
 h3,
 strong {
-  font-family: Manrope, sans-serif;
+  font-family: Desk, sans-serif;
   letter-spacing: -0.025em;
   line-height: 1.2;
 }
@@ -141,18 +129,18 @@ button,
 }
 input,
 select {
-  background: #11151a;
+  background: #111719;
   display: block;
   font-size: 16px;
   color: white;
-  border: 1px solid #465260;
+  border: 1px solid #3b494c;
   margin-top: 8px;
   padding: 10px 12px;
   width: 100%;
   min-width: 0;
 }
 input:read-only {
-  color: #bcd3ec;
+  color: #b6cbc8;
 }
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -164,9 +152,9 @@ button,
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  border: 1px solid #445d79;
-  background: #1b3045;
-  color: #aed8ff;
+  border: 1px solid #365451;
+  background: #1c302e;
+  color: #b6ede5;
   padding: 10px 16px;
   font-size: 15px;
   font-weight: 650;
@@ -174,16 +162,16 @@ button,
   text-align: center;
 }
 button:hover {
-  background: #244668;
+  background: #27433f;
 }
 .primary {
   background: var(--accent);
   border: 0;
-  color: #071727;
+  color: #09211e;
 }
 .primary:hover {
-  background: #99cfff;
-  color: #071727;
+  background: #96ebda;
+  color: #09211e;
 }
 button:disabled {
   cursor: default;
@@ -192,15 +180,15 @@ button:disabled {
 .result strong {
   display: block;
   font-size: clamp(24px, 2.6vw, 34px);
-  font-weight: 780;
+  font-weight: 595;
   margin-top: 7px;
   letter-spacing: -0.035em;
   color: var(--accent);
   overflow-wrap: anywhere;
 }
 .feature {
-  background: linear-gradient(115deg, #1b242e, #192e43);
-  border-color: #334b66;
+  background: linear-gradient(115deg, #192325, #1b3031);
+  border-color: #334d49;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -270,7 +258,10 @@ button:disabled {
   width: 100%;
   margin-top: 20px;
   min-height: 166px;
-  border: 1px dashed var(--accent);
+  border: 1px dashed #528881;
+  border-radius:12px;
+  font-size:16px;
+  font-weight:520;
 }
 .drop svg {
   pointer-events: none;
@@ -311,7 +302,7 @@ thead th {
   font-weight: 700;
 }
 .insertChart .active {
-  background: #25384a;
+  background: #1c3635;
 }
 ol {
   padding-left: 22px;

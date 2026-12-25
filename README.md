@@ -1,4 +1,4 @@
-![Bare Box 3D print pricing calculator with a blue spiral vase on a printer bed](docs/hero.jpg)
+![Bare Box tool directory with the ivory bear, a search field and twelve 3D printing tools](docs/hero.jpg)
 
 # Bare Box
 
@@ -6,13 +6,17 @@ Bare Box is a free, open-source toolkit for 3D printing. Find a print for the la
 
 [Software · MPL 2.0](LICENSE) · [Models and guides · CC BY 4.0](web/content-license.txt) · [Licensing details](web/licenses.txt)
 
-Open `web/index.html` for the tool directory. Search by name or task with **/**, press **Enter** to open the first match, or use the grouped sidebar. On a phone, tap the menu to switch tools. Star frequently used tools and switch between illustrations and a compact list. Favorites and the layout preference stay in the current browser.
+Open `web/index.html` to browse the tools. Press **/** to search by name or task, use the arrow keys to choose a result and press **Enter** to open it. Inside a tool, use **Switch tool**, **/** or **Ctrl/⌘ + K**. The bear takes you back to the directory.
 
-Work out what to charge for a 3D print, from one prototype to a small production run. The default vase takes 5½ hours and uses 125 g of filament. With the Etsy US example rates, it costs $14.47 including selling fees. A $20.68 quote leaves $6.21 in profit. Add any applicable listing fees to extras.
+Use the bookmark beside a tool to save it to **Favorites**. **Recent** lists the tools you opened. Bookmarks, history and your choice of detailed or compact view stay in this browser.
+
+The [Models page](web/models/library.html) has eleven small prints you can download as STLs. The Kumiko Leaf box is a visual preview only.
 
 ## Price a job
 
-1. Choose **Print pricing** or open `web/index.html#pricing`. Drop in a G-code, BGCODE or sliced 3MF file, or enter the weight and time yourself. An unsliced model needs a pass through your slicer first.
+Work out what to charge for a 3D print, from one prototype to a small production run. The default vase takes 5½ hours and uses 125 g of filament. With the Etsy US example rates, it costs $14.47 including selling fees. A $20.68 quote leaves $6.21 in profit. Add any applicable listing fees to extras.
+
+1. Choose **Price a file** or drop a G-code, BGCODE or sliced 3MF file onto the directory. To enter the weight and time yourself, open **Print pricing** (`web/index.html#pricing`). An unsliced model needs a pass through your slicer first.
 2. Set the finished quantity. Imports use whole-batch totals. For manual estimates, choose **Per item** or **Whole batch** to match your slicer.
 3. Enter your filament, power, machine wear, failure rate, labor, packaging and selling costs. Choose a target profit margin. Switching currencies changes the labels without converting the amounts.
 4. Check the break-even price and profit. **Show math** explains the calculation. Enter a buyer’s offer to see what you would earn or lose.
@@ -27,6 +31,7 @@ Copy the quote or print it to PDF. The customer gets the item, quantity, prices 
 | Finish By | Schedule plate changes backward from a deadline and export a CSV. |
 | Purge Cost | Compare the cost per copy across two plate layouts, including waste. |
 | Kit Planner | Count complete kits and find the parts you still need to print. |
+| Scale calculator | Enter the original and target lengths in mm, cm or inches to get a uniform scale percentage for your slicer. |
 | Fit Gauge | Download a labeled STL to test hole sizes with a real peg. |
 
 ## Standalone tools and guides
@@ -39,7 +44,7 @@ The directory includes pages that also open directly. No account or model market
 - [Heat-set inserts](web/reference/heat-set-inserts.html) lists specific metric inserts and generates test strips from a chart or custom dimensions.
 - [Stringing](web/troubleshooting/stringing.html) suggests the first test and provides a two-tower STL.
 
-The [model source](docs/catalog.scad) and [catalog builder](docs/catalog.py) document the geometry and estimate settings. With OpenSCAD and PrusaSlicer 2.9.2 on PATH, run `python3 docs/catalog.py` to regenerate the STLs and weights. Keep the generated G-code temporary. Reference estimates assume 1.75 mm filament, a 0.4 mm nozzle, 0.2 mm layers, 2 perimeters, 4 solid layers above and below, 15% grid infill and no skirt. PLA and PETG use assumed densities of 1.24 and 1.27 g/cm³. Re-slice each STL for your printer before relying on the estimate. These models have been checked in a slicer only.
+For the eleven small prints, the [model source](docs/catalog.scad) and [catalog builder](docs/catalog.py) document the geometry and estimate settings. With OpenSCAD and PrusaSlicer 2.9.2 on PATH, run `python3 docs/catalog.py` to regenerate the STLs and weights. Keep the generated G-code temporary. Reference estimates assume 1.75 mm filament, a 0.4 mm nozzle, 0.2 mm layers, 2 perimeters, 4 solid layers above and below, 15% grid infill and no skirt. PLA and PETG use assumed densities of 1.24 and 1.27 g/cm³. Re-slice each STL for your printer before relying on the estimate. These models have been checked in a slicer only.
 
 ### External models
 
@@ -47,9 +52,11 @@ To list a reviewed model, add its name, detail, modelUrl and estimated weights i
 
 ## Maintaining the directory
 
-Edit [web/catalog.js](web/catalog.js) to add, reorder, regroup or remove a destination. Each entry points to a calculator hash or a relative HTML file. The hash or final filename without its extension is the unique key for navigation and favorites. Keep it stable when renaming a label. Use a matching 240 × 192 WebP in `web/art/` (editable SVG masters in `docs/art/`) or specify an existing illustration with `art`. The sidebar uses [Lucide](web/lucide-license.txt) symbols in `web/icons.js`.
+Edit [web/catalog.js](web/catalog.js) to add, reorder, regroup or remove a destination. The hash or final filename without its extension supplies the key for navigation and favorites. Give an in-page destination an explicit key. Keep keys stable when renaming labels. The navigation controls use [Lucide](web/lucide-license.txt) symbols in `web/icons.js`.
 
-Calculator modules register the matching ID via `tools.register` and load from the main document. Standalone pages use the shared header and scripts from an existing page. The navigation tests check every destination and simulate a catalog change.
+Each entry uses a 48 px illustration in `web/tool-icons/<id>.svg`. Follow the [icon theme](docs/icon%20theme.md) when adding a tool.
+
+Calculator modules register the matching ID via `tools.register`. Add new modules to the script list in `startCalculators` in [web/menu.js](web/menu.js). The directory loads the scripts on the first calculator visit. A host can supply a single bundle with `data-calculator` on the menu script. Standalone pages use the shared header and scripts from an existing page. The navigation tests check every destination and simulate a catalog change.
 
 ## Open a gauge in a slicer
 
@@ -65,7 +72,7 @@ Local copies do not send feedback anywhere. To enable it on your own host, load 
 
 ## Install on a phone
 
-Open the hosted site in a browser and tap **Install** in the header. Android opens its install prompt when available. On iPhone and iPad, use **Share → Add to Home Screen** in Safari and turn on **Open as Web App** if shown. The home-screen icon opens Bare Box in its own window. Opening the HTML file directly skips installation.
+Open the hosted site in a browser and tap **Install** in the footer. Android opens its install prompt when available. On iPhone and iPad, use **Share → Add to Home Screen** in Safari and turn on **Open as Web App** if shown. The home-screen icon opens Bare Box in its own window. Opening the HTML file directly skips installation.
 
 ## Run locally
 
@@ -91,8 +98,8 @@ Local file use keeps the native XML parser. For a hosted build, run `npm ci` and
 ## Licensing
 
 - **Software** is open source under the [Mozilla Public License 2.0](LICENSE). When distributing changed MPL files, keep them under the MPL and make their source available to recipients. For a minified bundle, tell recipients where to get that source.
-- **Original models and guide text** are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This covers the [OpenSCAD designs](docs/catalog.scad), [STLs and model previews](web/models/) and original educational text. You can share, adapt and sell prints. Credit Bare Box, link to the source and license, and note changes when sharing.
-- **Branding** is reserved. Replace the Bare Box logo and app icons in a rebranded fork. The licenses grant no trademark rights.
-- **Other works** keep their own terms, including [Inter](web/inter-license.txt), [Manrope](web/manrope-license.txt), [Lucide](web/lucide-license.txt), [XML parser dependencies](web/mesh-license.txt), the CC0 stringing photo and externally linked models.
+- **Original models and guide text** are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This covers the eleven [small print designs](docs/catalog.scad), their [STLs and previews](web/models/) and original educational text. You can share, adapt and sell prints. Credit Bare Box, link to the source and license, and note changes when sharing.
+- **Branding and the Kumiko Leaf preview** are reserved. Replace the Bare Box logo and app icons in a rebranded fork. The licenses grant no trademark rights.
+- **Other works** keep their own terms, including [Host Grotesk](web/host-grotesk-license.txt), [Outfit](web/outfit-license.txt), [Inter](web/inter-license.txt), [Manrope](web/manrope-license.txt), [Lucide](web/lucide-license.txt), [XML parser dependencies](web/mesh-license.txt), the CC0 stringing photo and externally linked models.
 
 See the [license guide](web/licenses.txt) for scope and an example credit.

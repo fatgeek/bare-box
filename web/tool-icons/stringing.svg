@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <title>A tangle of strings between two towers</title>
+  <g stroke="#ff6048" stroke-linecap="round" fill="none">
+    <path stroke-width="2.1" d="M12 10Q23 17 36 9M12 18Q22 16 36 21M36 16Q19 26 12 24M12 28Q21 29 36 24"/>
+    <path stroke-width="2.45" d="M11 14C23 23 28 1 20 6S21 28 37 30M13 19C23 19 18 41 26 35S24 23 36 13"/>
+  </g>
+  <path fill="#ffefd7" d="M3 43a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1h3V6q0-1 1-1h5q1 0 1 1v25H9l4 1.8V35H9l4 1.8V39h22V6q0-1 1-1h5q1 0 1 1v25h-4l4 1.8V35h-4l4 1.8V39h3a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1Z"/>
+  <path fill="#ff6048" d="M35 14.9q8-4.5 4-7.6c6.8 3.6 1.2 8.7-4 10z"/>
+</svg>

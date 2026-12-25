@@ -164,6 +164,7 @@
           : 'Could not read this slice. Try a fresh G-code export.'
     }
   }
+  window.addEventListener('bare-import', (e) => readFiles(e.detail))
   drop.onclick = () => pick.click()
   pick.onchange = () => {
     if (pick.files.length) readFiles([...pick.files])

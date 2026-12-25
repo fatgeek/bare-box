@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" style="background:#101416;color-scheme:only dark">
   <!-- SPDX-License-Identifier: MPL-2.0 -->
   <head>
     <meta charset="utf-8" />
+    <meta name="color-scheme" content="only dark">
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#111417" />
+    <meta name="theme-color" content="#101416" />
     <title>3MF to STL converter — Bare Box</title>
     <meta
       name="description"
@@ -39,11 +40,9 @@
         <section class="panel">
           <h2>Choose a 3MF project</h2>
           <button class="drop" id="drop">
-            <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
-              <path fill="#82c5ff" d="M32 3 59 17 32 31 5 17Z" />
-              <path fill="#3a79bf" d="M5 21 30 34V61L5 48Z" />
-              <path fill="#56a6e9" d="M59 21 34 34V61L59 48Z" /></svg
-            >Drop a 3MF here or browse
+            <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 24v7q0 3 3 3h22q3 0 3-3v-7M20 25V5m-9 9 9-9 9 9"/>
+            </svg>Drop a 3MF here or browse
           </button>
           <input aria-label="Select a 3MF project" id="file" type="file" hidden accept=".3mf" />
           <p id="status" role="status">
@@ -93,9 +92,7 @@
           edits to materials and print settings.</p>
       </section>
     </main>
-    <footer class="wrap">
-      <p>Files and calculations stay in this browser. No account required.</p>
-      <a class="licenseLink" href="../licenses.txt">Bare Box · Open source</a>
-    </footer>
+    <footer class="wrap row"><a class="local" href="../index.html">All tools</a>
+      <div class="endLinks"><button id="aboutSite">About</button><button id="privacy">Privacy</button><button id="openLicense">Licenses</button></div></footer>
   </body>
 </html>

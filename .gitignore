@@ -8,6 +8,7 @@
 !/tests/
 /docs/*
 !/docs/hero.jpg
+!/docs/icon theme.md
 /web/*
 !/web/*.js
 !/web/*.css
@@ -48,9 +49,14 @@
 !/docs/catalog.py
 
 !/web/art/
+!/web/tool-icons/
+/web/tool-icons/*
+!/web/tool-icons/*.svg
 !/tests/navigation.cjs
 !/docs/art/
 !/tests/feedback.cjs
 
 !/LICENSE
 !/web/licenses.txt
+!/web/gyroid.webp
+!/web/wordmark.svg

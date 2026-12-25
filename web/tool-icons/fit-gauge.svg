@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <title>A peg three sizes too big</title>
+  <path fill="#ffefd7" fill-rule="evenodd" d="M6 24h36l4 13H2zm5 7a3 2.2 0 1 0 6 0 3 2.2 0 1 0-6 0m10-.5a4 2.8 0 1 0 8 0 4 2.8 0 1 0-8 0m11 0a5 3.5 0 1 0 10 0 5 3.5 0 1 0-10 0M2 39h44v4q0 1-1 1H3q-1 0-1-1Z"/>
+  <g fill="#ff6048">
+    <path transform="rotate(-18 14 16)" d="M5 7c0-5 16-5 16 0s-16 5-16 0zm0 4c4 3 12 3 16 0v12c0 5-16 5-16 0Z"/>
+    <path d="m24 18 3-11 4 2zm3 2 9-8 2 4z"/>
+  </g>
+</svg>

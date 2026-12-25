@@ -3,7 +3,7 @@
 // All job state lives in the open tab. Only explicitly saved preferences persist.
 const tools = (() => {
   const entries = new Map()
-  const directoryTitle = document.title,
+  const directoryTitle = '3D printing tools — Bare Box',
     pricingHelp = $('help').onclick
   let current = ''
   const directory = $('directory')
@@ -17,17 +17,17 @@ const tools = (() => {
     const hash = location.hash.slice(1).replace(/^(?:inputs|results)-/, '')
     const path = pages && toolCatalog.find((item) => item.path === location.pathname)
     const alias = ['calculator', 'result'].includes(hash) ? 'pricing' : hash
-    const isRoute = ['favorites', 'directory', 'pricing'].includes(alias) || entries.has(alias)
+    const isRoute = ['favorites', 'recent', 'directory', 'pricing'].includes(alias) || entries.has(alias)
     const key = isRoute ? alias : path?.id
     const known = toolCatalog.some((item) => item.href === '#' + key)
     const active = known ? entries.get(key) : undefined
     const id =
-      active || (known && key === 'pricing') ? key : key === 'favorites' ? key : 'directory'
-    const home = id === 'directory' || id === 'favorites'
+      active || (known && key === 'pricing') ? key : ['favorites','recent'].includes(key) ? key : 'directory'
+    const home = ['directory','favorites','recent'].includes(id)
     const page = pages?.[home ? 'directory' : id]
     const legacy = id !== 'favorites' && (hash === 'directory' || hash === id)
     if (page && (location.pathname !== page.path || legacy)) {
-      const anchor = hash === 'favorites' || /^(?:#inputs-|#results-|#result$|#calculator$)/.test(location.hash)
+      const anchor = hash === 'favorites' || hash === 'recent' || /^(?:#inputs-|#results-|#result$|#calculator$)/.test(location.hash)
       history.replaceState(null, '', page.path + location.search + (anchor ? location.hash : ''))
     }
     if (id === current) return
@@ -48,7 +48,7 @@ const tools = (() => {
     workbench.replaceChildren()
     if (active) workbench.append(active.el)
     $('help').hidden = home
-    document.querySelector('.currency').hidden = home
+    document.querySelector('.currency').hidden = !['pricing','kit-planner','purge-cost'].includes(id)
     document.body.classList.toggle('directoryOpen', home)
     workbench.hidden = !active
     document.body.classList.toggle('toolOpen', id !== 'pricing')
@@ -67,7 +67,7 @@ const tools = (() => {
     skip.onclick = home
       ? (event) => {
           event.preventDefault()
-          $('directory').focus()
+          $('toolQuery').focus()
         }
       : null
     skip.href = home ? '#' + id : active ? '#inputs-' + key : '#calculator'
@@ -76,7 +76,7 @@ const tools = (() => {
       : active
         ? 'Skip to ' + active.title
         : 'Skip to calculator'
-    document.title = home
+    document.title = id === 'recent' ? 'Recent tools — Bare Box' : home
       ? id === 'favorites'
         ? 'Favorites — Bare Box'
         : directoryTitle
@@ -84,10 +84,12 @@ const tools = (() => {
     if (page) {
       document.querySelectorAll('head [data-route]').forEach((node) => node.remove())
       document.head.insertAdjacentHTML('beforeend', page.head)
-      if (id !== 'favorites') document.title = page.title
-      $('routeNotes').innerHTML = page.notes
-      $('routeNotes').hidden = home
-      if (home) {
+      if (!home || id === 'directory') document.title = page.title
+      if ($('routeNotes')) {
+        $('routeNotes').innerHTML = page.notes
+        $('routeNotes').hidden = home
+      }
+      if (home && $('siteIntro')) {
         $('siteIntro').hidden = id !== 'directory'
         $('siteIntro').textContent = page.intro
       }
@@ -107,8 +109,10 @@ const tools = (() => {
       window.scrollTo(0, 0)
     }
   }
-  document.addEventListener('DOMContentLoaded', route)
-  window.addEventListener('hashchange', route)
+  window.addEventListener('bare-ready', () => {
+    window.addEventListener('hashchange', route)
+    route()
+  }, {once:true})
   if (pages) {
     window.addEventListener('popstate', route)
     const paths = new Set(Object.values(pages).map((page) => page.path))
