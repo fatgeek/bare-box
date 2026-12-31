@@ -18,7 +18,7 @@ Work out what to charge for a 3D print, from one prototype to a small production
 
 1. Choose **Price a file** or drop a G-code, BGCODE or sliced 3MF file onto the directory. To enter the weight and time yourself, open **Print pricing** (`web/index.html#pricing`). An unsliced model needs a pass through your slicer first.
 2. Set the finished quantity. Imports use whole-batch totals. For manual estimates, choose **Per item** or **Whole batch** to match your slicer.
-3. Enter your filament, power, machine wear, failure rate, labor, packaging and selling costs. Choose a target profit margin. Switching currencies changes the labels without converting the amounts.
+3. Enter your filament, power, machine wear, failure rate, labor, packaging and selling costs. Choose a target profit margin. The eBay US preset uses the lower fixed fee on orders of $10 or less and can include the buyer’s sales tax, which eBay charges fees on. Switching currencies changes the labels without converting the amounts.
 4. Check the break-even price and profit. **Show math** explains the calculation. Enter a buyer’s offer to see what you would earn or lose.
 
 Copy the quote or print it to PDF. The customer gets the item, quantity, prices and tax note. Your costs and profit stay off the quote.
