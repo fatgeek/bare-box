@@ -18,6 +18,7 @@ const pricing = (() => {
     extras: [0, 1000000, 2],
     fee: [0, 99.99, 2],
     fixed: [0, 1000000, 2],
+    tax: [0, 100, 3],
     offer: [0, 999999999, 2],
   }
   function validate(key, value) {
@@ -32,7 +33,7 @@ const pricing = (() => {
   function calculate(data) {
     const fields = {}
     for (const key of Object.keys(rules)) {
-      if (key === 'offer' && data.offer == null) continue
+      if ((key === 'offer' || key === 'tax') && data[key] == null) continue
       const error = validate(key, data[key])
       if (error) throw new RangeError(key + ' — ' + error)
       fields[key] = Number(data[key])
@@ -53,13 +54,19 @@ const pricing = (() => {
       extras,
       fee,
       fixed,
+      tax = 0,
       offer,
     } = fields
     const scale = (v, units = 100) => Math.round(v * units)
     const marginBP = scale(margin),
       feeBP = scale(fee),
       failBP = scale(failure)
-    if (feeBP + marginBP >= 10000)
+    // Fees can apply to the total including the buyer's sales tax. Costs and margin stay before tax.
+    // Shares of the pre-tax total are in billionths, so three-decimal tax rates stay exact.
+    const taxRate = scale(tax, 1000)
+    const kept = 1000000000 - feeBP * (100000 + taxRate)
+    const target = kept - marginBP * 100000
+    if (target < 100000)
       throw new RangeError('Selling fee and target margin must add up to less than 100%.')
     const count = data.batch ? 1 : quantity
     const runtime = (hours * 60 + minutes) * count
@@ -84,11 +91,17 @@ const pricing = (() => {
     const base = costs + scale(fixed)
     if (base > 99999999999)
       throw new RangeError('Order exceeds the calculator limit. Try a smaller quantity.')
-    const target = 10000 - feeBP - marginBP
-    const ceil = (n, d) => Math.floor((n + d - 1) / d)
+    const ceil = (n, d) => Number((n + d - 1n) / d)
+    const taxed = (p) => p + nearest([p, taxRate], 100000)
+    // data.small is { limit, fee }: a lower fixed fee on taxed totals up to the limit.
+    const perOrder = (p) =>
+      scale(data.small && taxed(p) <= scale(data.small.limit) ? data.small.fee : fixed)
+    const fees = (p) => perOrder(p) + nearest([taxed(p), feeBP], 10000)
     // Quote equal whole-cent unit prices. Check actual, cent-rounded fees too.
-    let unit = ceil(base * 10000, target * quantity)
-    const fees = (p) => scale(fixed) + nearest([p, feeBP], 10000)
+    // Try the lowest fixed fee first, then the one that applies at that price.
+    const unitFor = (p) =>
+      ceil(BigInt(costs + perOrder(p)) * 1000000000n, BigInt(target) * BigInt(quantity))
+    let unit = unitFor(unitFor(0) * quantity)
     while (
       unit * quantity <= 99999999999 &&
       (unit * quantity - costs - fees(unit * quantity)) * 10000 < unit * quantity * marginBP
@@ -97,7 +110,11 @@ const pricing = (() => {
     const suggested = unit * quantity
     if (suggested > 99999999999)
       throw new RangeError('Price exceeds the calculator limit. Reduce the margin or order size.')
-    const floor = Math.max(0, ceil(base * 10000 - 4999, 10000 - feeBP))
+    // Fee rounding is worth less than a cent. Start a cent of costs low and step up to break-even.
+    const floorFor = (p) =>
+      Math.max(0, ceil(BigInt(costs + perOrder(p) - 1) * 1000000000n, BigInt(kept)))
+    let floor = floorFor(floorFor(0))
+    while (floor < costs + fees(floor)) floor++
     const total = offer == null ? suggested : scale(offer)
     const selling = fees(total)
     const profit = total - costs - selling
@@ -115,6 +132,8 @@ const pricing = (() => {
       suggested,
       unit,
       floor,
+      feeTotal: taxed(total),
+      perOrder: perOrder(total),
       margin: total ? (profit / total) * 100 : null,
       meets: profit * 10000 >= total * marginBP && total > 0,
       runtime,

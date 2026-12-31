@@ -175,12 +175,14 @@
                     <option value="">Custom rates</option>
                     <option value="direct">Direct sale · no fees</option>
                     <option value="etsy">Etsy US · 9.5% + $0.25</option>
+                    <option value="ebay">eBay US · 13.6% + $0.40</option>
                     <option value="stripe">Stripe US · 2.9% + $0.30</option>
                   </select>
                   <p>US examples use USD. Etsy listing fees are extra. <button type="button" id="feeInfo">See assumptions</button></p>
                 </div>
                 <div data-field="fee"></div>
                 <div data-field="fixed"></div>
+                <div data-field="tax" class="wide"></div>
               </div>
             </section>
             <div class="save">
@@ -341,7 +343,7 @@
       </p>
       <p>
         Choose “Remember my rates” to save your currency, filament price, machine costs, hourly
-        rate, margin and fees in this browser. Uncheck it to clear those settings.
+        rate, margin, fees and sales tax rate in this browser. Uncheck it to clear those settings.
       </p>
       <p>
         Spool Check saves empty spool weights only when you ask. You can remove individual spools

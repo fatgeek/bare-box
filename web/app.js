@@ -29,6 +29,7 @@ const fields = {
   extras: ['Packaging, shipping & other costs', '1.00', '$'],
   fee: ['Marketplace fee', '9.5', '%'],
   fixed: ['Fixed fee', '0.25', '$'],
+  tax: ['Buyer’s sales tax (eBay only)', '0', '%'],
   offer: ['Buyer’s price for the full order', '', '$'],
 }
 for (const el of all('[data-field]')) {
@@ -81,6 +82,7 @@ const rateKeys = [
   'failure',
   'fee',
   'fixed',
+  'tax',
   'margin',
   'wage',
 ]
@@ -173,7 +175,9 @@ function offer() {
     (check.meets
       ? 'Meets your target.'
       : check.profit < 0
-        ? 'Add ' + money(check.floor - check.total) + ' to break even.'
+        ? check.floor > check.total
+          ? 'Add ' + money(check.floor - check.total) + ' to break even.'
+          : 'A lower fixed fee lets ' + money(check.floor) + ' break even.'
         : 'Your suggested quote is ' + money(result.suggested) + '.')
 }
 
@@ -201,6 +205,10 @@ function render() {
   $('more').disabled = +read('quantity') >= 10000
   data = { batch, ...Object.fromEntries(keys.map((k) => [k, Number(read(k))])) }
   if (imported?.material != null) data.materialCents = imported.material
+  updateExamples()
+  // eBay's extra rules apply only while its preset rates are unchanged.
+  if ($('feeExample').value === 'ebay') data.small = { limit: 10, fee: 0.3 }
+  else data.tax = 0
   result = null
   let error = ''
   // Validate every field so all errors are visible on the same pass.
@@ -230,7 +238,6 @@ function render() {
     amount.textContent = result ? money(result[key]) : '—'
     meter.style.setProperty('--share', totalCost ? result[key] / totalCost : 0)
   }
-  updateExamples()
   offer()
 }
 window.addEventListener('beforeprint', () => {
@@ -420,15 +427,15 @@ $('math').onclick = () => {
       '.</p>' +
       equation(
         'Quote for ' + r.quantity + ' item' + (r.quantity === 1 ? '' : 's'),
-        money(r.costs + Math.round(d.fixed * 100)) +
+        money(r.costs + r.perOrder) +
           ' ÷ ' +
-          ((100 - d.margin - d.fee) / 100).toFixed(4) +
+          ((100 - d.margin - d.fee * (1 + d.tax / 100)) / 100).toFixed(4) +
           ' (rounded up per item)',
         r.total,
       ) +
       equation(
         'Selling fees',
-        money(r.total) + ' × ' + d.fee + '% + ' + money(Math.round(d.fixed * 100)),
+        money(r.feeTotal) + (d.tax ? ' with tax' : '') + ' × ' + d.fee + '% + ' + money(r.perOrder),
         r.selling,
       ) +
       equation(
@@ -447,14 +454,14 @@ const observer = new IntersectionObserver((entries) => {
 })
 observer.observe($('result'))
 // One-shot examples leave both fee fields editable and never change currency.
-const feeExamples = { direct: ['0', '0.00'], etsy: ['9.5', '0.25'], stripe: ['2.9', '0.30'] }
+const feeExamples = { direct: ['0', '0.00'], etsy: ['9.5', '0.25'], ebay: ['13.6', '0.40'], stripe: ['2.9', '0.30'] }
 function updateExamples() {
   const choice = Object.entries(feeExamples).find(([key, values]) =>
     (key === 'direct' || $('currency').value === 'USD') &&
     read('fee') && read('fixed') && +read('fee') === +values[0] && +read('fixed') === +values[1])
   $('feeExample').value = choice?.[0] || ''
   for (const option of $('feeExample').options)
-    if (['etsy', 'stripe'].includes(option.value)) option.disabled = $('currency').value !== 'USD'
+    if (['etsy', 'ebay', 'stripe'].includes(option.value)) option.disabled = $('currency').value !== 'USD'
 }
 render()
 $('feeExample').onchange = () => {
@@ -467,5 +474,6 @@ $('feeExample').onchange = () => {
 $('feeInfo').onclick = () => modal('Fee examples', `
   <p>US rates checked December 16, 2026. Apply an example to replace both fee fields. Check your seller agreement and adjust them for your order.</p>
   <p><a href="https://www.etsy.com/legal/fees/" target="_blank" rel="noopener">Etsy</a> charges 6.5% per sale. US <a href="https://help.etsy.com/hc/en-us/articles/115015628847" target="_blank" rel="noopener">Etsy Payments</a> adds 3% plus $0.25 per order. The $0.20 listing or renewal fee is excluded. Add it to extras for each applicable listing. Etsy also charges fees on shipping. Include any shipping collected in the order total and put postage costs in extras.</p>
+  <p><a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4364" target="_blank" rel="noopener">eBay</a> charges 13.6% in most categories without a Store, checked December 31, 2026. The fixed fee is $0.40, or $0.30 on orders of $10 or less. The preset applies the lower fee for you. eBay counts shipping and the buyer’s sales tax in the order total, so enter a typical tax rate to include it. Changing either fee turns off both eBay rules.</p>
   <p><a href="https://stripe.com/pricing" target="_blank" rel="noopener">Stripe</a> uses 2.9% plus $0.30 for a standard US online domestic card payment.</p>
-  <p>These estimates use one sale total before tax. Actual fees can also apply to shipping and tax. Advertising, currency conversion and other surcharges are excluded.</p>`)
+  <p>Apart from eBay’s tax rate, these estimates use one sale total before tax. Actual fees can also apply to shipping and tax. Advertising, currency conversion and other surcharges are excluded.</p>`)
